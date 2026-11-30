@@ -87,6 +87,7 @@ def build_main_graph():
 
 
 @lru_cache(maxsize=1)
+# 首次调用真正编译，之后调用命中缓存直接返回同一个对象
 def get_main_graph():
     """编译一次，进程内复用。"""
 

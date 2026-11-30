@@ -144,6 +144,8 @@ dependencies = [
     "xxhash==3.8.1",
     "yarl==1.24.5",
     "zstandard==0.25.0",
+    "redis>=8.2.0",
+    "langgraph-checkpoint-redis>=0.6.0",
 ]
 
 [project.scripts]
@@ -155,6 +157,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "fakeredis>=2.41.0",
     "pytest>=9.1.1",
 ]
 
