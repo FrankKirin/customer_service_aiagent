@@ -22,7 +22,7 @@ policy子图State:
     -policy_applicability:applicable, not_applicable, conditional, unknow: 政策适用性判断
     -policy_conditions:list[str]: 政策适用需要满足的条件
     -policy_violations: 用户当前情况与政策不符的地方
-    -retrieval_confidence: 根据检索文档真实relevance_score计算出的平均检索置信度
+    -relevance_score: 每个文档的相关度(1/(1+distance)), 只用于来源排序与展示, 不参与阈值判断
 
 manual子图State：
     -documents: rag检索返回的向量文档

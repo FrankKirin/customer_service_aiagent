@@ -117,13 +117,13 @@
   - `page_num_only`：去掉页码/“第 N 页”/“N / M”后剩余有效字符 < 10（覆盖“标题 + 页码”残片）
   - `garbled`：`\ufffd`/`(cid:N)` 占比 > 10%，或异常字符占比 > 30%（异常字符统计排除中英文标点及 `…`/`·`/`—` 等排版符号，避免目录页被误判）
   - `too_short`：有效字符 < 30
-  - `low_ocr_confidence` / `suspect_ocr`：OCR 置信度 < 0.50 / < 0.60
+  - `low_ocr_confidence` / `suspect_ocr`：OCR 逐行识别分按两个指标判定（均值会被行数稀释，不参与判定）——`p10 < 0.50` 或 `低分行占比 ≥ 20%` 判 `low_ocr_confidence`；`p10 < 0.60` 或 `低分行占比 ≥ 10%` 判 `suspect_ocr`（低分行指单行识别分 < 0.50）
   - `image_only`：无有效文本但页面存在图片
 - **默认策略（不启用 OCR）**：保留原生文本；判定 `blank` / `page_num_only` / `garbled` 的页面，以及 `too_short` / `image_only` 且没有表格/图片 caption 的页面，不进入索引，但必须在质量报告中记录并计数，不能静默丢弃
-- **已知缺口**：默认不开启 OCR 时，说明书第 8-17 页的安全正文、第 31-33 页的零部件/清洁/停用正文不入库；阶段2只记录并暴露该缺口，阶段4说明书问答前由数据方决定是否开启 OCR/caption，不能用 LLM 补写
-- **`--ocr-fallback`（显式开启）**：200dpi 渲染 + PaddleOCR（依赖已在 `pyproject.toml`），记录 `ocr_confidence`；`< 0.60` 的页面标记 `needs_review`，默认不入库；绝不写空串或猜测内容
+- **已知缺口（2026-12-04 已由 OCR 补齐）**：默认不开启 OCR 时，说明书第 8-17 页安全正文、第 31-33 页零部件/清洁/停用正文不入库；改用 `--ocr-fallback` 重建后索引由 51 页增至 61 页，上述内容已入库，其中第 11/12/17 页因 OCR 逐行质量不达标被拦截（实测数据见 `docs/design/confidence_rules.md` §2.2）。caption 仍未启用，任何缺失内容都不能用 LLM 补写
+- **`--ocr-fallback`（显式开启）**：200dpi 渲染 + PaddleOCR（依赖已在 `pyproject.toml`），按页记录 `ocr_stats`（`line_count` / `mean` / `p10` / `low_ratio`）；命中上述 `suspect_ocr` / `low_ocr_confidence` 的页面标记 `needs_review`，默认不入库；绝不写空串或猜测内容
 - **`--caption-images`（显式开启，可选）**：按页提取图片，按 MD5 复用 `reports/knowledge_base/caption_cache.json`；缓存缺失才调用视觉模型，调用失败显式报错（不写空 caption）；caption 作为 `image_caption` 块保留 `page` / `image_path`。当前 `settings` 没有视觉模型字段，阶段2默认关闭；启用前需确认 `LLM_MODEL` 支持图像或由数据方提供 `VISION_MODEL`，否则直接报错，不静默跳过
-- **质量报告**：`reports/knowledge_base/quality_report.json`（运行时生成，不提交版本库），字段 `page/source/text_length/ocr_confidence/issues`
+- **质量报告**：`reports/knowledge_base/quality_report.json`（运行时生成，不提交版本库），字段 `page/source/text_length/ocr_stats/issues`
 - **验收**：
   - 关闭 OCR 时：65 页 PDF 的质量报告页数 = 65，第 1 页标注 `too_short`，第 8-17、31-33 页标注 `page_num_only`（第 8-17 页 pypdf 仅剩“安全注意事项/页码”或纯页码残片）
   - 开启 OCR 时：第 8-17 页恢复正文并记录 `ocr_confidence`，第 1、31-33 页按实际识别结果标注，不强行判为合格
@@ -275,6 +275,10 @@
   - 工具类测试
   - 节点逻辑测试
   - State模型测试
+- **完成（2026-11-30）**: 工具/节点/State 单测已覆盖；本阶段新增
+  `tests/unit/test_monitoring.py`、`test_logger.py`、`test_cache.py`、
+  `test_evaluate_rag.py`，并在 `test_customer_service_api.py` 补齐
+  request_id、/metrics、健康降级三个契约用例。
 
 ### 任务6.2: 集成测试
 - **文件**: 
@@ -284,6 +288,11 @@
   - 端到端流程测试
   - RAG准确性测试
   - 多轮对话测试
+- **完成（2026-11-30）**: e2e 拆两层——`test_api_contract_e2e.py`（默认执行，
+  fakeredis + 桩处理器，覆盖 建会话→多轮→澄清→转人工→关闭→删除 全旅程）与
+  `test_real_stack_conversation.py`（`RUN_E2E=1` 才跑，含跨 lifespan 续聊）；
+  RAG 准确性由 `scripts/evaluate_rag.py` 出报告、`test_rag_accuracy.py` 做阈值门禁。
+  评测逻辑集中在一个脚本里，脚本与测试共用同一份实现。
 
 ### 任务6.3: 监控和日志
 - **文件**: `/Users/frank/Documents/customer_service_aiagent/core/monitoring.py`
@@ -291,6 +300,10 @@
   - 结构化日志配置
   - Prometheus指标定义
   - 性能监控工具
+- **完成（2026-11-30）**: `core/monitoring.py` 定义 `cs_` 前缀指标并提供埋点入口，
+  `/metrics` 端点受 `METRICS_ENABLED` 控制；`core/logger.py` 支持 console/json 两种
+  形态、级别可配、request_id 贯穿；`main.py` 中间件统一记录 HTTP 指标与耗时。
+  指标字典与日志字段规范见 `docs/design/monitoring_and_testing.md`。
 
 ## 阶段7: 部署和文档（预计：2-3天）
 

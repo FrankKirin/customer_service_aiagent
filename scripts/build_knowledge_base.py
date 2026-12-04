@@ -97,7 +97,7 @@ def _skipped_pages(parsed: ParsedDocument) -> list[dict[str, Any]]:
             "reason": quality.skip_reason,
             "text_length": quality.text_length,
             "source": quality.source,
-            "ocr_confidence": quality.ocr_confidence,
+            "ocr_stats": quality.ocr_stats.as_dict() if quality.ocr_stats else None,
         }
         for quality in parsed.page_qualities
         if not quality.indexed
@@ -113,7 +113,7 @@ def _quality_pages(file_path: str, parsed: ParsedDocument) -> dict[str, Any]:
                 "page": quality.page,
                 "text_length": quality.text_length,
                 "source": quality.source,
-                "ocr_confidence": quality.ocr_confidence,
+                "ocr_stats": quality.ocr_stats.as_dict() if quality.ocr_stats else None,
                 "issues": list(quality.issues),
                 "indexed": quality.indexed,
                 "skip_reason": quality.skip_reason,

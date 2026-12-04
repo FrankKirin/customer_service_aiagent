@@ -14,6 +14,7 @@ from core.logger import logger
 
 from ..state import Citation, OrchestratorState
 from ..utils.context import build_contextual_query
+from ..utils.response_text import append_support_phone
 
 DEFAULT_CLARIFICATION = "请问您具体想咨询哪方面的问题？"
 DEFAULT_FALLBACK_ANSWER = "抱歉，当前没有生成有效回答，请稍后重试或联系人工客服。"
@@ -83,7 +84,7 @@ def translate_subgraph_output(result: Any) -> Dict[str, Any]:
         )
         final_answer = final_answer or clarification_question
     elif not final_answer:
-        final_answer = DEFAULT_FALLBACK_ANSWER
+        final_answer = append_support_phone(DEFAULT_FALLBACK_ANSWER)
         should_escalate = True
 
     return {

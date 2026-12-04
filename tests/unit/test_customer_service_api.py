@@ -173,6 +173,64 @@ def test_health_reports_redis_and_graph(client):
     assert payload["graph"] == "ready"
 
 
+def test_health_reports_degraded_without_graph(client):
+    del app.state.graph
+
+    payload = client.get("/health").json()
+
+    assert payload["status"] == "degraded"
+    assert payload["graph"] == "missing"
+    app.state.graph = object()
+
+
+def test_request_id_is_echoed_and_generated(client):
+    echoed = client.get("/health", headers={"X-Request-ID": "trace-123"})
+    generated = client.get("/health")
+
+    assert echoed.headers["X-Request-ID"] == "trace-123"
+    # 未传时生成 uuid4().hex：32 位十六进制，便于日志平台串联一次请求
+    assert len(generated.headers["X-Request-ID"]) == 32
+
+
+def test_metrics_endpoint_exposes_business_and_http_series(client):
+    session_id = client.post("/api/v1/sessions", json={}).json()["session_id"]
+    client.post("/api/v1/chat", json={"query": "机器不制热", "session_id": session_id})
+    # 先打一次带路径参数的请求，才能验证 label 用了路由模板而不是真实 UUID
+    client.get(f"/api/v1/sessions/{session_id}")
+
+    text = client.get("/metrics").text
+
+    assert 'cs_queries_total{outcome="answered",query_type="general"}' in text
+    assert 'path="/api/v1/sessions/{session_id}"' in text
+    # 探针与指标端点自身不计入
+    assert 'path="/health"' not in text
+
+
+def test_metrics_endpoint_can_be_disabled(client, monkeypatch):
+    from settings import get_settings
+
+    monkeypatch.setattr(get_settings(), "METRICS_ENABLED", False)
+
+    assert client.get("/metrics").status_code == 404
+
+
+def test_unexpected_error_returns_500_with_request_id(manager, monkeypatch):
+    """兜底 5xx 也要回写 request_id：客户端报障时能直接定位整条链路。"""
+
+    async def explode(user_id=None):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(manager, "create_session", explode)
+    # 关掉抛异常行为，才能拿到真实的 500 响应
+    client = TestClient(app, raise_server_exceptions=False)
+
+    response = client.post("/api/v1/sessions", json={})
+
+    assert response.status_code == 500
+    assert response.headers["X-Request-ID"]
+    assert response.json()["detail"] == "服务内部错误，请稍后重试"
+
+
 def test_lifespan_wires_dependencies(monkeypatch):
     """验证启动装配链路：Redis 客户端 + checkpointer + SessionManager + 删除时清理 checkpoint。
 

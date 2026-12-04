@@ -26,7 +26,9 @@ class RouterLLMOutput(BaseModel):
     """路由模型的结构化输出。"""
 
     query_type: Literal["policy", "manual", "general"]
-    confidence: float = Field(ge=0.0, le=1.0)
+    # 这个分数只用于决定“要不要先追问一句”，缺失时给中性值 0.5：
+    # 一个非核心字段缺失不应该让整条路由降级为 general。
+    confidence: float = Field(default=0.5, ge=0.0, le=1.0)
     missing_info: List[str] = Field(default_factory=list)
     needs_clarification: bool = False
     clarification_question: str = ""

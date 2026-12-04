@@ -10,6 +10,7 @@ from rag.document_quality import (
     decide_page_indexing,
     is_garbled,
     is_page_num_only,
+    summarize_ocr_scores,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -66,12 +67,61 @@ def test_blank_page_is_not_indexed():
     assert reason == "空白页，无有效文本"
 
 
-def test_ocr_low_confidence_is_recorded_and_not_indexed():
+def test_ocr_p10_catches_minority_bad_lines_below_ratio_threshold():
+    """3 行只有 0.55：没有低于 0.50 的行，但 p10 已经低于 0.60"""
+    stats = summarize_ocr_scores([0.99] * 17 + [0.55] * 3)
+    assert stats.low_ratio == 0.0
+    assert stats.p10 < 0.60
+
     quality = assess_page_quality(
-        "可识别的正文内容足够长一些", page=8, source="ocr", ocr_confidence=0.45
+        "可识别的正文内容足够长一些", page=8, source="ocr", ocr_stats=stats
+    )
+
+    assert "suspect_ocr" in quality.issues
+    assert "needs_review" in quality.issues
+    assert decide_page_indexing(quality)[0] is False
+
+
+def test_ocr_low_ratio_catches_dirty_lines_hidden_by_mean():
+    """45 行清晰 + 5 行乱码：均值 0.92 看不出问题，低分行占比 10% 能抓到"""
+    stats = summarize_ocr_scores([0.99] * 45 + [0.30] * 5)
+    assert stats.mean > 0.90
+
+    quality = assess_page_quality(
+        "可识别的正文内容足够长一些", page=12, source="ocr", ocr_stats=stats
+    )
+
+    assert "suspect_ocr" in quality.issues
+    assert decide_page_indexing(quality)[0] is False
+
+
+def test_ocr_broken_page_is_marked_low_confidence():
+    """20 行里 5 行不可用：低分行占比 25%，直接判为不可入库"""
+    stats = summarize_ocr_scores([0.95] * 15 + [0.20] * 5)
+    assert stats.low_ratio >= 0.20
+
+    quality = assess_page_quality(
+        "可识别的正文内容足够长一些", page=9, source="ocr", ocr_stats=stats
     )
 
     assert "low_ocr_confidence" in quality.issues
     assert "needs_review" in quality.issues
-    indexed, _ = decide_page_indexing(quality)
-    assert indexed is False
+    assert decide_page_indexing(quality)[0] is False
+
+
+def test_ocr_stats_ignores_invalid_scores_and_returns_none_when_empty():
+    assert summarize_ocr_scores([]) is None
+    assert summarize_ocr_scores([1.5, -0.1, "非法"]) is None
+
+    stats = summarize_ocr_scores([0.9, "非法", 2.0, 0.7])
+    assert stats.line_count == 2
+    assert stats.mean == pytest.approx(0.8)
+
+
+def test_native_page_does_not_use_ocr_stats():
+    """原生文本页没有 OCR 结果，不应因为传入统计量就被打上 OCR 问题"""
+    stats = summarize_ocr_scores([0.20] * 10)
+    quality = assess_page_quality("原生文本足够长的一段正文内容", page=1, ocr_stats=stats)
+
+    assert "low_ocr_confidence" not in quality.issues
+    assert "suspect_ocr" not in quality.issues

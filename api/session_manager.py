@@ -6,6 +6,7 @@
 """
 
 import asyncio
+import time
 import uuid
 from typing import Awaitable, Callable, Dict, List, Optional
 
@@ -14,6 +15,7 @@ from pydantic import BaseModel, Field
 from agent.main_graph import process_query
 from agent.state import AgentResponse
 from api.webhook_manager import WebhookManager
+from core import monitoring
 from core.exceptions import SessionClosedError, SessionNotFoundError, SessionStoreError
 from core.logger import logger
 from memory.session_store import AsyncSessionStore, SessionMessage, SessionState
@@ -67,6 +69,8 @@ class SessionManager:
 
         state = await self._store.get_session(session_id)
         if state is None:
+            # 打错 session_id 是最常见的客户端错误，单独计数便于排查
+            monitoring.record_rejection("not_found")
             raise SessionNotFoundError(session_id)
         return state
 
@@ -111,10 +115,13 @@ class SessionManager:
         处理：获取同一session_id的会话锁，ensure_session来获取或者创建会话
              
         """
+        # 计时从进入方法开始：包含排队等会话锁的时间，这才是用户的真实等待
+        started_at = time.perf_counter()
         # 锁是为了保护一次完整对话轮次的状态读写过程
         async with self._session_lock(session_id):
             state = await self._store.ensure_session(session_id, user_id)
             if state.status == "closed":
+                monitoring.record_rejection("closed")
                 raise SessionClosedError(session_id)
 
             turn_index = state.turn_count + 1
@@ -142,18 +149,43 @@ class SessionManager:
                 pending_clarification=pending,
             )
 
-            if result.should_escalate and self._webhook is not None:
-                # 转人工是通知而非回答的一部分：内部已吞掉投递异常，不阻塞主路径
-                await self._webhook.notify_escalation(
-                    session_id=session_id,
-                    question=query,
-                    answer=result.response,
-                    user_id=state.user_id,
-                )
+            if result.should_escalate:
+                await self._notify_escalation(session_id, query, result, state.user_id)
+
+            # outcome 用来区分三条主路径：正常回答 / 中途澄清 / 转人工
+            if pending:
+                outcome = "clarified"
+            elif result.should_escalate:
+                outcome = "escalated"
+            else:
+                outcome = "answered"
+            monitoring.record_query(result.query_type, outcome, time.perf_counter() - started_at)
+            if pending:
+                monitoring.record_clarification(result.query_type)
 
             return turn
 
     # ---------------- 内部工具 ----------------
+
+    async def _notify_escalation(
+        self,
+        session_id: str,
+        query: str,
+        result: AgentResponse,
+        user_id: Optional[str],
+    ) -> None:
+        """转人工是旁路副作用：投递结果只进指标，不影响已经生成的回答。"""
+
+        if self._webhook is None or not self._webhook.enabled:
+            monitoring.record_escalation("disabled")
+            return
+        delivered = await self._webhook.notify_escalation(
+            session_id=session_id,
+            question=query,
+            answer=result.response,
+            user_id=user_id,
+        )
+        monitoring.record_escalation("delivered" if delivered else "failed")
 
     def _session_lock(self, session_id: str) -> asyncio.Lock:
         """同一 session_id 的进程内互斥锁。

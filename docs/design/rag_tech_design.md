@@ -196,19 +196,16 @@ class SourceValidationTool(Tool):
     args_schema = SourceValidationToolSchema
 ```
 
-### 工具5: `assess_confidence`
-```python
-class ConfidenceAssessmentToolSchema(BaseModel):
-    query: str = Field(description="用户查询")
-    retrieved_docs: List[Document] = Field(description="检索到的文档")
-    validation_scores: List[float] = Field(description="验证分数")
-    model_confidence: float = Field(description="模型的原始置信度")
-    
-class ConfidenceAssessmentTool(Tool):
-    name = "assess_confidence"
-    description = "评估回答的总体置信度"
-    args_schema = ConfidenceAssessmentToolSchema
-```
+### 工具5: `assess_confidence`（已废弃，方案C 删除）
+
+原设计的 `ConfidenceAssessmentToolSchema` 把 `model_confidence` 与检索分加权成 `overall_confidence`，
+但从未接入任何 graph 节点；且 `FALLBACK_THRESHOLD=0.4` 与 `relevance_score = 1/(1+distance)` 量纲不匹配
+（`rel=0.4` 等价 `cos≈0.25`，实际不可达），所以这条"低置信度兜底"路径从未生效。
+
+现行做法：
+
+- 检索分数只用于排序与来源展示（`SourceInfo.relevance_score`），不参与任何阈值判断；
+- 是否转人工用可解释的二元证据：`insufficient_info or not citations or requires_expert or complexity_level=="high"`。
 
 ### 工具6: `generate_fallback_response`
 ```python

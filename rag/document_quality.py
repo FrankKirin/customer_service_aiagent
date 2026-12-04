@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Sequence
 
 QualitySource = Literal["native", "ocr", "image_caption"]
 
@@ -29,6 +29,80 @@ ALLOWED_PUNCTUATION = set(
 )
 
 
+# 单行识别分低于该值，视为这一行不可用
+LOW_LINE_SCORE = 0.50
+# p10 低于该值，说明这一页最差的那批行已经不可靠
+SUSPECT_OCR_P10 = 0.60
+# 低分行占比达到该比例，说明这一页存在系统性识别问题
+SUSPECT_LOW_LINE_RATIO = 0.10
+# 低分行占比达到该比例，说明这一页大部分内容不可用
+BROKEN_LOW_LINE_RATIO = 0.20
+
+
+@dataclass(frozen=True)
+class OcrStats:
+    """一页 OCR 逐行识别分数的真实统计结果。
+
+    只用均值是不够的: 一页 50 行里 45 行清晰、5 行乱码时均值仍有 0.92，
+    脏行照样进索引。因此同时记录最差分位数（p10）和低分行占比，
+    让判定落在“最差的那部分行”上，而不是被行数稀释的平均水平。
+    """
+
+    line_count: int
+    mean: float
+    p10: float
+    low_ratio: float
+
+    def as_dict(self) -> dict[str, float | int]:
+        """写入质量报告时使用的扁平结构。"""
+        return {
+            "line_count": self.line_count,
+            "mean": self.mean,
+            "p10": self.p10,
+            "low_ratio": self.low_ratio,
+        }
+
+
+def _percentile(sorted_values: Sequence[float], ratio: float) -> float:
+    """在已排序序列上做线性插值取分位数。"""
+    if not sorted_values:
+        return 0.0
+    position = ratio * (len(sorted_values) - 1)
+    lower = int(position)
+    upper = min(lower + 1, len(sorted_values) - 1)
+    weight = position - lower
+    return sorted_values[lower] * (1.0 - weight) + sorted_values[upper] * weight
+
+
+def summarize_ocr_scores(scores: Sequence[float]) -> OcrStats | None:
+    """把逐行识别分汇总成统计量。
+
+    非数值或超出 0-1 范围的分数不参与统计，不做任何填充假设；
+    一个有效分数都没有时返回 None，表示这一页没有 OCR 结果。
+    """
+    valid: list[float] = []
+    for raw_value in scores:
+        try:
+            score = float(raw_value)
+        except (TypeError, ValueError):
+            continue
+        if 0.0 <= score <= 1.0:
+            valid.append(score)
+
+    if not valid:
+        return None
+
+    valid.sort()
+    low_line_count = sum(1 for score in valid if score < LOW_LINE_SCORE)
+    return OcrStats(
+        line_count=len(valid),
+        mean=round(sum(valid) / len(valid), 4),
+        p10=round(_percentile(valid, 0.10), 4),
+        low_ratio=round(low_line_count / len(valid), 4),
+    )
+
+
+
 @dataclass(frozen=True)
 class PageQuality:
     """单页质量信息。
@@ -40,7 +114,7 @@ class PageQuality:
     page: int
     text_length: int
     source: QualitySource = "native"
-    ocr_confidence: float | None = None
+    ocr_stats: OcrStats | None = None
     issues: tuple[str, ...] = ()
     indexed: bool = True
     skip_reason: str | None = None
@@ -96,12 +170,26 @@ def is_garbled(text: str) -> bool:
     return bad_count / total > 0.10 or weird_count / total > 0.30
 
 
+def _ocr_quality_issues(stats: OcrStats) -> list[str]:
+    """按 p10 与低分行占比判定 OCR 质量，不使用会被行数稀释的均值。
+
+    两个指标互补：
+    - 45 行 0.99 + 5 行 0.30：均值 0.92 看不出问题，low_ratio=10% 能抓到；
+    - 20 行里 3 行 0.55：没有低于 0.50 的行（low_ratio=0），p10=0.55 能抓到。
+    """
+    if stats.p10 < LOW_LINE_SCORE or stats.low_ratio >= BROKEN_LOW_LINE_RATIO:
+        return ["low_ocr_confidence", "needs_review"]
+    if stats.p10 < SUSPECT_OCR_P10 or stats.low_ratio >= SUSPECT_LOW_LINE_RATIO:
+        return ["suspect_ocr", "needs_review"]
+    return []
+
+
 def assess_page_quality(
     text: str,
     page: int,
     *,
     source: QualitySource = "native",
-    ocr_confidence: float | None = None,
+    ocr_stats: OcrStats | None = None,
     has_images: bool = False,
 ) -> PageQuality:
     """根据一层文本生成页面质量信息，不决定是否入库。"""
@@ -121,19 +209,14 @@ def assess_page_quality(
     elif length < 30:
         issues.append("too_short")
 
-    if source == "ocr" and ocr_confidence is not None:
-        if ocr_confidence < 0.50:
-            issues.append("low_ocr_confidence")
-            issues.append("needs_review")
-        elif ocr_confidence < 0.60:
-            issues.append("suspect_ocr")
-            issues.append("needs_review")
+    if source == "ocr" and ocr_stats is not None:
+        issues.extend(_ocr_quality_issues(ocr_stats))
 
     return PageQuality(
         page=page,
         text_length=length,
         source=source,
-        ocr_confidence=ocr_confidence,
+        ocr_stats=ocr_stats,
         issues=tuple(issues),
     )
 
@@ -180,7 +263,7 @@ def with_indexing_decision(
         page=quality.page,
         text_length=quality.text_length,
         source=quality.source,
-        ocr_confidence=quality.ocr_confidence,
+        ocr_stats=quality.ocr_stats,
         issues=quality.issues,
         indexed=indexed,
         skip_reason=skip_reason,

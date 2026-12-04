@@ -26,6 +26,12 @@ def build_router_prompt(
 5. 如果上一轮正在等待用户澄清，必须结合历史消息理解当前回答；用户已经补充的信息放入 clarified_info。
 6. 不要编造用户没有提供的产品型号、地区、购买渠道、日期或故障信息。
 
+confidence 填写标准（只表示你对 query_type 判断的把握，不表示答案的可靠性）：
+- 0.9~1.0：问题里有明确的政策或说明书关键词，几乎没有第二种解释。
+- 0.6~0.8：需要结合会话历史才能确定，但倾向明确。
+- 0.4~0.5：policy 与 manual 都说得通，或信息不足以判断。
+- 0.0~0.3：只能靠猜，此时应同时按上面第 4 条处理指代与缺失信息。
+
 会话历史：
 {history or "无"}
 
@@ -40,7 +46,7 @@ def build_router_prompt(
 只输出一个 JSON 对象，不要输出 Markdown。格式必须是：
 {{
   "query_type": "policy",
-  "confidence": 0.0,
+  "confidence": 0.9,
   "missing_info": [],
   "needs_clarification": false,
   "clarification_question": "",

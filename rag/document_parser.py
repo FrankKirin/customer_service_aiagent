@@ -25,8 +25,10 @@ from openai import OpenAI
 
 from core.logger import logger
 from rag.document_quality import (
+    OcrStats,
     PageQuality,
     assess_page_quality,
+    summarize_ocr_scores,
     with_indexing_decision,
 )
 from settings import get_settings
@@ -478,12 +480,12 @@ class DocumentParser:
                     has_images=has_images,
                 )
                 if self.ocr_fallback and self._needs_ocr(native_quality):
-                    page_text, confidence = self._ocr_page(page, page_number, path)
+                    page_text, ocr_stats = self._ocr_page(page, page_number, path)
                     quality = assess_page_quality(
                         page_text,
                         page_number,
                         source="ocr",
-                        ocr_confidence=confidence,
+                        ocr_stats=ocr_stats,
                         has_images=has_images,
                     )
                 else:
@@ -609,8 +611,8 @@ class DocumentParser:
         return bool(set(quality.issues) & recoverable_issues)
 
 
-    def _ocr_page(self, page: Any, page_number: int, path: Path) -> tuple[str, float | None]:
-        """对单页执行 OCR，返回文本与平均置信度。"""
+    def _ocr_page(self, page: Any, page_number: int, path: Path) -> tuple[str, OcrStats | None]:
+        """对单页执行 OCR，返回文本与逐行识别分的统计结果。"""
         os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
         try:
             from paddleocr import PaddleOCR
@@ -635,12 +637,19 @@ class DocumentParser:
         scores: list[float] = []
         for result in results:
             payload = dict(result)
-            texts.extend(str(text) for text in payload.get("rec_texts", []) if str(text).strip())
-            scores.extend(float(score) for score in payload.get("rec_scores", []))
+            # rec_texts 与 rec_scores 是逐行配对的，必须成对过滤空行，
+            # 否则被丢弃行的分数仍然会进入质量统计。
+            for raw_text, raw_score in zip(
+                payload.get("rec_texts", []), payload.get("rec_scores", [])
+            ):
+                line_text = str(raw_text)
+                if not line_text.strip():
+                    continue
+                texts.append(line_text)
+                scores.append(float(raw_score))
 
         text = "\n".join(texts).strip()
-        confidence = sum(scores) / len(scores) if scores else None
-        return text, confidence
+        return text, summarize_ocr_scores(scores)
 
     @staticmethod
     def _pixmap_to_numpy(pixmap: Any) -> Any:

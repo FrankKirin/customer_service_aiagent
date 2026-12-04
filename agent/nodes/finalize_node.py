@@ -5,9 +5,10 @@ from typing import List
 from langchain_core.messages import AIMessage
 
 from ..state import Citation, OrchestratorState
+from ..utils.response_text import append_support_phone
 
 _SOURCE_MARKER = "参考来源："
-_EMPTY_ANSWER_FALLBACK = "抱歉，当前没有生成有效回答，请稍后重试或联系人工客服。"
+_EMPTY_ANSWER_FALLBACK = "抱歉，当前暂时无法回答您的问题，请稍后重试或联系人工客服。"
 _EMPTY_CLARIFICATION_FALLBACK = "请问您具体想咨询哪方面的问题？"
 
 
@@ -64,7 +65,7 @@ async def finalize_node(state: OrchestratorState) -> dict:
         response = state.final_answer.strip()
         should_escalate = state.should_escalate
         if not response:
-            response = _EMPTY_ANSWER_FALLBACK
+            response = append_support_phone(_EMPTY_ANSWER_FALLBACK)
             should_escalate = True
         response = _append_source_lines(response, citations)
 

@@ -27,9 +27,6 @@ llm = get_llm("normal")
 json_llm = get_llm("json")
 
 
-def get_embedding():
-    pass
-
 async def chat_normal(query: str):
     llm = get_llm()
 

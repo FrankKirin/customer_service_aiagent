@@ -34,6 +34,16 @@ class Settings(BaseSettings):
     WEBHOOK_SECRET: str | None = None
     WEBHOOK_TIMEOUT_SECONDS: int = 5
 
+    # 转人工话术里固定附带的客服热线。
+    # 真实数据来源：raw_data/policy_docs/售后服务政策.md「全国客户服务热线 400-8866-191」。
+    # 之所以放进配置而不是靠检索：热线是固定事实，不该因为 top-k 没召回那一小段就丢失联系方式。
+    SUPPORT_PHONE: str = "400-8866-191"
+
+    # 可观测性：日志级别与形态（console 便于开发，json 便于日志平台采集）
+    LOG_LEVEL: str = "INFO"
+    LOG_FORMAT: str = "console"
+    METRICS_ENABLED: bool = True          # /metrics 指标端点开关
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

@@ -23,6 +23,7 @@ from ..utils.documents import (
     normalize_documents,
 )
 from ..utils.json_parser import parse_json_model
+from ..utils.response_text import append_support_phone, is_clarification
 
 POLICY_TOP_K = 5
 NO_POLICY_DOCUMENTS_ANSWER = (
@@ -52,7 +53,7 @@ def _subgraph_query(state: PolicyAgentState) -> str:
 def _no_policy_documents_response() -> dict:
     """没有文档，转人工"""
     return {
-        "final_answer": NO_POLICY_DOCUMENTS_ANSWER,
+        "final_answer": append_support_phone(NO_POLICY_DOCUMENTS_ANSWER),
         "source_citations": [],
         "should_escalate": True,
         "needs_clarification": False,
@@ -72,7 +73,9 @@ async def policy_retrieve_node(state: PolicyAgentState) -> dict:
     except (chromadb.errors.ChromaError, openai.APIError, ValueError) as e:
         logger.error("政策检索失败", query=query, error=str(e))
         return {
-            "final_answer": "抱歉，政策检索服务暂时不可用，请稍后重试或联系人工客服。",
+            "final_answer": append_support_phone(
+                "抱歉，政策检索服务暂时不可用，请稍后重试或联系人工客服。"
+            ),
             "source_citations": [],
             "should_escalate": True,
             "needs_clarification": False,
@@ -120,7 +123,9 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
     except (openai.APIError, ValueError, ValidationError, TypeError) as e:
         logger.error("政策结构化回答失败", query=state.user_query, error=str(e))
         return {
-            "final_answer": "已检索到政策原文，但回答生成失败。请稍后重试，或联系人工客服核实。",
+            "final_answer": append_support_phone(
+                "已检索到政策原文，但回答生成失败。请稍后重试，或联系人工客服核实。"
+            ),
             "source_citations": [],
             "should_escalate": True,
             "needs_clarification": False,
@@ -142,7 +147,9 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
             "或联系人工客服进一步核实。"
         )
 
-    needs_clarification = bool(answer.follow_up_question.strip())
+    needs_clarification = is_clarification(
+        answer.follow_up_question, answer.insufficient_info
+    )
     if needs_clarification:
         citations = []
     should_escalate = (
@@ -150,6 +157,9 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
         if needs_clarification
         else (answer.insufficient_info or not citations)
     )
+    if should_escalate:
+        # 转人工必须让用户拿到联系方式，不依赖检索是否召回客服热线那段文本
+        response_text = append_support_phone(response_text)
 
     logger.info(
         "政策问答完成",

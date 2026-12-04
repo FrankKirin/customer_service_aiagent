@@ -25,6 +25,7 @@ from ..utils.documents import (
     normalize_documents,
 )
 from ..utils.json_parser import parse_json_model
+from ..utils.response_text import append_support_phone, is_clarification
 from ..utils.safety import extract_safety_warnings
 
 MANUAL_TOP_K = 8
@@ -70,7 +71,7 @@ def _resolve_issue_type(state: ManualAgentState) -> Optional[IssueType]:
 
 def _no_manual_documents_response() -> dict:
     return {
-        "final_answer": NO_MANUAL_DOCUMENTS_ANSWER,
+        "final_answer": append_support_phone(NO_MANUAL_DOCUMENTS_ANSWER),
         "source_citations": [],
         "should_escalate": True,
         "needs_clarification": False,
@@ -98,7 +99,9 @@ async def manual_retrieve_node(state: ManualAgentState) -> dict:
     except (chromadb.errors.ChromaError, openai.APIError, ValueError) as e:
         logger.error("说明书检索失败", query=query, error=str(e))
         return {
-            "final_answer": "抱歉，说明书检索服务暂时不可用，请稍后重试或联系人工客服。",
+            "final_answer": append_support_phone(
+                "抱歉，说明书检索服务暂时不可用，请稍后重试或联系人工客服。"
+            ),
             "source_citations": [],
             "should_escalate": True,
             "needs_clarification": False,
@@ -193,7 +196,9 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
     except (openai.APIError, ValueError, ValidationError, TypeError) as e:
         logger.error("说明书结构化回答失败", query=state.user_query, error=str(e))
         return {
-            "final_answer": "已检索到说明书原文，但回答生成失败。请稍后重试，或联系人工客服核实。",
+            "final_answer": append_support_phone(
+                "已检索到说明书原文，但回答生成失败。请稍后重试，或联系人工客服核实。"
+            ),
             "source_citations": [],
             "should_escalate": True,
             "needs_clarification": False,
@@ -223,7 +228,9 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
             "或联系人工客服进一步核实。"
         )
 
-    needs_clarification = bool(answer.follow_up_question.strip())
+    needs_clarification = is_clarification(
+        answer.follow_up_question, answer.insufficient_info
+    )
     if needs_clarification:
         citations = []
     should_escalate = (
@@ -236,6 +243,9 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
             or not citations
         )
     )
+    if should_escalate:
+        # 转人工必须让用户拿到联系方式，不依赖检索是否召回客服热线那段文本
+        response_text = append_support_phone(response_text)
 
     logger.info(
         "说明书问答完成",

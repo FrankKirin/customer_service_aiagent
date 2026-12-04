@@ -3,14 +3,8 @@
 from datetime import datetime
 
 import pytest
-from langchain_core.documents import Document
 
 from agent.tools.clarification_tool import FIELD_PROMPTS, _build_question
-from agent.tools.confidence_tool import (
-    RETRIEVAL_WEIGHT,
-    _assess_confidence,
-    _calculate_retrieval_score,
-)
 from agent.tools.manual_retriever import _build_filter_conditions as build_manual_filters
 from agent.tools.policy_retriever import _build_filter_conditions as build_policy_filters
 from rag.vector_store import _normalize_filter_conditions
@@ -85,55 +79,6 @@ def test_manual_filter_combines_dimensions_with_and():
             {"issue_type": "troubleshooting"},
         ]
     }
-
-
-# -------------------------------------------------------------------- 置信度评估
-def _doc_with_score(score: float) -> Document:
-    return Document(page_content="文档片段", metadata={"relevance_score": score})
-
-
-def test_retrieval_score_is_average_of_real_scores():
-    docs = [_doc_with_score(0.8), _doc_with_score(0.6)]
-    assert _calculate_retrieval_score(docs) == pytest.approx(0.7)
-
-
-def test_retrieval_score_is_zero_when_metadata_has_no_score():
-    """没有 relevance_score 时返回0, 不填充任何假设值"""
-    docs = [Document(page_content="文档片段", metadata={})]
-    assert _calculate_retrieval_score(docs) == 0.0
-
-
-def test_retrieval_score_ignores_invalid_and_out_of_range_values():
-    docs = [
-        _doc_with_score(0.5),
-        Document(page_content="文档片段", metadata={"relevance_score": "非法值"}),
-        _doc_with_score(3.0),
-    ]
-    assert _calculate_retrieval_score(docs) == pytest.approx(0.5)
-
-
-def test_overall_confidence_uses_retrieval_score_only_when_validation_missing():
-    result = _assess_confidence("查询", [_doc_with_score(0.8), _doc_with_score(0.6)], None)
-    assert result["overall_confidence"] == pytest.approx(0.7)
-    assert result["validation_score"] is None
-    assert result["should_fallback"] is False
-
-
-def test_overall_confidence_applies_validation_weight():
-    result = _assess_confidence("查询", [_doc_with_score(1.0)], 0.0)
-    assert result["overall_confidence"] == pytest.approx(RETRIEVAL_WEIGHT)
-
-
-def test_overall_confidence_is_zero_and_falls_back_without_documents():
-    result = _assess_confidence("查询", [], None)
-    assert result["overall_confidence"] == 0.0
-    assert result["doc_count"] == 0
-    assert result["should_fallback"] is True
-
-
-def test_assess_confidence_rejects_empty_query():
-    with pytest.raises(ValueError):
-        _assess_confidence("", [], None)
 
 
 # -------------------------------------------------------------------- 信息澄清
