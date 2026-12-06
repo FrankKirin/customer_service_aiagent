@@ -90,8 +90,8 @@ dependencies = [
     "ormsgpack==1.12.2",
     "overrides==7.7.0",
     "packaging==26.0",
-    "paddlepaddle>=3.0",
-    "paddleocr>=3.1.1",
+    "paddlepaddle>=3.0; sys_platform != 'darwin' or platform_machine == 'arm64'",
+    "paddlepaddle>=3.3.1; sys_platform != 'darwin' or platform_machine == 'arm64'",
     "pdfplumber>=0.11.10",
     "propcache==0.5.2",
     "protobuf==7.35.1",
@@ -101,7 +101,10 @@ dependencies = [
     "pydantic-extra-types==2.11.1",
     "pydantic-settings==2.14.2",
     "pygments==2.20.0",
-    "pymupdf>=2.0",
+    # Apple Silicon / Linux / Windows 用新版
+    "pymupdf>=2.1; sys_platform != 'darwin' or platform_machine == 'arm64'",
+    # Intel Mac 用最后一个有 x86_64 wheel 的 1.x 版本
+    "pymupdf>=1.28.2,<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "pypdf==6.14.2",
     "pypika==0.51.1",
     "pyproject-hooks==1.2.0",
