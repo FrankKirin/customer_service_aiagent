@@ -66,7 +66,7 @@ class DocumentProcessor:
     def __init__(
         self,
         *,
-        ocr_fallback: bool = False,
+        ocr_fallback: bool | None = None,
         caption_images: bool = False,
         vision_model: str | None = None,
         chunk_size: int = CHUNK_SIZE,
@@ -386,7 +386,12 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--reset", action="store_true", help="先清空已有集合再向量化, 避免重复数据")
     parser.add_argument("--chunk-size", type=int, default=CHUNK_SIZE, help="切块最大字符数")
     parser.add_argument("--overlap", type=int, default=CHUNK_OVERLAP, help="正文块重叠字符数")
-    parser.add_argument("--ocr-fallback", action="store_true", help="对低质量 PDF 页面启用 OCR")
+    parser.add_argument(
+        "--ocr-fallback",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="OCR 回退：默认 manual 开启、policy 关闭；--ocr-fallback 强制开启，--no-ocr-fallback 强制关闭",
+    )
     parser.add_argument("--caption-images", action="store_true", help="为 PDF 图片生成检索 caption")
     parser.add_argument("--vision-model", default=None, help="图片 caption 使用的视觉模型")
     return parser.parse_args(argv)

@@ -8,7 +8,11 @@ from pathlib import Path
 import pytest
 from pypdf import PdfWriter
 
-from rag.document_parser import DocumentParser, POLICY_FRONT_MATTER_MAPPING
+from rag.document_parser import (
+    DocumentParser,
+    POLICY_FRONT_MATTER_MAPPING,
+    normalize_traditional_text,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 POLICY_DIR = PROJECT_ROOT / "raw_data" / "policy_docs"
@@ -50,7 +54,8 @@ def test_manual_pdf_records_all_pages_and_page_quality():
     if not MANUAL_AVAILABLE:
         pytest.skip("真实说明书文档不存在")
 
-    parsed = DocumentParser().parse_manual_document(MANUAL_FILE)
+    # 显式关闭 OCR，验证原生文本抽取与质量判定（manual 默认开启 OCR）。
+    parsed = DocumentParser(ocr_fallback=False).parse_manual_document(MANUAL_FILE)
 
     assert len(parsed.page_qualities) == 65
     assert all(block.page is not None for block in parsed.blocks)
@@ -126,3 +131,22 @@ def test_front_matter_mapping_does_not_override_real_policy_type():
         "policy_type": "refund",
         "effective_date": "2026-01-01",
     }
+
+
+def test_ocr_default_follows_document_type():
+    parser = DocumentParser()
+
+    assert parser._ocr_enabled("manual") is True
+    assert parser._ocr_enabled("policy") is False
+
+
+def test_ocr_explicit_flag_overrides_document_type():
+    assert DocumentParser(ocr_fallback=False)._ocr_enabled("manual") is False
+    assert DocumentParser(ocr_fallback=True)._ocr_enabled("policy") is True
+
+
+def test_normalize_traditional_text_keeps_numbers_and_english():
+    text = "安全註意事項 本手冊 400-8866-191 ABC-123 溫度8℃"
+
+    assert normalize_traditional_text(text) == "安全注意事项 本手册 400-8866-191 ABC-123 温度8℃"
+    assert normalize_traditional_text("") == ""

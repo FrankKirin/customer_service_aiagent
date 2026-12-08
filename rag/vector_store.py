@@ -4,6 +4,7 @@
 
 约定（见 .clinerules）:
 - embedding 使用配置文件中的硅基流动 API（EMBEDDING_BASE_URL / EMBEDDING_API_KEY / EMBEDDING_MODEL）
+- 检索精排使用 rerank API（/rerank，RERANK_* 配置），fail-open，详见 rag/reranker.py
 - 异常优先精确捕获，不使用裸 Exception
 - 同时提供同步接口和真异步接口（异步接口直接调用底层异步 API，不在异步方法里套同步方法）
 """
@@ -23,6 +24,7 @@ from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 
 from core.logger import logger
+from rag.reranker import SiliconFlowReranker
 from settings import get_settings
 
 POLICY_COLLECTION_NAME = "policy_docs"
@@ -74,6 +76,16 @@ def _to_documents(results: Sequence[Tuple[Document, float]]) -> List[Document]:
         metadata["relevance_score"] = _distance_to_relevance(float(distance))
         documents.append(Document(page_content=doc.page_content, metadata=metadata))
     return documents
+
+
+def _mark_reranked(documents: Sequence[Document]) -> List[Document]:
+    """精排后标记文档；distance 派生的 relevance_score 已不代表精排结果，移除避免误导。"""
+
+    for document in documents:
+        metadata = document.metadata
+        metadata.pop("relevance_score", None)
+        metadata["reranked"] = True
+    return list(documents)
 
 
 def _chunked(documents: List[Document], batch_size: int = ADD_BATCH_SIZE) -> List[List[Document]]:
@@ -162,6 +174,9 @@ class VectorStoreManager:
             logger.error("Embedding模型初始化失败", error=str(e))
             raise
 
+        # Rerank 只是增强项：构造不发起网络调用；是否生效由 RERANK_ENABLED 决定。
+        self.reranker = SiliconFlowReranker()
+
         self.policy_collection = self._build_collection(POLICY_COLLECTION_NAME)
         self.manual_collection = self._build_collection(MANUAL_COLLECTION_NAME)
 
@@ -221,14 +236,39 @@ class VectorStoreManager:
         filter_conditions: Optional[Dict[str, Any]],
         top_k: int,
     ) -> List[Document]:
-        """同步检索的公共实现"""
+        """同步检索的公共实现；开启 rerank 时先扩大候选池再精排截断。"""
+
+        fetch_k = self._fetch_k(top_k)
+        documents = self._raw_search(
+            collection, collection_name, query, filter_conditions, fetch_k
+        )
+        return self._apply_rerank(collection_name, query, documents, top_k)
+
+    def _fetch_k(self, top_k: int) -> int:
+        """rerank 开启时扩大候选池（粗排取回更多候选，精排后再截断回 top_k）。"""
+
+        settings = get_settings()
+        if not settings.RERANK_ENABLED:
+            return top_k
+        return max(top_k, settings.RERANK_CANDIDATES)
+
+    def _raw_search(
+        self,
+        collection: Chroma,
+        collection_name: str,
+        query: str,
+        filter_conditions: Optional[Dict[str, Any]],
+        fetch_k: int,
+    ) -> List[Document]:
+        """Chroma 粗排：返回前 fetch_k 条（不过 rerank）。"""
+
         # [(document1, score1), (document2, score2)], 分数越低越相似
         if filter_conditions:
             filter_conditions = _normalize_filter_conditions(filter_conditions)
         try:
             results = collection.similarity_search_with_score(
                 query=query,
-                k=top_k,
+                k=fetch_k,
                 filter=filter_conditions,
             )
         except chromadb.errors.ChromaError as e:
@@ -243,6 +283,24 @@ class VectorStoreManager:
             raise
         return _to_documents(results)
 
+    def _apply_rerank(
+        self,
+        collection_name: str,
+        query: str,
+        documents: List[Document],
+        top_k: int,
+    ) -> List[Document]:
+        """rerank 精排：候选池大于 top_k 时精排并截断；否则原样返回。
+
+        reranker 内部 fail-open，API 故障时返回粗排原序，检索不会因此中断。
+        """
+
+        settings = get_settings()
+        if not settings.RERANK_ENABLED or len(documents) <= top_k:
+            return documents
+        reranked = self.reranker.rerank(query, documents, top_n=top_k)
+        return _mark_reranked(reranked)
+
     async def _asearch(
         self,
         collection: Chroma,
@@ -252,12 +310,29 @@ class VectorStoreManager:
         top_k: int,
     ) -> List[Document]:
         """真异步检索: 直接 await 底层异步检索接口(embedding 走异步 HTTP)"""
+
+        fetch_k = self._fetch_k(top_k)
+        documents = await self._araw_search(
+            collection, collection_name, query, filter_conditions, fetch_k
+        )
+        return await self._aapply_rerank(collection_name, query, documents, top_k)
+
+    async def _araw_search(
+        self,
+        collection: Chroma,
+        collection_name: str,
+        query: str,
+        filter_conditions: Optional[Dict[str, Any]],
+        fetch_k: int,
+    ) -> List[Document]:
+        """Chroma 粗排（异步）：返回前 fetch_k 条（不过 rerank）。"""
+
         if filter_conditions:
             filter_conditions = _normalize_filter_conditions(filter_conditions)
         try:
             results = await collection.asimilarity_search_with_score(
                 query=query,
-                k=top_k,
+                k=fetch_k,
                 filter=filter_conditions,
             )
         except chromadb.errors.ChromaError as e:
@@ -271,6 +346,21 @@ class VectorStoreManager:
             raise
         return _to_documents(results)
 
+    async def _aapply_rerank(
+        self,
+        collection_name: str,
+        query: str,
+        documents: List[Document],
+        top_k: int,
+    ) -> List[Document]:
+        """异步 rerank 精排；候选池不大于 top_k 时原样返回。"""
+
+        settings = get_settings()
+        if not settings.RERANK_ENABLED or len(documents) <= top_k:
+            return documents
+        reranked = await self.reranker.arerank(query, documents, top_n=top_k)
+        return _mark_reranked(reranked)
+
     def search_policy_documents(
         self,
         query: str,
@@ -278,7 +368,9 @@ class VectorStoreManager:
         top_k: int = 5,
     ) -> List[Document]:
         """同步搜索政策文档"""
-        return self._search(self.policy_collection, POLICY_COLLECTION_NAME, query, filter_conditions, top_k)
+        return self._search(
+            self.policy_collection, POLICY_COLLECTION_NAME, query, filter_conditions, top_k
+        )
 
     async def asearch_policy_documents(
         self,

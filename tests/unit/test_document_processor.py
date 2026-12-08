@@ -49,7 +49,8 @@ ALLOWED_METADATA_KEYS = (
 @pytest.fixture(scope="module")
 def processor() -> DocumentProcessor:
     """只使用解析能力, 不初始化向量库"""
-    parser = DocumentProcessor()
+    # manual 默认开启 OCR；单测验证解析/元数据逻辑，显式关闭以避免 OCR 推理开销。
+    parser = DocumentProcessor(ocr_fallback=False)
     assert parser._vector_store is None  # 确认构造过程没有触发向量库初始化
     return parser
 

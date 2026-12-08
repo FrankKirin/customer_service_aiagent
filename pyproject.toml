@@ -150,6 +150,7 @@ dependencies = [
     "redis>=8.2.0",
     "langgraph-checkpoint-redis>=0.6.0",
     "prometheus-client>=0.26.0",
+    "opencc-python-reimplemented>=0.1.7",
 ]
 
 [project.scripts]

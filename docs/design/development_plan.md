@@ -119,9 +119,11 @@
   - `too_short`：有效字符 < 30
   - `low_ocr_confidence` / `suspect_ocr`：OCR 逐行识别分按两个指标判定（均值会被行数稀释，不参与判定）——`p10 < 0.50` 或 `低分行占比 ≥ 20%` 判 `low_ocr_confidence`；`p10 < 0.60` 或 `低分行占比 ≥ 10%` 判 `suspect_ocr`（低分行指单行识别分 < 0.50）
   - `image_only`：无有效文本但页面存在图片
-- **默认策略（不启用 OCR）**：保留原生文本；判定 `blank` / `page_num_only` / `garbled` 的页面，以及 `too_short` / `image_only` 且没有表格/图片 caption 的页面，不进入索引，但必须在质量报告中记录并计数，不能静默丢弃
+- **默认策略（按文档类型区分）**：`--ocr-fallback` 未显式指定时，**manual 默认开启 OCR**（扫描版说明书第 8-17 页安全正文、第 31-33 页零部件/清洁/停用正文只有图像，不开 OCR 会整节缺失），**policy 默认关闭**（结构化 Markdown 无需 OCR）。显式 `--ocr-fallback` / `--no-ocr-fallback` 可覆盖。保留原生文本；判定 `blank` / `page_num_only` / `garbled` 的页面，以及 `too_short` / `image_only` 且没有表格/图片 caption 的页面，不进入索引，但必须在质量报告中记录并计数，不能静默丢弃
+- **OCR 文本归一化**：OCR 输出入库前统一做繁体→简体归一化（OpenCC t2s），数字、英文与标点保持不变；避免「安全註意事項」这类繁体识别结果与用户简体提问、关键词字面不匹配
+- **检索精排（rerank）**：检索链路接入 cross-encoder 精排（`rag/reranker.py`，硅基流动 `/v1/rerank`，`BAAI/bge-reranker-v2-m3`）——粗排取回 `RERANK_CANDIDATES=30` 候选池，精排后截断回 `top_k`；同步/异步同口径，评测与生产一致。fail-open：API 故障回退粗排原序。`RERANK_ENABLED=false` 可整体关闭。实测 Recall@3 89.47%→94.74%，Recall@10 89.47%→97.37%
 - **已知缺口（2026-12-04 已由 OCR 补齐）**：默认不开启 OCR 时，说明书第 8-17 页安全正文、第 31-33 页零部件/清洁/停用正文不入库；改用 `--ocr-fallback` 重建后索引由 51 页增至 61 页，上述内容已入库，其中第 11/12/17 页因 OCR 逐行质量不达标被拦截（实测数据见 `docs/design/confidence_rules.md` §2.2）。caption 仍未启用，任何缺失内容都不能用 LLM 补写
-- **`--ocr-fallback`（显式开启）**：200dpi 渲染 + PaddleOCR（依赖已在 `pyproject.toml`），按页记录 `ocr_stats`（`line_count` / `mean` / `p10` / `low_ratio`）；命中上述 `suspect_ocr` / `low_ocr_confidence` 的页面标记 `needs_review`，默认不入库；绝不写空串或猜测内容
+- **`--ocr-fallback`（manual 默认开启，显式开关可覆盖）**：200dpi 渲染 + PaddleOCR（依赖已在 `pyproject.toml`），按页记录 `ocr_stats`（`line_count` / `mean` / `p10` / `low_ratio`）；命中上述 `suspect_ocr` / `low_ocr_confidence` 的页面标记 `needs_review`，默认不入库；绝不写空串或猜测内容
 - **`--caption-images`（显式开启，可选）**：按页提取图片，按 MD5 复用 `reports/knowledge_base/caption_cache.json`；缓存缺失才调用视觉模型，调用失败显式报错（不写空 caption）；caption 作为 `image_caption` 块保留 `page` / `image_path`。当前 `settings` 没有视觉模型字段，阶段2默认关闭；启用前需确认 `LLM_MODEL` 支持图像或由数据方提供 `VISION_MODEL`，否则直接报错，不静默跳过
 - **质量报告**：`reports/knowledge_base/quality_report.json`（运行时生成，不提交版本库），字段 `page/source/text_length/ocr_stats/issues`
 - **验收**：

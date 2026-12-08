@@ -22,6 +22,7 @@ import openai
 import pymupdf
 import yaml
 from openai import OpenAI
+from opencc import OpenCC
 
 from core.logger import logger
 from rag.document_quality import (
@@ -43,6 +44,22 @@ SUPPORTED_SUFFIXES = SUPPORTED_TEXT_SUFFIXES | SUPPORTED_PDF_SUFFIXES
 SourceType = Literal["policy", "manual"]
 BlockType = Literal["text", "table", "image_caption"]
 Scalar = str | int | float | bool
+
+# OCR 只做繁体→简体归一化；OpenCC 的 t2s 不处理 ASCII 数字与英文，天然满足
+# 「数字和英文内容保持不变」。扫描件常把简体识别成繁体（如「安全註意事項」），
+# 不归一化会与用户简体提问、golden set 关键词字面不匹配。
+_TRADITIONAL_TO_SIMPLIFIED = OpenCC("t2s")
+
+
+def normalize_traditional_text(text: str) -> str:
+    """把 OCR 文本中的繁体中文归一化为简体。
+
+    数字、英文与标点原样保留（OpenCC t2s 只转换汉字）。
+    """
+    if not text:
+        return text
+    return _TRADITIONAL_TO_SIMPLIFIED.convert(text)
+
 
 # front matter → 检索元数据 的字段映射。
 # 只映射政策文档里真实存在的字段，不补任何业务默认值。
@@ -326,13 +343,16 @@ def _rect_overlaps(first: Iterable[float], second: Iterable[float]) -> bool:
 class DocumentParser:
     """政策/说明书解析器。
 
-    OCR 与图片 caption 默认关闭，避免在未确认数据质量和模型能力时改变索引内容。
+    OCR 默认策略按文档类型区分（``ocr_fallback=None`` 时）：说明书（manual）
+    是扫描版 PDF，默认开启 OCR 以恢复图片页正文；政策（policy）是结构化
+    Markdown，默认关闭。显式传入 ``ocr_fallback=True/False`` 可覆盖默认策略。
+    OCR 文本入库前会做繁体→简体归一化。图片 caption 默认关闭。
     """
 
     def __init__(
         self,
         *,
-        ocr_fallback: bool = False,
+        ocr_fallback: bool | None = None,
         caption_images: bool = False,
         vision_model: str | None = None,
         report_dir: str | Path = DEFAULT_REPORT_DIR,
@@ -479,8 +499,11 @@ class DocumentParser:
                     source="native",
                     has_images=has_images,
                 )
-                if self.ocr_fallback and self._needs_ocr(native_quality):
+                if self._ocr_enabled(source_type) and self._needs_ocr(native_quality):
                     page_text, ocr_stats = self._ocr_page(page, page_number, path)
+                    # OCR 输出可能混入繁体字，入库前统一归一化为简体，
+                    # 数字与英文由 t2s 原样保留。
+                    page_text = normalize_traditional_text(page_text)
                     quality = assess_page_quality(
                         page_text,
                         page_number,
@@ -600,6 +623,16 @@ class DocumentParser:
             blocks = [ParsedBlock(text=page_text.strip(), page=page_number, block_type="text")]
         return blocks
 
+    def _ocr_enabled(self, source_type: SourceType) -> bool:
+        """按文档类型决定是否启用 OCR 回退。
+
+        未显式指定时：manual 默认开启（扫描版说明书图片页正文会丢失），
+        policy 默认关闭（结构化 Markdown 无需 OCR）。
+        """
+        if self.ocr_fallback is not None:
+            return self.ocr_fallback
+        return source_type == "manual"
+
     def _needs_ocr(self, quality: PageQuality) -> bool:
         recoverable_issues = {
             "blank",
@@ -620,10 +653,16 @@ class DocumentParser:
             raise ValueError("启用 OCR 需要安装 paddleocr") from e
 
         if self._ocr_engine is None:
+            # 与 raw_data/manual_docs/pdf_quanlity_check.py 的已验证配置一致：
+            # 印刷规整的说明书用 mobile 检测/识别模型；server 模型在本机 CPU
+            # 上单页要十几分钟，mobile 模型快一个数量级以上。
             self._ocr_engine = PaddleOCR(
+                text_detection_model_name="PP-OCRv5_mobile_det",
+                text_recognition_model_name="PP-OCRv5_mobile_rec",
                 use_doc_orientation_classify=False,
                 use_doc_unwarping=False,
                 use_textline_orientation=False,
+                lang="ch",
             )
 
         try:

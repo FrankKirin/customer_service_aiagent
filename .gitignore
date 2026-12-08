@@ -85,6 +85,7 @@ logs/
 .chroma_db/
 .chroma_db.bak_20261207/
 .chroma_db.bak_20261208_pre_text_embed/
+.chroma_db.bak_20261208_pre_ocr_default/
 
 # 知识库运行时生成的构建/质量报告与 caption 缓存
 reports/

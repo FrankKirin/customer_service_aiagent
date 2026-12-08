@@ -352,6 +352,8 @@ async def build_knowledge_base(args: argparse.Namespace) -> int:
         "dry_run": args.dry_run,
         "source": args.source,
         "reset": args.reset,
+        # None 表示按文档类型自动：manual 开、policy 关。
+        "ocr_fallback": args.ocr_fallback,
         "report_dir": _display_path(args.report_dir),
         "errors": [],
         "files": [],
@@ -430,7 +432,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--overlap", type=int, default=50)
     parser.add_argument("--reset", action="store_true", help="只重置 --source 选中的集合")
     parser.add_argument("--dry-run", action="store_true", help="只解析并生成报告, 不写向量库")
-    parser.add_argument("--ocr-fallback", action="store_true")
+    parser.add_argument(
+        "--ocr-fallback",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="OCR 回退：默认 manual 开启、policy 关闭；--ocr-fallback 强制开启，--no-ocr-fallback 强制关闭",
+    )
     parser.add_argument("--caption-images", action="store_true")
     parser.add_argument("--vision-model", default=None)
     parser.add_argument("--report-dir", default=str(DEFAULT_REPORT_DIR))

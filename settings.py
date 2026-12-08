@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     EMBEDDING_API_KEY: str
     EMBEDDING_MODEL: str = "BAAI/bge-m3"
 
+    # Rerank（粗排候选精排）接入；与 embedding 共用硅基流动账号
+    RERANK_ENABLED: bool = True               # 总开关，false 时退化为纯粗排
+    RERANK_MODEL: str = "BAAI/bge-reranker-v2-m3"
+    RERANK_CANDIDATES: int = 30               # 粗排候选池大小（>= top_k 时才触发 rerank）
+
     # 图片 caption 可选视觉模型；未配置时 --caption-images 会明确报错
     VISION_MODEL: str | None = None
 

@@ -24,7 +24,8 @@ def policy_parsed():
 def manual_parsed():
     if not MANUAL_FILE.is_file():
         pytest.skip("真实说明书文档不存在")
-    return DocumentParser().parse_manual_document(MANUAL_FILE)
+    # manual 默认开启 OCR；切块测试用原生文本，显式关闭避免触发 OCR 推理。
+    return DocumentParser(ocr_fallback=False).parse_manual_document(MANUAL_FILE)
 
 
 def test_policy_chunks_keep_section_and_stay_within_limit(policy_parsed):
