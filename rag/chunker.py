@@ -19,6 +19,11 @@ MIN_MEANINGFUL_CHARS = 10
 
 PROTECTED_KEYWORDS = ("警告", "注意", "切勿", "必须", "禁止")
 
+# 编号步骤标记（如「3.冷冻室温度设置」）：打包溢出时优先回退到标记处切分，
+# 避免把「按温区选择键」这类词从中间劈开、残片丢失定位关键词。
+_STEP_MARKER_PATTERN = re.compile(r"\d{1,2}\.[^。]{2,20}")
+_STEP_MARKER_WINDOW = 120  # 只认 current 尾部窗口内的标记，切出的前块不至于过短
+
 
 @dataclass(frozen=True)
 class Chunk:
@@ -254,6 +259,23 @@ def _merge_short_chunks(
     return merged
 
 
+def _step_marker_cut(text: str) -> int:
+    """打包溢出时的切点：尾部窗口内最后一个编号步骤标记的起始下标。
+
+    无可用标记（窗口内没有、或切出的前块太短）返回 -1，按原逻辑硬切。
+    """
+
+    window_start = max(len(text) - _STEP_MARKER_WINDOW, 0)
+    matches = list(_STEP_MARKER_PATTERN.finditer(text, window_start))
+    if not matches:
+        return -1
+    cut_pos = matches[-1].start()
+    # 前块太短说明标记几乎顶到开头，切了也拼不回有意义的块。
+    if cut_pos < MIN_MEANINGFUL_CHARS:
+        return -1
+    return cut_pos
+
+
 def _split_text(text: str, *, chunk_size: int, overlap: int) -> list[str]:
     """按句末标点/换行切分，再按长度打包。"""
     segments = [
@@ -279,6 +301,13 @@ def _split_text(text: str, *, chunk_size: int, overlap: int) -> list[str]:
         elif len(current) + len(segment) <= chunk_size:
             current += segment
         else:
+            # 打包溢出：优先回退到尾部最近的编号步骤标记处切分，
+            # 让「3.冷冻室温度设置…」这类小标题连同其正文留在同一块。
+            cut_pos = _step_marker_cut(current)
+            if cut_pos >= 0 and len(current[cut_pos:]) + len(segment) <= chunk_size:
+                chunks.append(current[:cut_pos])
+                current = current[cut_pos:] + segment
+                continue
             chunks.append(current)
             prefix = current[-overlap:] if overlap else ""
             candidate = f"{prefix}{segment}"

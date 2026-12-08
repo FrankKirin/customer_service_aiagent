@@ -107,3 +107,33 @@ def test_chunk_by_chars_keeps_legacy_behavior():
     chunks = chunk_by_chars("0123456789", chunk_size=4, overlap=1)
 
     assert chunks == ["0123", "3456", "6789"]
+
+
+def test_split_text_cuts_at_numbered_step_marker():
+    """打包溢出时回退到编号步骤标记处切分，残片不丢小标题。"""
+
+    from rag.chunker import _split_text
+
+    segments_head = "前文内容若干。" * 13  # 91 字
+    marker_step = "3.冷冻室温度设置解锁状态下按温区选择键操作。"  # 23 字，含小标题
+    text = segments_head + marker_step + "后续补充内容收尾若干字。"
+
+    chunks = _split_text(text, chunk_size=120, overlap=10)
+
+    assert len(chunks) == 2
+    # 切点落在「3.」之前：前块以句号收尾，后块从小标题开始并带走正文。
+    assert chunks[0] == segments_head
+    assert chunks[1].startswith("3.冷冻室温度设置")
+    assert "后续补充内容收尾若干字。" in chunks[1]
+
+
+def test_split_text_without_step_marker_keeps_hard_cut():
+    """没有编号步骤标记时维持原硬切行为。"""
+
+    from rag.chunker import _split_text
+
+    chunks = _split_text("甲乙丙丁。" * 30 + "尾部无标记内容收尾。", chunk_size=100, overlap=10)
+
+    assert len(chunks) == 2
+    assert chunks[0].endswith("甲乙丙丁。")
+    assert "尾部无标记内容收尾。" in chunks[1]
