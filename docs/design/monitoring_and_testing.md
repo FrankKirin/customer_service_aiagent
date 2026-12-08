@@ -96,8 +96,10 @@ e2e 默认组的职责内——那由 RAG 效果评测负责。
 入口：`scripts/evaluate_rag.py`（纯函数 + CLI），测试与脚本共用同一份实现。
 
 ```bash
-# 召回（只调 embedding，成本低）
+# 召回（只调 embedding，成本低；默认附带全库排名诊断）
 python -m scripts.evaluate_rag --mode retrieval --top-k 4
+# 只看 Top-k 召回、不做全库诊断（少一次 embedding/题）
+python -m scripts.evaluate_rag --mode retrieval --no-diagnose-rank
 
 # 回答质量（调真 LLM，可用 --limit 控制成本）
 python -m scripts.evaluate_rag --mode answers --limit 5
@@ -121,10 +123,38 @@ python -m scripts.evaluate_rag --mode all
 `source_section`；② `retrieval_keywords` 至少命中 2 个（不足 2 个则全中），
 且其中数字/型号类关键词必须命中。
 
-当前基线（2026-11-30，本地 `.chroma_db`，17 条可评样本）：
+全库排名诊断（默认开启，`--no-diagnose-rank` 关闭）：召回评测会额外对整库排序一次
+（每题多 1 次 embedding），在报告里给出 `## 全库排名诊断（Oracle）` 与每题字段：
 
-- Recall@4 = 17/17 = **100%**，Recall@3 同为 100%；
-- 排除 9 条（不可回答 6 + 多轮 2 + 无 section 1）。
+| 字段 | 含义 |
+| --- | --- |
+| `gold_chunk_count` | 全库中位置（page/section）命中的块数 |
+| `gold_candidate_count` | 全库中位置+关键词同时命中的块数 |
+| `gold_best_rank` | 候选块的全库最佳名次（1-based） |
+| `miss_kind` | `ranked_too_low` / `missing_from_corpus` / `keyword_mismatch_on_gold_location` 等 |
+
+`miss_kind=missing_from_corpus` 表示黄金集指向的内容根本没入库；`ranked_too_low`
+表示内容在库里、只是排序太差。两者此前的报告都笼统写成「无相关候选」，无法区分。
+注意：诊断口径不过滤元数据，与线上带 `issue_type` 过滤的检索名次可能不同；embedding
+接口跨调用存在微小抖动，尾部名次会有几十名漂移，因此门禁只卡「是否入库」，不卡具体名次。
+
+当前基线（2026-12-08，修复 embedding 后全量重建索引，38 条可评样本）：
+
+- 语料：policy 3 块 + manual 614 块。旧索引的 625 块里有 11 块是“仅页码”残片，
+  已被解析器的低质量页过滤跳过，属于预期减少；
+- Recall@1/3/5/10 = 68.42% / 89.47% / 89.47% / 89.47%；
+- 集合：policy 70.59% / 100% / 100% / 100%；manual 66.67% / 80.95% / 80.95% / 80.95%；
+- 全库诊断：期望位置与关键词候选均 38/38 存在；manual 名次 ≤3 为 17/21、最差 19，
+  剩余 4 条 `ranked_too_low`（都是“第19页/第35页”与邻近页语义接近的题）；
+- 排除 9 条（不可回答 7 + 多轮 2）。
+
+修复前基线（同日，`check_embedding_ctx_length=True` 的 token-id 路径）：
+
+- Recall@1/3/5/10 = 10.53% / 47.37% / 47.37% / 52.63%；
+- 全库诊断：位置与候选同样 38/38 存在，但 18 条未命中全部是 `ranked_too_low`，
+  manual 最差名次 392——证明瓶颈是向量语义，不是语料缺失。
+
+> 更早的“17/17 = 100%”来自 26 题版本，题目集合已变化，不能再作为对照。
 
 门禁阈值用环境变量覆盖，避免改代码：
 

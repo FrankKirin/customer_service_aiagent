@@ -336,3 +336,222 @@ def test_write_report_renders_repeated_answers(tmp_path):
     markdown = (tmp_path / "rag_eval_answers_repeated.md").read_text(encoding="utf-8")
     assert "mean=50.00%" in markdown
     assert "q1: 通过率 50.00%" in markdown
+
+
+# ------------------------------------------------------------ 全库排名诊断
+
+
+class _FakeRanker:
+    """按给定顺序返回“整库排序”结果，替代真实的 rank_collection。"""
+
+    def __init__(self, ordered_documents):
+        self.ordered_documents = ordered_documents
+        self.calls = []
+
+    def __call__(self, collection, query):
+        self.calls.append((collection, query))
+        return self.ordered_documents
+
+
+def _manual_sample(case_id="manual-rank"):
+    return {
+        "id": case_id,
+        "question": "冷藏室温度范围？",
+        "answerable": True,
+        "history": [],
+        "requires_manual": True,
+        "source_doc": "manual.pdf",
+        "source_section": "第19页",
+        "retrieval_keywords": ["冷藏室", "温度"],
+        "difficulty": "medium",
+    }
+
+
+def test_evaluate_retrieval_reports_ranked_too_low():
+    store = _FakeVectorStore(policy_documents=[], manual_documents=[
+        _document("无关内容", page=20),
+        _document("仍然无关", page=21),
+    ])
+    ranked = [_document(f"无关 {index}", page=20) for index in range(10)]
+    ranked.append(_document("冷藏室温度可调", page=19))
+    ranker = _FakeRanker(ranked)
+
+    report = evaluate_retrieval(
+        samples=[_manual_sample()],
+        manager=store,
+        k_values=(1, 3, 5, 10),
+        diagnose_rank=True,
+        ranker=ranker,
+    )
+
+    case = report.cases[0]
+    assert case.gold_chunk_count == 1
+    assert case.gold_candidate_count == 1
+    assert case.gold_best_rank == 11
+    assert case.miss_kind == "ranked_too_low"
+    assert ranker.calls == [("manual", "冷藏室温度范围？")]
+    assert store.calls == [("manual", "冷藏室温度范围？", 10)]
+
+    oracle = report.to_dict()["oracle"]
+    assert oracle["corpus_sizes"] == {"manual": 11}
+    assert oracle["gold_location_found"] == 1
+    assert oracle["gold_candidate_found"] == 1
+    assert oracle["oracle_recall"] == 1.0
+    assert oracle["rank_buckets"]["<=10"] == 0
+    assert oracle["rank_buckets"][">100"] == 0
+    assert oracle["best_ranks"] == {"manual-rank": 11}
+    assert oracle["miss_kinds"] == {"ranked_too_low": 1}
+    assert oracle["by_collection"]["manual"]["median_rank"] == 11
+
+
+def test_evaluate_retrieval_reports_missing_from_corpus():
+    store = _FakeVectorStore(policy_documents=[], manual_documents=[])
+    ranker = _FakeRanker([_document("无关内容", page=20)])
+
+    report = evaluate_retrieval(
+        samples=[_manual_sample()],
+        manager=store,
+        top_k=10,
+        diagnose_rank=True,
+        ranker=ranker,
+    )
+
+    case = report.cases[0]
+    assert case.gold_chunk_count == 0
+    assert case.gold_candidate_count == 0
+    assert case.gold_best_rank is None
+    assert case.miss_kind == "missing_from_corpus"
+
+
+def test_evaluate_retrieval_reports_keyword_mismatch_on_gold_location():
+    store = _FakeVectorStore(policy_documents=[], manual_documents=[])
+    ranker = _FakeRanker([_document("冷藏室可调", page=19)])
+
+    report = evaluate_retrieval(
+        samples=[_manual_sample()],
+        manager=store,
+        top_k=10,
+        diagnose_rank=True,
+        ranker=ranker,
+    )
+
+    case = report.cases[0]
+    assert case.gold_chunk_count == 1
+    assert case.gold_candidate_count == 0
+    assert case.miss_kind == "keyword_mismatch_on_gold_location"
+
+
+def test_oracle_is_absent_without_diagnosis():
+    store = _FakeVectorStore(policy_documents=[
+        _document("无相关候选", section="其他规定"),
+    ], manual_documents=[])
+
+    report = evaluate_retrieval(
+        samples=[
+            {
+                "id": "legacy",
+                "question": "找不到的问题",
+                "answerable": True,
+                "history": [],
+                "source_doc": "after_sale.md",
+                "source_section": "退换货规定",
+                "retrieval_keywords": ["未送货"],
+                "difficulty": "hard",
+            }
+        ],
+        manager=store,
+        top_k=10,
+    )
+
+    assert report.to_dict()["oracle"] is None
+    assert report.cases[0].miss_kind == "no_relevant_candidate"
+
+
+def test_load_golden_set_accepts_pretty_printed_object(tmp_path):
+    first = {"id": "a", "question": "问题一"}
+    second = {"id": "b", "question": "问题二", "notes": "跨行"}
+    path = tmp_path / "golden.jsonl"
+    path.write_text(
+        json.dumps(first, ensure_ascii=False)
+        + "\n"
+        + json.dumps(second, ensure_ascii=False, indent=2)
+        + "\n",
+        encoding="utf-8",
+    )
+
+    samples = load_golden_set(path)
+
+    assert [sample["id"] for sample in samples] == ["a", "b"]
+
+
+def test_write_report_renders_oracle_section(tmp_path):
+    payload = {
+        "top_k": 10,
+        "k_values": [1, 3, 5, 10],
+        "evaluated": 1,
+        "excluded": 0,
+        "hits": 0,
+        "recall": 0.0,
+        "failed_cases": ["pdf-temp-001"],
+        "failure_analysis": [],
+        "cases": [
+            {
+                "case_id": "pdf-temp-001",
+                "source_section": "第19页",
+                "corpus_size": 625,
+                "gold_chunk_count": 2,
+                "gold_candidate_count": 1,
+                "gold_best_rank": 71,
+                "miss_kind": "ranked_too_low",
+            }
+        ],
+        "oracle": {
+            "enabled": True,
+            "evaluated": 1,
+            "corpus_sizes": {"manual": 625},
+            "gold_location_found": 1,
+            "gold_candidate_found": 1,
+            "oracle_recall": 1.0,
+            "rank_buckets": {
+                "<=1": 0,
+                "<=3": 0,
+                "<=10": 0,
+                "<=20": 0,
+                "<=50": 0,
+                "<=100": 1,
+                ">100": 0,
+            },
+            "median_rank": 71,
+            "max_rank": 71,
+            "miss_kinds": {"ranked_too_low": 1},
+            "best_ranks": {"pdf-temp-001": 71},
+            "by_collection": {
+                "manual": {
+                    "evaluated": 1,
+                    "gold_location_found": 1,
+                    "gold_candidate_found": 1,
+                    "oracle_recall": 1.0,
+                    "rank_buckets": {
+                        "<=1": 0,
+                        "<=3": 0,
+                        "<=10": 0,
+                        "<=20": 0,
+                        "<=50": 0,
+                        "<=100": 1,
+                        ">100": 0,
+                    },
+                    "median_rank": 71,
+                    "max_rank": 71,
+                }
+            },
+        },
+    }
+
+    json_path = write_report(tmp_path, "retrieval", payload)
+    document = json.loads(json_path.read_text(encoding="utf-8"))
+    assert document["oracle"]["max_rank"] == 71
+
+    markdown = (tmp_path / "rag_eval_retrieval.md").read_text(encoding="utf-8")
+    assert "全库排名诊断（Oracle）" in markdown
+    assert "| 71 |" in markdown
+    assert "库内存在但排序过低" in markdown

@@ -37,6 +37,11 @@ class SiliconFlowEmbeddings(OpenAIEmbeddings):
 
     硅基流动兼容 OpenAI 协议, 因此复用 OpenAIEmbeddings,
     只把 base_url / api_key / model 替换成配置文件中的硅基流动参数。
+
+    check_embedding_ctx_length 必须为 False: 设为 True(库默认)时 langchain 会先用
+    tiktoken(cl100k_base) 把文本编码成 token id 再发给 API; 而 bge-m3 的分词器是
+    XLM-RoBERTa 系, cl100k 的 id 在它的词表里对应完全不同的 token, 语义会被破坏。
+    实测同一文本两条路径的向量余弦只有 0.275, 且重建前 manual 页码命中@3 仅 5%。
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -45,6 +50,8 @@ class SiliconFlowEmbeddings(OpenAIEmbeddings):
             openai_api_key=settings.EMBEDDING_API_KEY,
             openai_api_base=settings.EMBEDDING_BASE_URL,
             model=settings.EMBEDDING_MODEL,
+            # 发送原文而非 tiktoken token id, 详见类 docstring。
+            check_embedding_ctx_length=False,
             **kwargs,
         )
 
@@ -299,6 +306,45 @@ class VectorStoreManager:
     ) -> List[Document]:
         """异步搜索说明书文档"""
         return await self._asearch(self.manual_collection, MANUAL_COLLECTION_NAME, query, filter_conditions, top_k)
+
+    def rank_collection(
+        self,
+        collection_name: str,
+        query: str,
+        filter_conditions: Optional[Dict[str, Any]] = None,
+    ) -> List[Document]:
+        """按相似度返回整个集合的有序结果, 仅供评测诊断使用。
+
+        与检索走完全相同的 embedding 路径(self.embeddings.embed_query), 因此名次与
+        ``similarity_search_with_score`` 一致; 不能改用 ``query_texts``, 否则原生集合
+        会用 Chroma 默认 embedding 模型, 结果不可比。
+        """
+        collection = self._get_native_collection(collection_name)
+        total = collection.count()
+        if total == 0:
+            return []
+        if filter_conditions:
+            filter_conditions = _normalize_filter_conditions(filter_conditions)
+        try:
+            result = collection.query(
+                query_embeddings=[self.embeddings.embed_query(query)],
+                n_results=total,
+                where=filter_conditions,
+                include=["documents", "metadatas"],
+            )
+        except chromadb.errors.ChromaError as e:
+            logger.error("全库排序失败", collection=collection_name, error=str(e))
+            raise
+        except openai.APIError as e:
+            logger.error("硅基流动embedding接口调用失败", collection=collection_name, error=str(e))
+            raise
+
+        documents = (result.get("documents") or [[]])[0]
+        metadatas = (result.get("metadatas") or [[]])[0]
+        return [
+            Document(page_content=content or "", metadata=dict(metadata or {}))
+            for content, metadata in zip(documents, metadatas)
+        ]
 
     # ------------------------------------------------------------------ 写入
     def _add(self, collection: Chroma, collection_name: str, documents: List[Document]) -> List[str]:

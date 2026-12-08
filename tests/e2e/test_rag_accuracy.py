@@ -45,6 +45,30 @@ def test_retrieval_recall_at_k_meets_threshold(real_stack):
     assert report.recall >= MIN_RECALL
 
 
+def test_golden_set_content_is_indexed(real_stack):
+    """语料健康度门禁：只卡「目标内容没入库」，不卡名次。
+
+    名次会随 embedding/切块调整而波动，不适合做硬阈值；但黄金集指向的内容如果在
+    库里根本不存在，说明构建或切块有缺口，必须直接失败。
+    """
+
+    report = evaluate_retrieval(
+        load_golden_set(), top_k=TOP_K, diagnose_rank=True
+    )
+    missing = [
+        case.case_id for case in report.cases if case.miss_kind == "missing_from_corpus"
+    ]
+    oracle = report.oracle_summary() or {}
+    print(
+        f"语料诊断：期望位置存在 {oracle.get('gold_location_found', 0)}/"
+        f"{oracle.get('evaluated', 0)}，候选存在 {oracle.get('gold_candidate_found', 0)}/"
+        f"{oracle.get('evaluated', 0)}，最差名次 {oracle.get('max_rank')}"
+    )
+
+    assert report.evaluated > 0, "没有可评测样本：请先构建知识库"
+    assert not missing, f"黄金集目标内容未入库：{missing}"
+
+
 def test_answer_accuracy_meets_threshold(real_stack):
     """用多轮采样的平均准确率判定；单轮结果仅供定位，不参与断言。"""
 
