@@ -9,9 +9,10 @@
     python -m scripts.evaluate_rag --mode all
 
 采样口径（为什么要有 --repeat）：
-项目不固定 LLM 的 temperature，单次运行的准确率会漂移（同一份代码实测出现过 12/24 与
-13/24）。因此定阈值前必须先用 --repeat 多跑几轮，用 mean/min/max 和「不稳定题目」清单
-作为依据；单次结果不能用来调阈值，也不能用来判定改动是否有效。
+LLM temperature 已按用途固定（路由 0.2 / 回答生成 0.4，见 settings.py），但模型服务端
+仍可能有微小漂移，单次运行的准确率仍会有小幅波动（temperature 未固定时代实测出现过
+12/24 与 13/24）。因此定阈值前先用 --repeat 多跑几轮，用 mean/min/max 和「不稳定题目」
+清单作为依据；单次结果仍不建议直接用来调阈值。
 
 评测口径（题目全部来自 rag/eval/golden_set_v1.0.jsonl，不生成任何假数据）：
 - retrieval：只检索一次 Top-10，并在同一条有序结果链上计算 Recall@1/3/5/10；
@@ -20,8 +21,8 @@
 - retrieval 附带全库排名诊断（默认开启，--no-diagnose-rank 关闭）：额外对整库排序，
   记录目标位置/关键词候选的真实最佳名次，把「语料缺失」「关键词不匹配」「排序太低」
   分开，避免都笼统归因成「无相关候选」；
-- answers：跑完整主图，expected_behavior 一致 + must_include 全中 +
-  must_not_include 全不出现。
+- answers：跑完整主图，expected_behavior 一致 + must_include 全中 + must_not_include 全不出现；
+  关键词判定前做归一化（去引号/空白），避免「"0"档」vs「0档」这类字面误杀；
 
 被排除的样本会在报告里计数并可复现：
 - 不可回答样本（answerable=false）不参与召回计算，避免用「本来就查不到」拉低召回；
@@ -631,6 +632,23 @@ def behavior_of(response: Any) -> str:
     return "answer"
 
 
+# 归一化字符表：引号（ASCII + 中文弯引号）与空白。
+# must_include 原文常带引号（如「"0"档」），模型答案里引号位置/种类不同（"0"档），
+# 字面匹配会误杀语义正确的回答；关键词与答案统一去掉引号和空白后再做子串判定。
+_QUOTE_TABLE = str.maketrans("", "", "\"'“”‘’")
+_WHITESPACE_TABLE = str.maketrans("", "", " \t\r\n\u3000")
+
+
+def _normalize_keyword(keyword: str) -> str:
+    """关键词归一化：去首尾空白、引号、内部空白。"""
+    return (keyword or "").strip().translate(_QUOTE_TABLE).replace(" ", "")
+
+
+def _normalize_text(text: str) -> str:
+    """答案文本归一化：去引号与全部空白。"""
+    return (text or "").translate(_WHITESPACE_TABLE).translate(_QUOTE_TABLE)
+
+
 @dataclass
 class AnswerCase:
     """单题回答明细。"""
@@ -659,6 +677,7 @@ class AnswerReport:
     skipped_multi_turn: int
     passed: int
     cases: List[AnswerCase]
+    multi_turn: int = 0  # 参与评测的多轮题数（history 非空）
 
     @property
     def accuracy(self) -> float:
@@ -669,6 +688,7 @@ class AnswerReport:
             "evaluated": self.evaluated,
             "skipped_multi_turn": self.skipped_multi_turn,
             "passed": self.passed,
+            "multi_turn": self.multi_turn,
             "accuracy": self.accuracy,
             "failed_cases": [case.case_id for case in self.cases if not case.passed],
             "cases": [
@@ -689,8 +709,8 @@ class AnswerReport:
 class RepeatedAnswerReport:
     """同一批样本重复采样的统计结果。
 
-    项目不固定 LLM 的 temperature，单次运行的 accuracy 会漂移（同一份代码实测出现过
-    12/24 与 13/24），因此门禁只能用多轮重复采样的统计量，不能用单次结果。
+    temperature 已按用途固定（路由 0.2 / 回答生成 0.4），但服务端仍有微小漂移，
+    单次运行的 accuracy 会有小幅波动，因此门禁仍用多轮重复采样的统计量，不用单次结果。
     """
 
     repeats: int
@@ -704,6 +724,12 @@ class RepeatedAnswerReport:
     @property
     def skipped_multi_turn(self) -> int:
         return self.rounds[0].skipped_multi_turn if self.rounds else 0
+
+    @property
+    def multi_turn(self) -> int:
+        """参与评测的多轮题数（各轮相同）。"""
+
+        return self.rounds[0].multi_turn if self.rounds else 0
 
     def _round_accuracies(self) -> List[float]:
         return [round_report.accuracy for round_report in self.rounds]
@@ -751,6 +777,7 @@ class RepeatedAnswerReport:
             "repeats": self.repeats,
             "evaluated": self.evaluated,
             "skipped_multi_turn": self.skipped_multi_turn,
+            "multi_turn": self.multi_turn,
             "round_accuracies": self._round_accuracies(),
             "mean_accuracy": self.mean_accuracy,
             "min_accuracy": self.min_accuracy,
@@ -764,23 +791,33 @@ async def _evaluate_answers_async(
     samples: Iterable[Dict[str, Any]],
     limit: Optional[int],
 ) -> AnswerReport:
-    """逐题跑主图；每题独立 session_id，避免跨题串上下文。"""
+    """逐题跑主图；每题独立 session_id，避免跨题串上下文。
+
+    多轮题（history 非空）：同一 session 顺序回放 history 里的 user 轮次，
+    图自行生成 assistant 回复（golden set 的 assistant 轮次仅作参考对话），
+    最后对末轮问题做行为/关键词判定。
+    """
 
     # 仅在回答评测时加载完整 Agent 图，检索评测不依赖 LLM/Redis 配置。
     from agent.main_graph import process_query
 
     cases: List[AnswerCase] = []
-    skipped = 0
-    # 跳过多轮对话
+    multi_turn_count = 0
     for sample in samples:
-        if sample.get("history"):
-            skipped += 1
-            continue
         # 通过--limit参数挑部分数据集去跑
         if limit is not None and len(cases) >= limit:
             break
 
-        response = await process_query(sample["question"], f"rag-eval-{uuid.uuid4().hex}")
+        session_id = f"rag-eval-{uuid.uuid4().hex}"
+        history = sample.get("history") or []
+        if history:
+            multi_turn_count += 1
+            # 只回放 user 轮次；assistant 轮次由图自己生成，不能伪造。
+            for turn in history:
+                if turn.get("role") == "user":
+                    await process_query(turn["content"], session_id)
+
+        response = await process_query(sample["question"], session_id)
         answer_text = response.response
         cases.append(
             AnswerCase(
@@ -788,19 +825,24 @@ async def _evaluate_answers_async(
                 expected_behavior=sample["expected_behavior"],
                 actual_behavior=behavior_of(response),
                 missing_keywords=[
-                    keyword for keyword in sample.get("must_include") or [] if keyword not in answer_text
+                    keyword
+                    for keyword in sample.get("must_include") or []
+                    if _normalize_keyword(keyword) not in _normalize_text(answer_text)
                 ],
                 forbidden_hits=[
-                    keyword for keyword in sample.get("must_not_include") or [] if keyword in answer_text
+                    keyword
+                    for keyword in sample.get("must_not_include") or []
+                    if _normalize_keyword(keyword) in _normalize_text(answer_text)
                 ],
             )
         )
 
     return AnswerReport(
         evaluated=len(cases),
-        skipped_multi_turn=skipped,
+        skipped_multi_turn=0,
         passed=sum(1 for case in cases if case.passed),
         cases=cases,
+        multi_turn=multi_turn_count,
     )
 
 
@@ -1033,10 +1075,10 @@ def _render_markdown(mode: str, payload: Dict[str, Any]) -> str:
                             f"{location}：{result.get('content_preview') or '-'}"
                         )
     elif mode == "answers_repeated":
-        lines.append("- 指标：回答准确率（多轮重复采样；temperature 未固定，单次结果不可作判据）")
+        lines.append("- 指标：回答准确率（多轮重复采样；temperature 已固定，仍用多轮均值抗服务端漂移）")
         lines.append(
             f"- 采样：重复 {payload['repeats']} 轮，每轮评测 {payload['evaluated']} 条，"
-            f"跳过多轮 {payload['skipped_multi_turn']} 条"
+            f"其中多轮 {payload['multi_turn']} 条"
         )
         round_text = " / ".join(
             f"{round_payload['passed']}/{round_payload['evaluated']}"
@@ -1122,7 +1164,7 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         "--repeat",
         type=int,
         default=1,
-        help="answers 模式重复采样轮数；>1 时用 mean/min/max 代替单次准确率（temperature 未固定）",
+        help="answers 模式重复采样轮数；>1 时用 mean/min/max 代替单次准确率（temperature 已固定，仍建议多轮）",
     )
     parser.add_argument(
         "--golden-set", default=str(GOLDEN_SET_PATH)

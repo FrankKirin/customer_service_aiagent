@@ -32,6 +32,12 @@ confidence 填写标准（只表示你对 query_type 判断的把握，不表示
 - 0.4~0.5：policy 与 manual 都说得通，或信息不足以判断。
 - 0.0~0.3：只能靠猜，此时应同时按上面第 4 条处理指代与缺失信息。
 
+issue_type 只在 query_type=manual 时填写，其余情况填 null。取值只能是以下三个之一：
+- operation：功能操作/设置类（解锁、调温、模式设置等）
+- maintenance：清洁保养/维护类（除霜、清洁、更换灯泡等）
+- troubleshooting：故障现象/排查类（异响、不制冷、不工作等）
+无法判断时填 null，不要填主题名或自由文本。
+
 会话历史：
 {history or "无"}
 

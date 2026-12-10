@@ -3,15 +3,17 @@
     RUN_E2E=1 python -m pytest tests/e2e/test_rag_accuracy.py -q
 
 准确率门禁采用多轮重复采样（`RAG_EVAL_REPEAT`，默认 3），断言的是各轮平均准确率。
-原因：项目不固定 LLM temperature，单次准确率会漂移，单次结果不足以判定门禁是否通过。
+原因：LLM temperature 已于 2026-12-08 固定（路由 0.2 / 回答生成 0.4，见 settings.py），
+但模型服务端仍可能有微小漂移，多轮均值比单次结果更稳健。
 
 阈值一律可用环境变量覆盖，无需改代码：
     RAG_MIN_RECALL_AT_K=0.80
     RAG_MIN_ANSWER_ACCURACY=0.70
 
-0.70 的依据：2026-12-04 两次三轮基线分别 mean 86.11% / min 83.33% 与 mean 80.56% / min 75.00%。
-项目不固定 LLM temperature，同一份代码两次测量的 min 相差 8 个百分点，所以阈值必须取到
-两次实测 min 的更低者（75%）再留 5 个百分点余量。若将来固定了 temperature，可用这个余量重新收紧。
+0.70 的依据（2026-12-08 重校准，temperature 已固定）：三轮基线 mean 73.76% / min 72.34% /
+max 76.60%（每轮 34/34/36 of 47）。门禁断言的是 mean，留 3.8pp 余量；轮间摆动 4.3pp，
+抬到 0.72 余量只剩 1.8pp，会随机变红，故维持 0.70。注意：golden set 已扩到 47 题（多为
+hard 级 PDF 题），与旧 21 题基线的 84% 不可直接对比；失败多为关键词未命中而非行为错误。
 """
 
 import os

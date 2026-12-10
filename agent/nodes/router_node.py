@@ -6,7 +6,7 @@ import openai
 from pydantic import BaseModel, Field, ValidationError
 
 from core.logger import logger
-from llm.base_llm import json_llm
+from llm.base_llm import router_llm
 
 from ..prompts.router_prompt import build_router_prompt
 from ..routing_rules import (
@@ -17,9 +17,12 @@ from ..routing_rules import (
 )
 from ..state import OrchestratorState
 from ..utils.context import build_router_history
-from ..utils.json_parser import parse_json_model
+from ..utils.json_parser import extract_json_object
 
 LLM_MIN_CONFIDENCE = 0.5
+
+# issue_type 合法取值；与 RouterLLMOutput 的 Literal 保持一致。
+_VALID_ISSUE_TYPES = ("operation", "maintenance", "troubleshooting")
 
 
 class RouterLLMOutput(BaseModel):
@@ -151,11 +154,22 @@ async def _call_router_llm(state: OrchestratorState) -> RouterLLMOutput:
         clarification_pending=state.needs_clarification,
         clarified_info=state.clarified_info,
     )
-    response = await json_llm.ainvoke(prompt)
+    response = await router_llm.ainvoke(prompt)
     content = response.content
     if not isinstance(content, str):
         raise ValueError("路由模型返回内容不是文本")
-    return parse_json_model(content, RouterLLMOutput)
+
+    payload = extract_json_object(content)
+    issue_type = payload.get("issue_type")
+    if issue_type not in _VALID_ISSUE_TYPES:
+        # 模型填了主题名等非法值：置空而不是让整条校验失败。
+        # query_type/confidence 等有效字段继续生效，与 confidence 缺失给
+        # 中性值的容错哲学一致；issue_type 丢失只是少一层检索过滤。
+        if issue_type is not None:
+            logger.warning("issue_type 非法置空", query=state.user_query, issue_type=issue_type)
+        payload["issue_type"] = None
+
+    return RouterLLMOutput.model_validate(payload)
 
 
 async def router_node(state: OrchestratorState) -> dict:

@@ -108,7 +108,7 @@ def test_clarification_then_policy_answer_reuses_same_thread(monkeypatch):
         "insufficient_info": False,
         "follow_up_question": "",
     }
-    monkeypatch.setattr(router_module, "json_llm", SequenceJSONLLM(router_payloads))
+    monkeypatch.setattr(router_module, "router_llm", SequenceJSONLLM(router_payloads))
     monkeypatch.setattr(policy_agent, "PolicyRetrieverTool", FakePolicyRetriever())
     monkeypatch.setattr(policy_agent, "json_llm", FakeJSONLLM(policy_payload))
     monkeypatch.setattr(main_graph, "get_checkpointer", lambda: InMemorySaver())

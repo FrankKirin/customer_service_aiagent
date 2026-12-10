@@ -148,6 +148,17 @@ python -m scripts.evaluate_rag --mode all
   剩余 4 条 `ranked_too_low`（都是“第19页/第35页”与邻近页语义接近的题）；
 - 排除 9 条（不可回答 7 + 多轮 2）。
 
+回答基线（2026-12-09，P0 归一化后三轮采样，47 题可评）：
+- 通过数 36/37/39，`mean 79.43% / min 76.60% / max 82.98%`（P0 前 73.76%/72.34%/76.60%，
+  +5.67pp）；转绿 keg-AS-004 / keg-AS-019 / pdf-fault-001；不稳定题 8 个
+  （keg-AS-024 / keg-AS-026 / pdf-temp-002 / pdf-temp-005 / pdf-nf-003 /
+  pdf-nf-005 / pdf-maint-002 / pdf-unans-001）；
+- 失败构成：仍挂的稳定题全部是「模型改写措辞导致关键词字面不匹配」
+  （pdf-fault-002~004 / pdf-safe-001~002 / pdf-recycle-001 / keg-AS-025），
+  行为不一致剩 pdf-recycle-001（answer→refuse）与 pdf-unans-001（clarify→answer）；
+- 明细见 `confidence_rules.md` §6.2；报告 `reports/evaluation/rag_eval_answers_repeated.json`
+  （不进版本库，摘要已摘录本文档）。
+
 修复前基线（同日，`check_embedding_ctx_length=True` 的 token-id 路径）：
 
 - Recall@1/3/5/10 = 10.53% / 47.37% / 47.37% / 52.63%；
@@ -162,7 +173,7 @@ python -m scripts.evaluate_rag --mode all
 | --- | --- | --- |
 | `RAG_EVAL_TOP_K` | 4 | 召回 k |
 | `RAG_MIN_RECALL_AT_K` | 0.80 | 召回率下限（基线 100%，留下跌空间但能发现退化） |
-| `RAG_MIN_ANSWER_ACCURACY` | 0.70 | 回答准确率下限，**待按首次 answers 基线收紧** |
+| `RAG_MIN_ANSWER_ACCURACY` | 0.70 | 回答准确率下限；2026-12-08 按固定 temperature 后的三轮基线（mean 73.76%）重校准，维持 0.70 |
 | `RAG_EVAL_ANSWER_LIMIT` | 0（不限） | 单次评测的 LLM 调用上限 |
 
 ## 6. 已知限制

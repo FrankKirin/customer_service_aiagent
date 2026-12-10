@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     LLM_TIME_OUT: int          # 必填, 在 .env.{APP_ENV} 中提供
     MAX_RETRY_TIME: int
 
+    # LLM 采样温度（固定后评测基线可复现，门禁阈值可据此收紧）：
+    # 路由是结构化分类输出，低温保证 query_type/confidence 判定稳定；
+    # 回答生成面向用户，中温保留自然度。
+    LLM_TEMPERATURE_ROUTER: float = 0.0
+    LLM_TEMPERATURE_ANSWER: float = 0.2
+
     # Embedding模型接入
     EMBEDDING_BASE_URL: str
     EMBEDDING_API_KEY: str

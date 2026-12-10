@@ -151,6 +151,36 @@ def test_router_forces_clarification_for_ambiguous_first_turn_even_when_confiden
     assert update["missing_info"] == ["query_scope"]
 
 
+def test_router_llm_sanitizes_invalid_issue_type(monkeypatch):
+    """模型填了 issue_type 主题名时置空，query_type 等有效字段不受影响。"""
+
+    monkeypatch.setattr(
+        router_module,
+        "router_llm",
+        FakeJSONLLM({"query_type": "manual", "confidence": 0.9, "issue_type": "灯泡更换"}),
+    )
+    state = OrchestratorState(user_query="如何更换冰箱内的普通灯泡？")
+
+    output = asyncio.run(router_module._call_router_llm(state))
+
+    assert output.query_type == "manual"
+    assert output.confidence == 0.9
+    assert output.issue_type is None
+
+
+def test_router_llm_keeps_valid_issue_type(monkeypatch):
+    monkeypatch.setattr(
+        router_module,
+        "router_llm",
+        FakeJSONLLM({"query_type": "manual", "confidence": 0.9, "issue_type": "maintenance"}),
+    )
+    state = OrchestratorState(user_query="除霜时应该注意什么？")
+
+    output = asyncio.run(router_module._call_router_llm(state))
+
+    assert output.issue_type == "maintenance"
+
+
 def test_clarification_node_builds_template_question_from_missing_field():
     state = OrchestratorState(
         user_query="我这个能换吗？",
