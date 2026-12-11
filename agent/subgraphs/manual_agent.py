@@ -6,10 +6,12 @@
 
 from typing import List, Literal, Optional, Sequence
 
+import json
+
 import chromadb
 import openai
 from langchain_core.documents import Document
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from core.logger import logger
 from langgraph.graph import END, START, StateGraph
@@ -18,6 +20,7 @@ from llm.base_llm import json_llm
 from ..prompts.manual_prompt import MANUAL_PROMPT_TEMPLATE
 from ..routing_rules import extract_slots
 from ..state import ManualAgentState
+from ..tools.clarification_tool import SLOT_KEYS
 from ..tools.manual_retriever import ManualRetrieverTool
 from ..utils.documents import (
     build_citations,
@@ -25,7 +28,7 @@ from ..utils.documents import (
     normalize_documents,
 )
 from ..utils.json_parser import parse_json_model
-from ..utils.response_text import append_support_phone, is_clarification
+from ..utils.response_text import append_support_phone
 from ..utils.safety import extract_safety_warnings
 
 MANUAL_TOP_K = 8
@@ -47,7 +50,16 @@ class ManualAnswer(BaseModel):
     requires_expert: bool = False
     complexity_level: Literal["low", "medium", "high"] = "low"
     tools_needed: List[str] = Field(default_factory=list)
-    follow_up_question: str = ""
+    # 缺失的用户信息槽位（枚举值来自 SLOT_KEYS 注册表）；资料未覆盖时为空列表
+    missing_slots: List[str] = Field(default_factory=list)
+
+    @field_validator("missing_slots")
+    @classmethod
+    def _check_slots(cls, value: List[str]) -> List[str]:
+        invalid = [slot for slot in value if slot not in SLOT_KEYS]
+        if invalid:
+            raise ValueError(f"未知槽位: {invalid}，可选: {list(SLOT_KEYS)}")
+        return value
 
 
 def _subgraph_query(state: ManualAgentState) -> str:
@@ -185,6 +197,7 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
     prompt = MANUAL_PROMPT_TEMPLATE.format(
         documents=documents_to_prompt_context(documents),
         question=_subgraph_query(state),
+        slot_list=json.dumps(list(SLOT_KEYS), ensure_ascii=False),
     )
 
     try:
@@ -228,9 +241,7 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
             "或联系人工客服进一步核实。"
         )
 
-    needs_clarification = is_clarification(
-        answer.follow_up_question, answer.insufficient_info
-    )
+    needs_clarification = bool(answer.missing_slots)
     if needs_clarification:
         citations = []
     should_escalate = (
@@ -261,7 +272,7 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
         "source_citations": citations,
         "should_escalate": should_escalate,
         "needs_clarification": needs_clarification,
-        "clarification_question": answer.follow_up_question.strip(),
+        "missing_slots": answer.missing_slots,
         "steps": steps,
         "safety_warnings": safety_warnings,
         "requires_expert": answer.requires_expert,

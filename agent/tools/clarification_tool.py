@@ -2,9 +2,6 @@
 信息澄清工具
 当查询缺少关键信息时，向用户提问澄清
 
-约定（见 .clinerules）:
-- 异常精确捕获, 不使用裸 Exception
-- _arun 不调用 _run, 异步入口独立实现
 """
 
 from typing import Dict, List
@@ -27,6 +24,24 @@ FIELD_PROMPTS: Dict[str, str] = {
     "region": "请问您所在的地区是？",
     "issue_type": "请问您遇到的是什么类型的问题？",
 }
+
+# 槽位注册表（唯一事实源）：子图缺失枚举、提示词字段列表、模板表键集合
+# 全部从这里派生；增减 slot 只改这里，改漏由下面的启动自检兜底。
+SLOT_KEYS: tuple[str, ...] = (
+    "query_scope",
+    "purchase_channel",
+    "received_days",
+    "fault_type",
+    "repair_count",
+    "warranty_proof",
+    "product_model",
+    "product_line",
+    "region",
+    "issue_type",
+)
+
+# 模板表键必须恰好等于注册表：改一处漏一处直接启动失败，而不是运行时才暴露。
+assert set(FIELD_PROMPTS) == set(SLOT_KEYS), "FIELD_PROMPTS 与 SLOT_KEYS 键集合不一致"
 
 
 class ClarificationToolSchema(BaseModel):

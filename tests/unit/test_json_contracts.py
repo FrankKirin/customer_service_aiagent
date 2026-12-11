@@ -31,13 +31,23 @@ def test_policy_contract_accepts_valid_payload():
       "violations": [],
       "used_sources": ["S1"],
       "insufficient_info": false,
-      "follow_up_question": ""
+      "missing_slots": []
     }
     ```"""
 
     answer = parse_json_model(payload, PolicyAnswer)
     assert answer.applicability == "applicable"
     assert answer.used_sources == ["S1"]
+
+
+def test_policy_contract_rejects_unknown_missing_slot():
+    payload = {
+        "answer": "回答",
+        "used_sources": ["S1"],
+        "missing_slots": ["received_day"],  # 拼写错误必须报错，而不是静默接受
+    }
+    with pytest.raises(ValidationError):
+        PolicyAnswer.model_validate(payload)
 
 
 def test_policy_contract_rejects_unknown_applicability():

@@ -6,9 +6,11 @@
 
 from typing import List, Literal
 
+import json
+
 import chromadb
 import openai
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from core.logger import logger
 from langgraph.graph import END, START, StateGraph
@@ -16,6 +18,7 @@ from llm.base_llm import json_llm
 
 from ..prompts.policy_prompt import POLICY_PROMPT_TEMPLATE
 from ..state import PolicyAgentState
+from ..tools.clarification_tool import SLOT_KEYS
 from ..tools.policy_retriever import PolicyRetrieverTool
 from ..utils.documents import (
     build_citations,
@@ -23,7 +26,7 @@ from ..utils.documents import (
     normalize_documents,
 )
 from ..utils.json_parser import parse_json_model
-from ..utils.response_text import append_support_phone, is_clarification
+from ..utils.response_text import append_support_phone
 
 POLICY_TOP_K = 5
 NO_POLICY_DOCUMENTS_ANSWER = (
@@ -41,7 +44,16 @@ class PolicyAnswer(BaseModel):
     violations: List[str] = Field(default_factory=list)
     used_sources: List[str] = Field(default_factory=list)
     insufficient_info: bool = False
-    follow_up_question: str = ""
+    # 缺失的用户信息槽位（枚举值来自 SLOT_KEYS 注册表）；资料未覆盖时为空列表
+    missing_slots: List[str] = Field(default_factory=list)
+
+    @field_validator("missing_slots")
+    @classmethod
+    def _check_slots(cls, value: List[str]) -> List[str]:
+        invalid = [slot for slot in value if slot not in SLOT_KEYS]
+        if invalid:
+            raise ValueError(f"未知槽位: {invalid}，可选: {list(SLOT_KEYS)}")
+        return value
 
 
 def _subgraph_query(state: PolicyAgentState) -> str:
@@ -101,8 +113,8 @@ async def policy_retrieve_node(state: PolicyAgentState) -> dict:
 async def policy_analyze_node(state: PolicyAgentState) -> dict:
     """依据真实政策原文生成结构化回答和引用。
        处理:
-            拿到json的response，如果有follow_up_question，就不升级人工处理
-            澄清逻辑：如果需要澄清，就不升级人工客服，否则信息不足转人工；引用为空转人工
+            拿到json的response；missing_slots 非空即澄清（缺用户信息），
+            否则信息不足（insufficient_info）转人工；引用为空转人工
     """
 
     documents = state.documents
@@ -112,6 +124,7 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
     prompt = POLICY_PROMPT_TEMPLATE.format(
         documents=documents_to_prompt_context(documents),
         question=_subgraph_query(state),
+        slot_list=json.dumps(list(SLOT_KEYS), ensure_ascii=False),
     )
 
     try:
@@ -147,9 +160,7 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
             "或联系人工客服进一步核实。"
         )
 
-    needs_clarification = is_clarification(
-        answer.follow_up_question, answer.insufficient_info
-    )
+    needs_clarification = bool(answer.missing_slots)
     if needs_clarification:
         citations = []
     should_escalate = (
@@ -173,7 +184,7 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
         "source_citations": citations,
         "should_escalate": should_escalate,
         "needs_clarification": needs_clarification,
-        "clarification_question": answer.follow_up_question.strip(),
+        "missing_slots": answer.missing_slots,
         "policy_applicability": answer.applicability,
         "policy_conditions": answer.conditions,
         "policy_violations": answer.violations,

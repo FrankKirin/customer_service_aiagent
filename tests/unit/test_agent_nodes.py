@@ -4,7 +4,9 @@ import asyncio
 import json
 from typing import Any
 
+import pytest
 from langchain_core.documents import Document
+from pydantic import ValidationError
 from langchain_core.messages import AIMessage, HumanMessage
 
 import agent.nodes.router_node as router_module
@@ -204,7 +206,7 @@ def test_policy_analyze_builds_citation_from_retrieved_document(monkeypatch):
         "violations": [],
         "used_sources": ["S1"],
         "insufficient_info": False,
-        "follow_up_question": "",
+        "missing_slots": [],
     }
     monkeypatch.setattr(policy_module, "json_llm", FakeJSONLLM(payload))
     document = _policy_document()
@@ -233,7 +235,7 @@ def test_manual_generate_appends_real_safety_warning_and_steps(monkeypatch):
         "requires_expert": False,
         "complexity_level": "low",
         "tools_needed": [],
-        "follow_up_question": "",
+        "missing_slots": [],
     }
     monkeypatch.setattr(manual_module, "json_llm", FakeJSONLLM(payload))
     document = _manual_document()
@@ -252,6 +254,75 @@ def test_manual_generate_appends_real_safety_warning_and_steps(monkeypatch):
     assert "安全提示：" in update["final_answer"]
     assert update["steps"] == ["接通电源前阅读说明书。"]
     assert update["source_citations"][0].source.page == 2
+
+
+def test_policy_analyze_marks_clarification_from_missing_slots(monkeypatch):
+    import agent.subgraphs.policy_agent as policy_module
+
+    payload = {
+        "answer": "不制冷属于性能故障，7日内可退货，15日内只能换货或修理。",
+        "applicability": "conditional",
+        "conditions": ["7日内", "性能故障"],
+        "violations": [],
+        "used_sources": ["S1"],
+        "insufficient_info": True,
+        "missing_slots": ["received_days"],
+    }
+    monkeypatch.setattr(policy_module, "json_llm", FakeJSONLLM(payload))
+    document = _policy_document()
+    state = PolicyAgentState(
+        user_query="我冰箱不制冷了，能退货吗？",
+        context_query="我冰箱不制冷了，能退货吗？",
+        documents=[document],
+    )
+
+    update = asyncio.run(policy_module.policy_analyze_node(state))
+
+    assert update["needs_clarification"] is True
+    assert update["missing_slots"] == ["received_days"]
+    # 澄清优先于转人工：缺用户信息时不应升级人工
+    assert update["should_escalate"] is False
+
+
+def test_manual_generate_marks_clarification_from_missing_slots(monkeypatch):
+    import agent.subgraphs.manual_agent as manual_module
+
+    payload = {
+        "issue_summary": "说明书覆盖了故障排查，但无法定位到具体页面。",
+        "steps": [],
+        "used_sources": ["S1"],
+        "insufficient_info": False,
+        "requires_expert": False,
+        "complexity_level": "low",
+        "tools_needed": [],
+        "missing_slots": ["product_model"],
+    }
+    monkeypatch.setattr(manual_module, "json_llm", FakeJSONLLM(payload))
+    document = _manual_document()
+    state = manual_module.ManualAgentState(
+        user_query="说明书里 E1 故障码怎么处理？",
+        context_query="说明书里 E1 故障码怎么处理？",
+        documents=[document],
+        safety_warnings=[],
+    )
+
+    update = asyncio.run(manual_module.manual_generate_node(state))
+
+    assert update["needs_clarification"] is True
+    assert update["missing_slots"] == ["product_model"]
+
+
+def test_answer_contract_rejects_unknown_missing_slot():
+    from agent.subgraphs.policy_agent import PolicyAnswer
+
+    with pytest.raises(ValidationError):
+        PolicyAnswer.model_validate(
+            {
+                "answer": "可以",
+                "used_sources": ["S1"],
+                "missing_slots": ["received_day"],  # 少个 s：拼写错误必须报错
+            }
+        )
 
 
 def test_finalize_keeps_clarification_invariant_when_question_is_empty():

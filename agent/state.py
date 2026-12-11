@@ -69,6 +69,9 @@ class PolicyAgentState(BaseModel):
     documents: List[Document] = Field(
         default_factory=list, description="真实检索到的政策文档片段"
     )
+    missing_slots: List[str] = Field(
+        default_factory=list, description="缺失的用户信息槽位（来自 SLOT_KEYS 注册表）"
+    )
     policy_applicability: Literal[
         "applicable", "not_applicable", "conditional", "unknown"
     ] = Field(default="unknown", description="政策适用性")
@@ -101,6 +104,9 @@ class ManualAgentState(BaseModel):
     # 子图内部字段
     documents: List[Document] = Field(
         default_factory=list, description="真实检索到的说明书文档片段"
+    )
+    missing_slots: List[str] = Field(
+        default_factory=list, description="缺失的用户信息槽位（来自 SLOT_KEYS 注册表）"
     )
     issue_type: Optional[
         Literal["operation", "maintenance", "troubleshooting"]

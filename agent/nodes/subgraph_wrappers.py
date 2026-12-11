@@ -16,7 +16,6 @@ from ..state import Citation, OrchestratorState
 from ..utils.context import build_contextual_query
 from ..utils.response_text import append_support_phone
 
-DEFAULT_CLARIFICATION = "请问您具体想咨询哪方面的问题？"
 DEFAULT_FALLBACK_ANSWER = "抱歉，当前没有生成有效回答，请稍后重试或联系人工客服。"
 
 
@@ -66,23 +65,27 @@ def _coerce_citations(result: Any) -> list[Citation]:
     return citations
 
 
-def translate_subgraph_output(result: Any) -> Dict[str, Any]:
-    """把子图输出契约转换成父图更新，保证输出不变量。"""
+def translate_subgraph_output(result: Any, state: OrchestratorState) -> Dict[str, Any]:
+    """把子图输出契约转换成父图更新，保证输出不变量。
+
+    子图的缺失槽位（missing_slots）并入父图 missing_info，打通 slot 通路：
+    澄清问句由 clarification_node 按 FIELD_PROMPTS 模板生成，缺失字段
+    跨轮累积到 clarified_info，模型不再直传自由文本问句。
+    """
 
     final_answer = _text_output(result, "final_answer")
-    clarification_question = _text_output(result, "clarification_question")
     needs_clarification = bool(_read_output(result, "needs_clarification"))
     should_escalate = bool(_read_output(result, "should_escalate"))
     source_citations = _coerce_citations(result)
+
+    # 子图枚举并入父图 slot 通路（唯一需要 state 参数的根源）
+    missing_slots = list(_read_output(result, "missing_slots") or [])
+    missing_info = list(state.missing_info) + missing_slots
 
     if needs_clarification:
         # 澄清优先于转人工：澄清轮不展示引用，也不宣称已经转人工。
         should_escalate = False
         source_citations = []
-        clarification_question = (
-            clarification_question or final_answer or DEFAULT_CLARIFICATION
-        )
-        final_answer = final_answer or clarification_question
     elif not final_answer:
         final_answer = append_support_phone(DEFAULT_FALLBACK_ANSWER)
         should_escalate = True
@@ -92,7 +95,9 @@ def translate_subgraph_output(result: Any) -> Dict[str, Any]:
         "source_citations": source_citations,
         "should_escalate": should_escalate,
         "needs_clarification": needs_clarification,
-        "clarification_question": clarification_question,
+        # 问句由 clarification_node 从 missing_info 模板生成，子图不再直传
+        "clarification_question": "",
+        "missing_info": missing_info,
     }
 
 
@@ -106,7 +111,7 @@ def _build_wrapper_node(graph: Any, node_name: str):
     async def wrapper_node(state: OrchestratorState) -> dict:
         # 子图的ainvoke方法异步，包装器必须是异步才能使用await
         result = await graph.ainvoke(build_subgraph_input(state))
-        update = translate_subgraph_output(result)  # 子图结果更新到父图状态
+        update = translate_subgraph_output(result, state)  # 子图结果更新到父图状态
         logger.info(
             "子图执行完成",
             node=node_name,

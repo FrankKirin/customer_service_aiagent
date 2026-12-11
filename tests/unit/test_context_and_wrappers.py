@@ -65,6 +65,7 @@ def test_wrapper_input_contains_only_contract_fields_and_context():
 
 
 def test_wrapper_clears_citations_and_escalation_during_clarification():
+    state = OrchestratorState(user_query="说明书里 E1 怎么处理？")
     update = translate_subgraph_output(
         {
             "final_answer": "请补充产品型号。",
@@ -76,14 +77,37 @@ def test_wrapper_clears_citations_and_escalation_during_clarification():
             ],
             "should_escalate": True,
             "needs_clarification": True,
-            "clarification_question": "请问您的产品型号是什么？",
-        }
+            "missing_slots": ["product_model"],
+        },
+        state,
     )
 
     assert update["needs_clarification"] is True
     assert update["should_escalate"] is False
     assert update["source_citations"] == []
-    assert update["clarification_question"] == "请问您的产品型号是什么？"
+    # 问句不再由子图直传，交由 clarification_node 从 missing_info 模板生成
+    assert update["clarification_question"] == ""
+    assert update["missing_info"] == ["product_model"]
+
+
+def test_wrapper_merges_subgraph_slots_into_parent_missing_info():
+    state = OrchestratorState(
+        user_query="说明书里 E1 怎么处理？",
+        missing_info=["query_scope"],
+    )
+    update = translate_subgraph_output(
+        {
+            "final_answer": "请补充产品型号。",
+            "source_citations": [],
+            "should_escalate": False,
+            "needs_clarification": True,
+            "missing_slots": ["product_model", "fault_type"],
+        },
+        state,
+    )
+
+    # 子图枚举并入父图 slot 通路，顺序：父图已有在前，子图新增在后
+    assert update["missing_info"] == ["query_scope", "product_model", "fault_type"]
 
 
 def test_wrapper_adds_fallback_answer_when_subgraph_returns_empty_output():
@@ -94,11 +118,13 @@ def test_wrapper_adds_fallback_answer_when_subgraph_returns_empty_output():
             "should_escalate": False,
             "needs_clarification": False,
             "clarification_question": "",
-        }
+        },
+        OrchestratorState(user_query="问题"),
     )
 
     assert update["final_answer"]
     assert update["should_escalate"] is True
+    assert update["missing_info"] == []
 
 
 def test_manual_issue_type_is_extracted_from_explicit_query():

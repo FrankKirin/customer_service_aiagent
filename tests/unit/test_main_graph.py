@@ -44,7 +44,7 @@ def test_policy_turn_runs_through_main_graph_and_returns_citation(monkeypatch):
         "violations": [],
         "used_sources": ["S1"],
         "insufficient_info": False,
-        "follow_up_question": "",
+        "missing_slots": [],
     }
     monkeypatch.setattr(policy_agent, "PolicyRetrieverTool", FakePolicyRetriever())
     monkeypatch.setattr(policy_agent, "json_llm", FakeJSONLLM(payload))
@@ -106,7 +106,7 @@ def test_clarification_then_policy_answer_reuses_same_thread(monkeypatch):
         "violations": [],
         "used_sources": ["S1"],
         "insufficient_info": False,
-        "follow_up_question": "",
+        "missing_slots": [],
     }
     monkeypatch.setattr(router_module, "router_llm", SequenceJSONLLM(router_payloads))
     monkeypatch.setattr(policy_agent, "PolicyRetrieverTool", FakePolicyRetriever())
@@ -130,6 +130,82 @@ def test_clarification_then_policy_answer_reuses_same_thread(monkeypatch):
 
     assert first.response == "您是想咨询售后政策，还是产品使用问题？"
     assert second.query_type == "policy"
+    assert "7日内" in second.response
+
+
+def test_subgraph_missing_slots_drive_template_clarification(monkeypatch):
+    """子图标缺失槽位 -> wrapper 并入 missing_info -> clarification_node 模板生成问句。"""
+
+    import agent.nodes.router_node as router_module
+
+    router_payloads = [
+        # 第一轮：规则无法判定（"不制冷"命中 manual 关键词），直接走 manual 子图。
+        # 这里让 router 判成 policy 以便复用 FakePolicyRetriever。
+        {
+            "query_type": "policy",
+            "confidence": 0.9,
+            "missing_info": [],
+            "needs_clarification": False,
+            "clarification_question": "",
+            "clarified_info": {},
+        },
+        # 第二轮：用户回答"收到第5天了"，槽位已补，直接给结论
+        {
+            "query_type": "policy",
+            "confidence": 0.9,
+            "missing_info": [],
+            "needs_clarification": False,
+            "clarification_question": "",
+            "clarified_info": {},
+        },
+    ]
+    policy_payloads = [
+        {
+            "answer": "不制冷属于性能故障：7日内可退货，15日内只能换货或修理。",
+            "applicability": "conditional",
+            "conditions": ["7日内", "15日"],
+            "violations": [],
+            "used_sources": ["S1"],
+            "insufficient_info": True,
+            "missing_slots": ["received_days"],
+        },
+        {
+            "answer": "收到产品第5天发生性能故障，仍在7日内，可以选择退货、换货或修理。",
+            "applicability": "applicable",
+            "conditions": ["7日内", "性能故障"],
+            "violations": [],
+            "used_sources": ["S1"],
+            "insufficient_info": False,
+            "missing_slots": [],
+        },
+    ]
+    monkeypatch.setattr(router_module, "router_llm", SequenceJSONLLM(router_payloads))
+    monkeypatch.setattr(policy_agent, "PolicyRetrieverTool", FakePolicyRetriever())
+    monkeypatch.setattr(policy_agent, "json_llm", SequenceJSONLLM(policy_payloads))
+    monkeypatch.setattr(main_graph, "get_checkpointer", lambda: InMemorySaver())
+    main_graph.get_main_graph.cache_clear()
+    session_id = "unit-subgraph-clarify-session"
+
+    try:
+        first = asyncio.run(
+            main_graph.process_query(
+                user_query="我冰箱不制冷了，可以要求退货吗？", session_id=session_id
+            )
+        )
+        second = asyncio.run(
+            main_graph.process_query(
+                user_query="收到第5天了。", session_id=session_id
+            )
+        )
+    finally:
+        main_graph.get_main_graph.cache_clear()
+
+    # 第一轮：子图缺失槽位 -> 模板问句（含黄金词"收到产品"），不是模型自由文本
+    assert first.needs_clarification is True
+    assert "收到产品" in first.response
+    assert first.should_escalate is False
+    # 第二轮：用户回答后槽位进 clarified_info，直接给结论
+    assert second.needs_clarification is False
     assert "7日内" in second.response
 
 
@@ -165,7 +241,7 @@ def test_manual_turn_runs_through_main_graph_and_adds_safety_warning(monkeypatch
         "requires_expert": False,
         "complexity_level": "low",
         "tools_needed": [],
-        "follow_up_question": "",
+        "missing_slots": [],
     }
     manual_retriever = FakeManualRetriever()
     monkeypatch.setattr(manual_agent, "ManualRetrieverTool", manual_retriever)
