@@ -1,0 +1,215 @@
+{
+  "started_at": "2026-12-08T02:01:36.614349+00:00",
+  "finished_at": "2026-12-08T02:01:55.982916+00:00",
+  "status": "success",
+  "dry_run": false,
+  "source": "all",
+  "reset": true,
+  "report_dir": "reports/knowledge_base",
+  "errors": [],
+  "files": [
+    {
+      "file_path": "raw_data/policy_docs/售后服务政策.md",
+      "source_type": "policy",
+      "collection": "policy_docs",
+      "status": "success",
+      "document_id": "keg_after_sales_policy_2026",
+      "chunks": 3,
+      "chunk_lengths": {
+        "min": 57,
+        "max": 459,
+        "avg": 199.33
+      },
+      "pages_total": 0,
+      "pages_indexed": 0,
+      "pages_skipped": [],
+      "error": null,
+      "upserted_chunks": 3,
+      "stale_deleted": 0
+    },
+    {
+      "file_path": "raw_data/manual_docs/家用冰箱通用说明书_N.30-2-31.pdf",
+      "source_type": "manual",
+      "collection": "manual_docs",
+      "status": "success",
+      "document_id": "家用冰箱通用说明书_N.30-2-31",
+      "chunks": 614,
+      "chunk_lengths": {
+        "min": 10,
+        "max": 500,
+        "avg": 427.6
+      },
+      "pages_total": 65,
+      "pages_indexed": 51,
+      "pages_skipped": [
+        {
+          "page": 1,
+          "issues": [
+            "too_short"
+          ],
+          "reason": "有效文本过短且没有表格/图片 caption",
+          "text_length": 19,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 8,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 9,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 9,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 9,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 10,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 9,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 11,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 9,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 12,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 10,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 13,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 10,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 14,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 4,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 15,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 4,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 16,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 4,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 17,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 4,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 31,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 10,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 32,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 6,
+          "source": "native",
+          "ocr_stats": null
+        },
+        {
+          "page": 33,
+          "issues": [
+            "page_num_only"
+          ],
+          "reason": "仅页码或标题+页码残片，无有效正文",
+          "text_length": 8,
+          "source": "native",
+          "ocr_stats": null
+        }
+      ],
+      "error": null,
+      "upserted_chunks": 614,
+      "stale_deleted": 0
+    }
+  ],
+  "summary": {
+    "files_total": 2,
+    "failed_files": 0,
+    "successful_files": 2,
+    "chunks_total": 617,
+    "chunk_lengths": {
+      "min": 10,
+      "max": 500,
+      "avg": 426.49
+    },
+    "duplicate_content_chunks": 0,
+    "errors": 0
+  },
+  "collection_counts": {
+    "manual_docs": {
+      "before": 0,
+      "after": 614
+    },
+    "policy_docs": {
+      "before": 0,
+      "after": 3
+    }
+  },
+  "elapsed_seconds": 19.37
+}

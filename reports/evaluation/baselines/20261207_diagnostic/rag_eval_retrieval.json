@@ -1,0 +1,4783 @@
+{
+  "mode": "retrieval",
+  "generated_at": "2026-12-07T11:03:02+00:00",
+  "top_k": 10,
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "evaluated": 38,
+  "excluded": 9,
+  "excluded_reasons": {
+    "multi_turn": 2,
+    "unanswerable": 7,
+    "missing_source_section": 0
+  },
+  "hits": 20,
+  "recall": 0.5263,
+  "recall_at": {
+    "1": 0.1053,
+    "3": 0.4737,
+    "5": 0.4737,
+    "10": 0.5263
+  },
+  "overall": {
+    "1": {
+      "hits": 4,
+      "evaluated": 38,
+      "recall": 0.1053
+    },
+    "3": {
+      "hits": 18,
+      "evaluated": 38,
+      "recall": 0.4737
+    },
+    "5": {
+      "hits": 18,
+      "evaluated": 38,
+      "recall": 0.4737
+    },
+    "10": {
+      "hits": 20,
+      "evaluated": 38,
+      "recall": 0.5263
+    }
+  },
+  "by_collection": {
+    "policy": {
+      "1": {
+        "hits": 3,
+        "evaluated": 17,
+        "recall": 0.1765
+      },
+      "3": {
+        "hits": 17,
+        "evaluated": 17,
+        "recall": 1.0
+      },
+      "5": {
+        "hits": 17,
+        "evaluated": 17,
+        "recall": 1.0
+      },
+      "10": {
+        "hits": 17,
+        "evaluated": 17,
+        "recall": 1.0
+      }
+    },
+    "manual": {
+      "1": {
+        "hits": 1,
+        "evaluated": 21,
+        "recall": 0.0476
+      },
+      "3": {
+        "hits": 1,
+        "evaluated": 21,
+        "recall": 0.0476
+      },
+      "5": {
+        "hits": 1,
+        "evaluated": 21,
+        "recall": 0.0476
+      },
+      "10": {
+        "hits": 3,
+        "evaluated": 21,
+        "recall": 0.1429
+      }
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "1": {
+        "hits": 3,
+        "evaluated": 16,
+        "recall": 0.1875
+      },
+      "3": {
+        "hits": 8,
+        "evaluated": 16,
+        "recall": 0.5
+      },
+      "5": {
+        "hits": 8,
+        "evaluated": 16,
+        "recall": 0.5
+      },
+      "10": {
+        "hits": 8,
+        "evaluated": 16,
+        "recall": 0.5
+      }
+    },
+    "medium": {
+      "1": {
+        "hits": 1,
+        "evaluated": 16,
+        "recall": 0.0625
+      },
+      "3": {
+        "hits": 6,
+        "evaluated": 16,
+        "recall": 0.375
+      },
+      "5": {
+        "hits": 6,
+        "evaluated": 16,
+        "recall": 0.375
+      },
+      "10": {
+        "hits": 7,
+        "evaluated": 16,
+        "recall": 0.4375
+      }
+    },
+    "hard": {
+      "1": {
+        "hits": 0,
+        "evaluated": 6,
+        "recall": 0.0
+      },
+      "3": {
+        "hits": 4,
+        "evaluated": 6,
+        "recall": 0.6667
+      },
+      "5": {
+        "hits": 4,
+        "evaluated": 6,
+        "recall": 0.6667
+      },
+      "10": {
+        "hits": 5,
+        "evaluated": 6,
+        "recall": 0.8333
+      }
+    },
+    "unknown": {
+      "1": {
+        "hits": 0,
+        "evaluated": 0,
+        "recall": 0.0
+      },
+      "3": {
+        "hits": 0,
+        "evaluated": 0,
+        "recall": 0.0
+      },
+      "5": {
+        "hits": 0,
+        "evaluated": 0,
+        "recall": 0.0
+      },
+      "10": {
+        "hits": 0,
+        "evaluated": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  "failed_cases": [
+    "pdf-temp-001",
+    "pdf-temp-002",
+    "pdf-temp-003",
+    "pdf-temp-004",
+    "pdf-temp-005",
+    "pdf-nf-001",
+    "pdf-nf-002",
+    "pdf-nf-004",
+    "pdf-nf-005",
+    "pdf-fault-001",
+    "pdf-fault-002",
+    "pdf-fault-003",
+    "pdf-maint-001",
+    "pdf-maint-002",
+    "pdf-maint-003",
+    "pdf-safe-001",
+    "pdf-safe-002",
+    "pdf-recycle-001"
+  ],
+  "failed_cases_by_k": {
+    "1": [
+      "keg-AS-003",
+      "keg-AS-004",
+      "keg-AS-005",
+      "keg-AS-006",
+      "keg-AS-007",
+      "keg-AS-008",
+      "keg-AS-009",
+      "keg-AS-010",
+      "keg-AS-011",
+      "keg-AS-012",
+      "keg-AS-014",
+      "keg-AS-021",
+      "keg-AS-022",
+      "keg-AS-026",
+      "pdf-temp-001",
+      "pdf-temp-002",
+      "pdf-temp-003",
+      "pdf-temp-004",
+      "pdf-temp-005",
+      "pdf-nf-001",
+      "pdf-nf-002",
+      "pdf-nf-004",
+      "pdf-nf-005",
+      "pdf-fault-001",
+      "pdf-fault-002",
+      "pdf-fault-003",
+      "pdf-fault-004",
+      "pdf-maint-001",
+      "pdf-maint-002",
+      "pdf-maint-003",
+      "pdf-maint-004",
+      "pdf-safe-001",
+      "pdf-safe-002",
+      "pdf-recycle-001"
+    ],
+    "3": [
+      "pdf-temp-001",
+      "pdf-temp-002",
+      "pdf-temp-003",
+      "pdf-temp-004",
+      "pdf-temp-005",
+      "pdf-nf-001",
+      "pdf-nf-002",
+      "pdf-nf-004",
+      "pdf-nf-005",
+      "pdf-fault-001",
+      "pdf-fault-002",
+      "pdf-fault-003",
+      "pdf-fault-004",
+      "pdf-maint-001",
+      "pdf-maint-002",
+      "pdf-maint-003",
+      "pdf-maint-004",
+      "pdf-safe-001",
+      "pdf-safe-002",
+      "pdf-recycle-001"
+    ],
+    "5": [
+      "pdf-temp-001",
+      "pdf-temp-002",
+      "pdf-temp-003",
+      "pdf-temp-004",
+      "pdf-temp-005",
+      "pdf-nf-001",
+      "pdf-nf-002",
+      "pdf-nf-004",
+      "pdf-nf-005",
+      "pdf-fault-001",
+      "pdf-fault-002",
+      "pdf-fault-003",
+      "pdf-fault-004",
+      "pdf-maint-001",
+      "pdf-maint-002",
+      "pdf-maint-003",
+      "pdf-maint-004",
+      "pdf-safe-001",
+      "pdf-safe-002",
+      "pdf-recycle-001"
+    ],
+    "10": [
+      "pdf-temp-001",
+      "pdf-temp-002",
+      "pdf-temp-003",
+      "pdf-temp-004",
+      "pdf-temp-005",
+      "pdf-nf-001",
+      "pdf-nf-002",
+      "pdf-nf-004",
+      "pdf-nf-005",
+      "pdf-fault-001",
+      "pdf-fault-002",
+      "pdf-fault-003",
+      "pdf-maint-001",
+      "pdf-maint-002",
+      "pdf-maint-003",
+      "pdf-safe-001",
+      "pdf-safe-002",
+      "pdf-recycle-001"
+    ]
+  },
+  "failure_analysis": [
+    {
+      "case_id": "pdf-temp-001",
+      "question": "冷藏室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "冷藏室",
+        "温度",
+        "范围"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "keywords_in_wrong_location",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "冷藏调温键时，假日图标闪烁提示不能进行此操作。2.节能运行模式：轻触节能模式键可进入或退出节能模式。当进入节能模式时，显示节能图标“ ”点亮。此模式下冷藏室温度设定为8℃，冷冻室温度设定为-15℃。注：节能运行模式下不能进行冷藏和冷冻调温，节能模式下按冷藏调温键或冷冻调温键，节能图标闪烁提示不能进行此操作。3.速冷模式：长按冷藏调温键3秒，冷藏室设定为2℃、速冷模式工作时间为6小时，冷冻仍按照原设定温度运行，6小时退出速冷模式或长按冷藏调温键后，自动恢复到之前的模式。4.速冻"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 22,
+          "content_preview": "冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。7.变温关闭功能：长按变温调温键3秒可关闭变温间室，关闭变温间室后变温温度显示区显示“OF”，在变温室关闭情况下，变温调温不可操作，长按变温调温键3秒可打开变温间室。冰箱默认冷藏温度设定为5℃，变温温度设定为-6℃，冷冻温度设定为-18℃- 20 -"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 29,
+          "content_preview": "标记，变温室温度逐渐上升至软冻温区，变温室作为软冻室使用。 .当变温室温区从冷冻温区转换至软冻温区，或从软冻温区转至冷冻温区将有一段过度时间。 .当变温室温度从冷冻温区转至软冻温区时，最好将食品取出，否则将延长温区转换时间。 2 ON 3 OFF 4 5 1.变温室软冻、冷冻温区转换制开关位于温控盒上。 关于变温室 - 27 -"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 5,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（五）门搁架冷藏搁架果菜盒瓶搁架旋转制冰盒盛冰盒冷冻室抽屉软冷冻抽屉门搁架底脚冷藏室搁架变温抽屉果菜盒盖果菜盒冷冻室抽屉底脚示意图（六）- 3 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 3,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图化霜及温控旋钮按钮蒸发器小门栏杆接水盘搁架果菜盒盖板果菜盒底脚冷冻室搁架冷冻室门栏杆冷藏室门搁架冰盒温控罩冷藏室搁架果菜盒盖板果菜盒底脚示意图（一）示意图（二）- 1 -"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 4,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图照明及温控门搁架瓶搁架栏杆瓶搁架冷藏搁架果菜盒保鲜室抽屉冷冻室抽屉底脚示意图（三）照明及温控器冷藏室搁架酒架门搁架果菜盒瓶搁架软冻室抽屉冷冻室抽屉底脚示意图（四）- 2 -"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 6,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（七）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚示意图（八）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚- 4 -"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜盒 | 果菜 盒盖 | 其他间 室抽屉 | 冷冻 抽屉 | 托盘 | 便携盒 | 木酒架 | 抽屉 隔板 | 门搁架 | 瓶搁架 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD-595WQ678 BCD-686WCP4 | 3 | 2 | / | / | / | 4 | 2 | / | / | "
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 7,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（九）冷冻抽屉果菜盒门搁架瓶搁架底脚示意图（十）门搁架冷藏搁架冷冻抽屉果菜盒底脚照明及温控冷藏搁架- 5 -"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 15,
+          "content_preview": "警告：除了制造商推荐使用的类型外，不得在器具的食品储藏室使用电器。 警告：不得在器具中贮存爆炸物，如助燃喷雾剂。 -13-"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-002",
+      "question": "变温室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "变温室",
+        "温度",
+        "范围"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-003",
+      "question": "冷冻室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "冷冻室",
+        "温度",
+        "范围"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "keywords_in_wrong_location",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 29,
+          "content_preview": "标记，变温室温度逐渐上升至软冻温区，变温室作为软冻室使用。 .当变温室温区从冷冻温区转换至软冻温区，或从软冻温区转至冷冻温区将有一段过度时间。 .当变温室温度从冷冻温区转至软冻温区时，最好将食品取出，否则将延长温区转换时间。 2 ON 3 OFF 4 5 1.变温室软冻、冷冻温区转换制开关位于温控盒上。 关于变温室 - 27 -"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "冷藏调温键时，假日图标闪烁提示不能进行此操作。2.节能运行模式：轻触节能模式键可进入或退出节能模式。当进入节能模式时，显示节能图标“ ”点亮。此模式下冷藏室温度设定为8℃，冷冻室温度设定为-15℃。注：节能运行模式下不能进行冷藏和冷冻调温，节能模式下按冷藏调温键或冷冻调温键，节能图标闪烁提示不能进行此操作。3.速冷模式：长按冷藏调温键3秒，冷藏室设定为2℃、速冷模式工作时间为6小时，冷冻仍按照原设定温度运行，6小时退出速冷模式或长按冷藏调温键后，自动恢复到之前的模式。4.速冻"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 3,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图化霜及温控旋钮按钮蒸发器小门栏杆接水盘搁架果菜盒盖板果菜盒底脚冷冻室搁架冷冻室门栏杆冷藏室门搁架冰盒温控罩冷藏室搁架果菜盒盖板果菜盒底脚示意图（一）示意图（二）- 1 -"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 5,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（五）门搁架冷藏搁架果菜盒瓶搁架旋转制冰盒盛冰盒冷冻室抽屉软冷冻抽屉门搁架底脚冷藏室搁架变温抽屉果菜盒盖果菜盒冷冻室抽屉底脚示意图（六）- 3 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 4,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图照明及温控门搁架瓶搁架栏杆瓶搁架冷藏搁架果菜盒保鲜室抽屉冷冻室抽屉底脚示意图（三）照明及温控器冷藏室搁架酒架门搁架果菜盒瓶搁架软冻室抽屉冷冻室抽屉底脚示意图（四）- 2 -"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 6,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（七）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚示意图（八）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚- 4 -"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 7,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（九）冷冻抽屉果菜盒门搁架瓶搁架底脚示意图（十）门搁架冷藏搁架冷冻抽屉果菜盒底脚照明及温控冷藏搁架- 5 -"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 22,
+          "content_preview": "冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。7.变温关闭功能：长按变温调温键3秒可关闭变温间室，关闭变温间室后变温温度显示区显示“OF”，在变温室关闭情况下，变温调温不可操作，长按变温调温键3秒可打开变温间室。冰箱默认冷藏温度设定为5℃，变温温度设定为-6℃，冷冻温度设定为-18℃- 20 -"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 57,
+          "content_preview": "装箱清单（风冷对开门系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜盒 | 果菜 盒盖 | 其他间 室抽屉 | 冷冻 抽屉 | 托盘 | 便携盒 | 木酒架 | 抽屉 隔板 | 门搁架 | 瓶搁架 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD-595WQ678 BCD-686WCP4 | 3 | 2 | / | / | / | 4 | 2 | / | / | "
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-004",
+      "question": "如何解锁LED触摸屏？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "LED触摸屏",
+        "解锁",
+        "模式键"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-005",
+      "question": "解锁后多长时间会自动上锁？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "自动上锁",
+        "15秒"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-001",
+      "question": "冰箱运行时听到流水声或沸腾声音，是否正常？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "流水声",
+        "沸腾声音",
+        "正常"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-002",
+      "question": "冰箱发出清脆的响声是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "清脆",
+        "响声",
+        "注塑件"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-004",
+      "question": "冰箱外侧或门边四周有潮湿现象，可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "潮湿",
+        "凝露",
+        "空气湿度"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-005",
+      "question": "冰箱两侧和冷冻室门四周边框发热是否正常？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "发热",
+        "正常工作"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-001",
+      "question": "冰箱不工作，可能有哪些原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "冰箱不工作",
+        "电源",
+        "温控器"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-002",
+      "question": "制冷效果差可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "制冷效果差",
+        "食品放置",
+        "热源"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-003",
+      "question": "冰箱出现异常噪声可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "异常噪声",
+        "接水盘",
+        "地面平坦"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-001",
+      "question": "冷冻室何时需要人工除霜？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "除霜",
+        "霜层",
+        "5mm"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-002",
+      "question": "除霜时应该注意什么？",
+      "collection": "manual",
+      "difficulty": "hard",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "除霜",
+        "尖锐器具",
+        "电吹风"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-003",
+      "question": "冷藏室一般是自动除霜还是人工除霜？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "冷藏室",
+        "自动化霜"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-safe-001",
+      "question": "使用冰箱时有哪些安全注意事项？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "安全注意事项",
+        "电源",
+        "插座"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-safe-002",
+      "question": "冰箱顶部可以放置重物或加热器具吗？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "冰箱顶部",
+        "重物",
+        "加热器具"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-recycle-001",
+      "question": "冰箱报废后应如何处理？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第36页",
+      "retrieval_keywords": [
+        "回收",
+        "废弃",
+        "处理"
+      ],
+      "missed_at": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reason": "no_relevant_candidate",
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "keg-AS-001",
+      "question": "韩电的全国客户服务热线是多少？服务时间是怎样的？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "购买韩电产品可享受的权益",
+      "retrieval_keywords": [
+        "客户服务热线",
+        "7*24小时",
+        "电话服务"
+      ],
+      "hit": true,
+      "hit_rank": 1,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-002",
+      "question": "新购买韩电产品可以享受哪些免费服务？除此之外韩电产品还提供什么上门服务？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "购买韩电产品可享受的权益",
+      "retrieval_keywords": [
+        "免费上门安装调试",
+        "上门安检服务"
+      ],
+      "hit": true,
+      "hit_rank": 1,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-003",
+      "question": "我在门店买的冰箱，收到货第5天发现制冷出了问题（性能故障），可以要求退货吗？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "7日",
+        "性能故障",
+        "退货"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-004",
+      "question": "收到冰箱第10天出现了性能故障，我想直接退货，可以吗？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "15日",
+        "换货或修理",
+        "退货"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-005",
+      "question": "三包有效期内产品要修多少次、达到什么状态，才能免费换一台？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "修理两次以上",
+        "安全性能故障",
+        "使用性能故障",
+        "同规格"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-006",
+      "question": "我在线下门店买的冰箱，收到才3天，单纯觉得不喜欢、也不想要了，能按7天无理由退货吗？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "7天无理由退货",
+        "网络、电视、电话、邮购"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/购买韩电产品可享受的权益"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-007",
+      "question": "政策里的「7日」「15日」是从下单付款那天算起，还是从收到产品那天算起？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "收到产品之日起"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/购买韩电产品可享受的权益"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-008",
+      "question": "收到产品15日内发生性能故障，消费者可以选择哪些处理方式？包含退货吗？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "15日",
+        "换货或修理"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/退换货流程"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-009",
+      "question": "我的冰箱在三包期内因不制冷已经修了两次仍未修好，商家说这款已停产、没有同型号同规格产品，我也不想换其他型号，能要求退货吗？",
+      "collection": "policy",
+      "difficulty": "hard",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "无同型号同规格产品",
+        "退货"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-010",
+      "question": "三包期内符合换货条件，商家也有同型号同规格产品，但我不愿换货、坚持退货，需要额外付钱吗？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "折旧费",
+        "同型号同规格",
+        "不愿调换"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-011",
+      "question": "我的情况不符合国家三包和公司三包规定的退换条件，但我坚持要退换货，公司会怎么处理？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "不符合退换条件",
+        "售后服务部",
+        "折旧差价费"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/购买韩电产品可享受的权益"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-012",
+      "question": "冰箱还没送货，我想退掉，具体该怎么操作？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "退换货流程",
+      "retrieval_keywords": [
+        "未送货",
+        "购买凭证",
+        "门店"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-013",
+      "question": "冰箱已经送货并且用过了，想退换货该怎么操作？会不会产生额外费用？",
+      "collection": "policy",
+      "difficulty": "medium",
+      "source_section": "退换货流程",
+      "retrieval_keywords": [
+        "已送货",
+        "已使用",
+        "损失费用"
+      ],
+      "hit": true,
+      "hit_rank": 1,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/购买韩电产品可享受的权益"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-014",
+      "question": "公司这份退换货规定如果和国家现行法律有冲突，按哪个执行？",
+      "collection": "policy",
+      "difficulty": "easy",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "与国家现行相关法律规定有冲突"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-021",
+      "question": "我的冰箱因为外壳有划痕、门把手松动，已经修过两次了，现在可以要求换货吗？",
+      "collection": "policy",
+      "difficulty": "hard",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "不包括对其它质量问题的修理",
+        "安全性能故障"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-022",
+      "question": "只要在三包期内修过两次，就一定能免费换一台同规格的新机吗？",
+      "collection": "policy",
+      "difficulty": "hard",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "仍不能正常使用",
+        "有效购机凭证",
+        "调换同规格"
+      ],
+      "hit": true,
+      "hit_rank": 2,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定",
+        "服务政策/购买韩电产品可享受的权益"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        }
+      ]
+    },
+    {
+      "case_id": "keg-AS-026",
+      "question": "我1月1日收到冰箱，1月5日因不制冷报修过一次，1月20日又因不制冷报修了一次，2月10日还是不制冷。我现在想换一台同规格的，可以吗？需要付钱吗？",
+      "collection": "policy",
+      "difficulty": "hard",
+      "source_section": "退换货规定",
+      "retrieval_keywords": [
+        "不制冷",
+        "修理两次以上",
+        "折旧费",
+        "同规格"
+      ],
+      "hit": true,
+      "hit_rank": 3,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        "服务政策/购买韩电产品可享受的权益",
+        "服务政策/退换货流程",
+        "服务政策/如何退、换货？/退换货规定"
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/购买韩电产品可享受的权益",
+          "page": null,
+          "content_preview": "新购买的产品免费上门安装调试韩电产品上门安检服务全国客户服务热线 400-8866-191提供7*24小时电话服务"
+        },
+        {
+          "rank": 2,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/退换货流程",
+          "page": null,
+          "content_preview": "未送货的，请携带所有购买凭证，直接联系购买的门店办理退货、换货。已送货或已使用的，先联系购买的门店要求退换货，对于人为造成产品、包装物等损坏，将收取相应的损失费用。"
+        },
+        {
+          "rank": 3,
+          "file_name": "售后服务政策.md",
+          "section": "服务政策/如何退、换货？/退换货规定",
+          "page": null,
+          "content_preview": "消费者自收到产品之日起7日内，发生性能故障，消费者可以选择退货、换货或修理（通过网络、电视、电话、邮购等方式购买的商品适用法定的7天无理由退货）。消费者自收到产品之日起15日内，发生性能故障，消费者可选择换货或修理。在三包有效期内，修理两次以上（指对产品的安全性能故障和使用性能故障进行过两次处理，不包括对其它质量问题的修理），仍不能正常使用的产品（指产品安全性能或使用性能达不到产品标准规定的要求或者不具备大众公认为产品应当具备的使用性能），可凭有效购机凭证免费为消费者调换同规"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-001",
+      "question": "冷藏室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "冷藏室",
+        "温度",
+        "范围"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": true,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "冷藏调温键时，假日图标闪烁提示不能进行此操作。2.节能运行模式：轻触节能模式键可进入或退出节能模式。当进入节能模式时，显示节能图标“ ”点亮。此模式下冷藏室温度设定为8℃，冷冻室温度设定为-15℃。注：节能运行模式下不能进行冷藏和冷冻调温，节能模式下按冷藏调温键或冷冻调温键，节能图标闪烁提示不能进行此操作。3.速冷模式：长按冷藏调温键3秒，冷藏室设定为2℃、速冷模式工作时间为6小时，冷冻仍按照原设定温度运行，6小时退出速冷模式或长按冷藏调温键后，自动恢复到之前的模式。4.速冻"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 22,
+          "content_preview": "冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。7.变温关闭功能：长按变温调温键3秒可关闭变温间室，关闭变温间室后变温温度显示区显示“OF”，在变温室关闭情况下，变温调温不可操作，长按变温调温键3秒可打开变温间室。冰箱默认冷藏温度设定为5℃，变温温度设定为-6℃，冷冻温度设定为-18℃- 20 -"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 29,
+          "content_preview": "标记，变温室温度逐渐上升至软冻温区，变温室作为软冻室使用。 .当变温室温区从冷冻温区转换至软冻温区，或从软冻温区转至冷冻温区将有一段过度时间。 .当变温室温度从冷冻温区转至软冻温区时，最好将食品取出，否则将延长温区转换时间。 2 ON 3 OFF 4 5 1.变温室软冻、冷冻温区转换制开关位于温控盒上。 关于变温室 - 27 -"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 5,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（五）门搁架冷藏搁架果菜盒瓶搁架旋转制冰盒盛冰盒冷冻室抽屉软冷冻抽屉门搁架底脚冷藏室搁架变温抽屉果菜盒盖果菜盒冷冻室抽屉底脚示意图（六）- 3 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 3,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图化霜及温控旋钮按钮蒸发器小门栏杆接水盘搁架果菜盒盖板果菜盒底脚冷冻室搁架冷冻室门栏杆冷藏室门搁架冰盒温控罩冷藏室搁架果菜盒盖板果菜盒底脚示意图（一）示意图（二）- 1 -"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 4,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图照明及温控门搁架瓶搁架栏杆瓶搁架冷藏搁架果菜盒保鲜室抽屉冷冻室抽屉底脚示意图（三）照明及温控器冷藏室搁架酒架门搁架果菜盒瓶搁架软冻室抽屉冷冻室抽屉底脚示意图（四）- 2 -"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 6,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（七）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚示意图（八）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚- 4 -"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜盒 | 果菜 盒盖 | 其他间 室抽屉 | 冷冻 抽屉 | 托盘 | 便携盒 | 木酒架 | 抽屉 隔板 | 门搁架 | 瓶搁架 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD-595WQ678 BCD-686WCP4 | 3 | 2 | / | / | / | 4 | 2 | / | / | "
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 7,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（九）冷冻抽屉果菜盒门搁架瓶搁架底脚示意图（十）门搁架冷藏搁架冷冻抽屉果菜盒底脚照明及温控冷藏搁架- 5 -"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 15,
+          "content_preview": "警告：除了制造商推荐使用的类型外，不得在器具的食品储藏室使用电器。 警告：不得在器具中贮存爆炸物，如助燃喷雾剂。 -13-"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-002",
+      "question": "变温室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "变温室",
+        "温度",
+        "范围"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-003",
+      "question": "冷冻室的温度调节范围是多少？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "冷冻室",
+        "温度",
+        "范围"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": true,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 29,
+          "content_preview": "标记，变温室温度逐渐上升至软冻温区，变温室作为软冻室使用。 .当变温室温区从冷冻温区转换至软冻温区，或从软冻温区转至冷冻温区将有一段过度时间。 .当变温室温度从冷冻温区转至软冻温区时，最好将食品取出，否则将延长温区转换时间。 2 ON 3 OFF 4 5 1.变温室软冻、冷冻温区转换制开关位于温控盒上。 关于变温室 - 27 -"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "冷藏调温键时，假日图标闪烁提示不能进行此操作。2.节能运行模式：轻触节能模式键可进入或退出节能模式。当进入节能模式时，显示节能图标“ ”点亮。此模式下冷藏室温度设定为8℃，冷冻室温度设定为-15℃。注：节能运行模式下不能进行冷藏和冷冻调温，节能模式下按冷藏调温键或冷冻调温键，节能图标闪烁提示不能进行此操作。3.速冷模式：长按冷藏调温键3秒，冷藏室设定为2℃、速冷模式工作时间为6小时，冷冻仍按照原设定温度运行，6小时退出速冷模式或长按冷藏调温键后，自动恢复到之前的模式。4.速冻"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 3,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图化霜及温控旋钮按钮蒸发器小门栏杆接水盘搁架果菜盒盖板果菜盒底脚冷冻室搁架冷冻室门栏杆冷藏室门搁架冰盒温控罩冷藏室搁架果菜盒盖板果菜盒底脚示意图（一）示意图（二）- 1 -"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 5,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（五）门搁架冷藏搁架果菜盒瓶搁架旋转制冰盒盛冰盒冷冻室抽屉软冷冻抽屉门搁架底脚冷藏室搁架变温抽屉果菜盒盖果菜盒冷冻室抽屉底脚示意图（六）- 3 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 4,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图照明及温控门搁架瓶搁架栏杆瓶搁架冷藏搁架果菜盒保鲜室抽屉冷冻室抽屉底脚示意图（三）照明及温控器冷藏室搁架酒架门搁架果菜盒瓶搁架软冻室抽屉冷冻室抽屉底脚示意图（四）- 2 -"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 6,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（七）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚示意图（八）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚- 4 -"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 7,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（九）冷冻抽屉果菜盒门搁架瓶搁架底脚示意图（十）门搁架冷藏搁架冷冻抽屉果菜盒底脚照明及温控冷藏搁架- 5 -"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 22,
+          "content_preview": "冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。7.变温关闭功能：长按变温调温键3秒可关闭变温间室，关闭变温间室后变温温度显示区显示“OF”，在变温室关闭情况下，变温调温不可操作，长按变温调温键3秒可打开变温间室。冰箱默认冷藏温度设定为5℃，变温温度设定为-6℃，冷冻温度设定为-18℃- 20 -"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 57,
+          "content_preview": "装箱清单（风冷对开门系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜盒 | 果菜 盒盖 | 其他间 室抽屉 | 冷冻 抽屉 | 托盘 | 便携盒 | 木酒架 | 抽屉 隔板 | 门搁架 | 瓶搁架 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD-595WQ678 BCD-686WCP4 | 3 | 2 | / | / | / | 4 | 2 | / | / | "
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-004",
+      "question": "如何解锁LED触摸屏？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "LED触摸屏",
+        "解锁",
+        "模式键"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-temp-005",
+      "question": "解锁后多长时间会自动上锁？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第19页",
+      "retrieval_keywords": [
+        "自动上锁",
+        "15秒"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-001",
+      "question": "冰箱运行时听到流水声或沸腾声音，是否正常？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "流水声",
+        "沸腾声音",
+        "正常"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-002",
+      "question": "冰箱发出清脆的响声是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "清脆",
+        "响声",
+        "注塑件"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-003",
+      "question": "压缩机开机声音较大是否正常？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "压缩机",
+        "开机声音",
+        "正常"
+      ],
+      "hit": true,
+      "hit_rank": 1,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 35,
+          "content_preview": "非故障判断 现象 流水声或沸腾声音 清脆的响声 压缩机开机声音 冰箱外侧或门边四周有潮湿现象 冰箱两侧和冷冻室门四周边框发热 原因 制冷剂在管路内流动的正常声音，停机时也会出现 冰箱内注塑件膨胀或收缩时发出的声响 压缩机运转会有电机声音，开、关机时稍大，属正常现象 梅雨季节等空气湿度过大时会有轻微凝露现象，这与冰水杯子表面附有水滴的道理相同 开机运转和夏天后背发热的感觉会明显，这个冰箱在正常工作，对箱内食品毫无影响 1.冰箱使用的电源必须与铭牌上标定的电源一致，并单独使用标准"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 2,
+          "content_preview": "注意： 接通电源前，请仔细阅读说明书，正确使用冰箱，并妥善保管。冰箱外观、颜色或图案见实物。由于产品的不断改进、您所购买的冰箱可能与说明书介绍不完全一样，谨以致歉。生产日期及出厂编码见条形码。目录："
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 15,
+          "content_preview": "警告：除了制造商推荐使用的类型外，不得在器具的食品储藏室使用电器。 警告：不得在器具中贮存爆炸物，如助燃喷雾剂。 -13-"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 5,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（五）门搁架冷藏搁架果菜盒瓶搁架旋转制冰盒盛冰盒冷冻室抽屉软冷冻抽屉门搁架底脚冷藏室搁架变温抽屉果菜盒盖果菜盒冷冻室抽屉底脚示意图（六）- 3 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 34,
+          "content_preview": "| 现象 | 查看 | 现象 | 查看 | | --- | --- | --- | --- | | 冷藏室食品被冻结 | 温控器旋钮上的档位数字是否调的太大 | | 箱门是否未关好或门封条有损伤 变形 、 | | | 是否含水量较多的食物太靠近后壁 | | 冰箱外部通风不良 冷凝器散热不充分 ， | | 异常噪声 | 冰箱是否碰到墙壁或其他物体 | 化霜水流于箱内或地面上 | 排水孔是否堵塞 | | | 地面是否平坦 冰箱放置是否平稳 ， | | 压缩机的接水盘安置的位置是否"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 6,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（七）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚示意图（八）冷冻搁架冷冻抽屉冷藏抽屉冷藏搁架门搁架底脚- 4 -"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 7,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图示意图（九）冷冻抽屉果菜盒门搁架瓶搁架底脚示意图（十）门搁架冷藏搁架冷冻抽屉果菜盒底脚照明及温控冷藏搁架- 5 -"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 3,
+          "content_preview": "注1：本说明书为单/双门/多门冰箱通用说明书，某些特征及箱内配置可能与您的冰箱不完全相同，请以说明书的装箱清单为准！注2：冰箱外观、颜色和门图案见实物。结构示意图化霜及温控旋钮按钮蒸发器小门栏杆接水盘搁架果菜盒盖板果菜盒底脚冷冻室搁架冷冻室门栏杆冷藏室门搁架冰盒温控罩冷藏室搁架果菜盒盖板果菜盒底脚示意图（一）示意图（二）- 1 -"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 57,
+          "content_preview": "装箱清单（风冷对开门系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 2,
+          "content_preview": "| 结构示意图 …………………………………………………………………………………… | 1 | | --- | --- | | 故障判定 ……………………………………………………………………………………… | 32 | | 非故障判断 …………………………………………………………………………………… | 33 | | 回收信息 ……………………………………………………………………………………… | 34 | | 规格参数 …………………………………………………………………………"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-004",
+      "question": "冰箱外侧或门边四周有潮湿现象，可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "潮湿",
+        "凝露",
+        "空气湿度"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-nf-005",
+      "question": "冰箱两侧和冷冻室门四周边框发热是否正常？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "发热",
+        "正常工作"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-001",
+      "question": "冰箱不工作，可能有哪些原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "冰箱不工作",
+        "电源",
+        "温控器"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-002",
+      "question": "制冷效果差可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "制冷效果差",
+        "食品放置",
+        "热源"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 43,
+          "content_preview": "规格参数（风冷对开门系列）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-003",
+      "question": "冰箱出现异常噪声可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "异常噪声",
+        "接水盘",
+        "地面平坦"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 47,
+          "content_preview": "规格参数（三门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-fault-004",
+      "question": "冷藏室食品被冻结可能是什么原因？",
+      "collection": "manual",
+      "difficulty": "hard",
+      "source_section": "第34页",
+      "retrieval_keywords": [
+        "冷藏室",
+        "食品冻结",
+        "温控器"
+      ],
+      "hit": true,
+      "hit_rank": 6,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "室后冷藏温度显示区显示“OF”，在冷藏室关闭情况下，冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。LED触摸屏操作键功能说明- 22 -"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 57,
+          "content_preview": "装箱清单（风冷对开门系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜 盒盖 | 果菜 盒 | 其他 间室 抽屉 | 冷冻 抽屉 | 门搁架 | 瓶搁架 | 木酒架 | 托盘 | 便携盒 | 抽屉 隔板 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD269WBM2 - | 2 | / | 1 | 1 | / | 3 | 2 | 1 | / | / | / | / "
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "装箱清单（风冷系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 51,
+          "content_preview": "注意：①本公司注重技术更新，持续改进，表中参数若有更改，请以冰箱上的电路图铭牌为准，怒不另行通知。 ②表中耗电量是在特定环境下，按国家标准测定的测试值。 ③表中的噪声值是在冰箱通电达到稳定后，在半消声实验室按国家标准测定的测试值。 - 49 -"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 34,
+          "content_preview": "| 现象 | 查看 | 现象 | 查看 | | --- | --- | --- | --- | | 冷藏室食品被冻结 | 温控器旋钮上的档位数字是否调的太大 | | 箱门是否未关好或门封条有损伤 变形 、 | | | 是否含水量较多的食物太靠近后壁 | | 冰箱外部通风不良 冷凝器散热不充分 ， | | 异常噪声 | 冰箱是否碰到墙壁或其他物体 | 化霜水流于箱内或地面上 | 排水孔是否堵塞 | | | 地面是否平坦 冰箱放置是否平稳 ， | | 压缩机的接水盘安置的位置是否"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "| 名称 型号 | 接水盘 | 冷藏 搁架 | 果菜 盒盖 | 果菜盒 | 门搁架 | 瓶搁架 | 门栏杆 | 挡板 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BC 225K1AR - | / | 4 | / | 1 | 3 | 1 | / | / | | BC 150K1AL - | / | 3 | / | 1 | 3 | 1 | / | / | | BC 176K1AR - | / | 3 | "
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 30,
+          "content_preview": "切勿用尖锐锋利的器具或用电吹风直接加热，以免对冷冻室壁面造成损坏。 除了制造商推荐的方式外，不得使用机械设备或其他方式加速除霜过程。 2.LED灯（12V,1.5W/2W） 若箱内照明LED灯发现故障，请勿擅自拆开和安装， 需要专业维修人员维修和安装，请与本公司售后服 务联系。 1.普通灯（220V/240V,10W） 首先拔下电源插头，用力往外抽出灯罩，逆时针 旋出旧灯泡，换上新灯泡，最后将温控罩托上即可 箱内灯更换 - 28 -"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 33,
+          "content_preview": "冰箱停用 停电后即使是夏季，几个小时之内，仍可以毫无问题的保存食品。 停电后，不要再放入新食品，尽量不开冰箱门。 如果事先知道要停电，应多制一些冰块，用不漏水的容器盛好，放在冰箱冷藏内上部。 由于断电或其他故障引起冷冻室温度回升，会缩短食品的储藏期限及降低其使用质量。 注意 停止使用： 如果冰箱需要停止使用很长时间，应拔下电源插头，切断电源，并按照前面所述方法清洁冰箱。 冰箱停止使用时应散开冰箱门，以防冰箱内微量食品残渣产生不良气味。 一般情况下不要停电冰箱，以免影响冰箱寿命"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 10,
+          "content_preview": "安全注意事项 长期不用时，请拔去电源插头。 否则可能会因为绝缘的减弱，而引起触电 和火灾。 2.使用冰箱时 切勿在潮湿场所及有液体或雨水喷溅的地方 切勿在冰箱上放置重物或对冰箱有害的物品 切勿攀附冰箱门以及门上的搁架。 安装冰箱。 （盛放液体的容器）。 否则会使冰箱倒下，或夹到手。请特别注意 电子部件绝缘性能受损可能导致漏电。 否则在开关冰箱门时，可能因物品 防范儿童有此行为。 坠落而导致伤害、起火或电击。 禁止 P。 - 8-"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-001",
+      "question": "冷冻室何时需要人工除霜？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "除霜",
+        "霜层",
+        "5mm"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-002",
+      "question": "除霜时应该注意什么？",
+      "collection": "manual",
+      "difficulty": "hard",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "除霜",
+        "尖锐器具",
+        "电吹风"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-003",
+      "question": "冷藏室一般是自动除霜还是人工除霜？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "冷藏室",
+        "自动化霜"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 41,
+          "content_preview": "规格参数（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-maint-004",
+      "question": "如何更换冰箱内的普通灯泡？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第30页",
+      "retrieval_keywords": [
+        "灯更换",
+        "灯泡",
+        "灯罩"
+      ],
+      "hit": true,
+      "hit_rank": 9,
+      "section_hit": true,
+      "keywords_hit": true,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 57,
+          "content_preview": "装箱清单（风冷对开门系列）"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 51,
+          "content_preview": "注意：①本公司注重技术更新，持续改进，表中参数若有更改，请以冰箱上的电路图铭牌为准，怒不另行通知。 ②表中耗电量是在特定环境下，按国家标准测定的测试值。 ③表中的噪声值是在冰箱通电达到稳定后，在半消声实验室按国家标准测定的测试值。 - 49 -"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 56,
+          "content_preview": "装箱清单（风冷系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 24,
+          "content_preview": "室后冷藏温度显示区显示“OF”，在冷藏室关闭情况下，冷藏调温不可操作，节能、速冷、假日模式不能进入，长按节能模式键3秒可打开冷藏间室。LED触摸屏操作键功能说明- 22 -"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 10,
+          "content_preview": "安全注意事项 长期不用时，请拔去电源插头。 否则可能会因为绝缘的减弱，而引起触电 和火灾。 2.使用冰箱时 切勿在潮湿场所及有液体或雨水喷溅的地方 切勿在冰箱上放置重物或对冰箱有害的物品 切勿攀附冰箱门以及门上的搁架。 安装冰箱。 （盛放液体的容器）。 否则会使冰箱倒下，或夹到手。请特别注意 电子部件绝缘性能受损可能导致漏电。 否则在开关冰箱门时，可能因物品 防范儿童有此行为。 坠落而导致伤害、起火或电击。 禁止 P。 - 8-"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "| 名称 型号 | 冷藏 搁架 | 冷藏 抽屉 | 果菜 盒盖 | 果菜 盒 | 其他 间室 抽屉 | 冷冻 抽屉 | 门搁架 | 瓶搁架 | 木酒架 | 托盘 | 便携盒 | 抽屉 隔板 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BCD269WBM2 - | 2 | / | 1 | 1 | / | 3 | 2 | 1 | / | / | / | / "
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 33,
+          "content_preview": "冰箱停用 停电后即使是夏季，几个小时之内，仍可以毫无问题的保存食品。 停电后，不要再放入新食品，尽量不开冰箱门。 如果事先知道要停电，应多制一些冰块，用不漏水的容器盛好，放在冰箱冷藏内上部。 由于断电或其他故障引起冷冻室温度回升，会缩短食品的储藏期限及降低其使用质量。 注意 停止使用： 如果冰箱需要停止使用很长时间，应拔下电源插头，切断电源，并按照前面所述方法清洁冰箱。 冰箱停止使用时应散开冰箱门，以防冰箱内微量食品残渣产生不良气味。 一般情况下不要停电冰箱，以免影响冰箱寿命"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "| 名称 型号 | 接水盘 | 冷藏 搁架 | 果菜 盒盖 | 果菜盒 | 门搁架 | 瓶搁架 | 门栏杆 | 挡板 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BC 225K1AR - | / | 4 | / | 1 | 3 | 1 | / | / | | BC 150K1AL - | / | 3 | / | 1 | 3 | 1 | / | / | | BC 176K1AR - | / | 3 | "
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 30,
+          "content_preview": "切勿用尖锐锋利的器具或用电吹风直接加热，以免对冷冻室壁面造成损坏。 除了制造商推荐的方式外，不得使用机械设备或其他方式加速除霜过程。 2.LED灯（12V,1.5W/2W） 若箱内照明LED灯发现故障，请勿擅自拆开和安装， 需要专业维修人员维修和安装，请与本公司售后服 务联系。 1.普通灯（220V/240V,10W） 首先拔下电源插头，用力往外抽出灯罩，逆时针 旋出旧灯泡，换上新灯泡，最后将温控罩托上即可 箱内灯更换 - 28 -"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "| 名称 型号 | 接水盘 | 冷藏 搁架 | 果菜 盒盖 | 果菜盒 | 门搁架 | 瓶搁架 | 门栏杆 | 挡板 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | BC 48 - BC 50P80L - | 1 | 1 | / | / | / | / | 2 | / | | BC 50A - | / | / | 1 | / | / | / | / | 1 | | BC 50 - | 1 | 1 | / "
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-safe-001",
+      "question": "使用冰箱时有哪些安全注意事项？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "安全注意事项",
+        "电源",
+        "插座"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 50,
+          "content_preview": "规格参数（风冷系列）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-safe-002",
+      "question": "冰箱顶部可以放置重物或加热器具吗？",
+      "collection": "manual",
+      "difficulty": "medium",
+      "source_section": "第35页",
+      "retrieval_keywords": [
+        "冰箱顶部",
+        "重物",
+        "加热器具"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 55,
+          "content_preview": "装箱清单（三门/四门系列-渠道）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 52,
+          "content_preview": "装箱清单（冷藏系列）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 60,
+          "content_preview": "装箱清单（三门/四门系列-电商）"
+        }
+      ]
+    },
+    {
+      "case_id": "pdf-recycle-001",
+      "question": "冰箱报废后应如何处理？",
+      "collection": "manual",
+      "difficulty": "easy",
+      "source_section": "第36页",
+      "retrieval_keywords": [
+        "回收",
+        "废弃",
+        "处理"
+      ],
+      "hit": false,
+      "hit_rank": null,
+      "section_hit": false,
+      "keywords_hit": false,
+      "top_sections": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_results": [
+        {
+          "rank": 1,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 65,
+          "content_preview": "（扫一扫，售后登记）预约服务中国大陆服务热线：400 8866 191/400 1866 191生产基地：浙江省宁波市观海卫工业园东区"
+        },
+        {
+          "rank": 2,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 62,
+          "content_preview": "装箱清单（风冷系列）"
+        },
+        {
+          "rank": 3,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 53,
+          "content_preview": "装箱清单（二门系列-渠道）"
+        },
+        {
+          "rank": 4,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 38,
+          "content_preview": "规格参数（二门系列）-渠道"
+        },
+        {
+          "rank": 5,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 48,
+          "content_preview": "规格参数（四门系列-电商）"
+        },
+        {
+          "rank": 6,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 61,
+          "content_preview": "装箱清单（风冷系列-电商）"
+        },
+        {
+          "rank": 7,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 58,
+          "content_preview": "装箱清单（二门系列-电商）"
+        },
+        {
+          "rank": 8,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 49,
+          "content_preview": "规格参数（风冷系列-电商）"
+        },
+        {
+          "rank": 9,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 45,
+          "content_preview": "规格参数（二门系列-电商）"
+        },
+        {
+          "rank": 10,
+          "file_name": "家用冰箱通用说明书_N.30-2-31.pdf",
+          "section": null,
+          "page": 42,
+          "content_preview": "规格参数（风冷系列-渠道）"
+        }
+      ]
+    }
+  ]
+}
