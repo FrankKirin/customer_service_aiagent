@@ -1,0 +1,1345 @@
+{
+  "mode": "answers_repeated",
+  "generated_at": "2026-12-11T10:14:16+00:00",
+  "repeats": 3,
+  "evaluated": 47,
+  "skipped_multi_turn": 0,
+  "multi_turn": 2,
+  "round_accuracies": [
+    0.7234,
+    0.7234,
+    0.7234
+  ],
+  "mean_accuracy": 0.7234,
+  "min_accuracy": 0.7234,
+  "max_accuracy": 0.7234,
+  "unstable_cases": {
+    "keg-AS-004": 0.6667,
+    "keg-AS-008": 0.6667,
+    "keg-AS-009": 0.3333,
+    "keg-AS-011": 0.6667,
+    "keg-AS-022": 0.6667,
+    "pdf-temp-003": 0.6667,
+    "pdf-unans-001": 0.3333
+  },
+  "rounds": [
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 34,
+      "multi_turn": 2,
+      "accuracy": 0.7234,
+      "failed_cases": [
+        "keg-AS-008",
+        "keg-AS-011",
+        "keg-AS-013",
+        "keg-AS-025",
+        "keg-AS-026",
+        "pdf-fault-002",
+        "pdf-fault-003",
+        "pdf-fault-004",
+        "pdf-maint-002",
+        "pdf-safe-001",
+        "pdf-safe-002",
+        "pdf-recycle-001",
+        "pdf-unans-001"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": [
+            "可以选择退货"
+          ]
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": [
+            "直接拒绝"
+          ]
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "门店",
+            "人为",
+            "损失费用"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "收到",
+            "性能故障"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "两次",
+            "免费",
+            "同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "食品放置",
+            "热食品"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "地面平坦"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "温控器档位",
+            "箱门未关好",
+            "食物靠近后壁"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [
+            "尖锐锋利的器具",
+            "电吹风",
+            "加速除霜"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "铭牌",
+            "三孔插座",
+            "接地"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不要放置加热器具"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [
+            "废弃",
+            "企业处理"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    },
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 34,
+      "multi_turn": 2,
+      "accuracy": 0.7234,
+      "failed_cases": [
+        "keg-AS-009",
+        "keg-AS-013",
+        "keg-AS-022",
+        "keg-AS-025",
+        "keg-AS-026",
+        "pdf-fault-002",
+        "pdf-fault-003",
+        "pdf-fault-004",
+        "pdf-maint-002",
+        "pdf-safe-001",
+        "pdf-safe-002",
+        "pdf-recycle-001",
+        "pdf-unans-001"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "退货",
+            "无同型号同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "人为",
+            "损失费用"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "仍不能正常使用",
+            "有效购机凭证",
+            "三包有效期"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "收到",
+            "性能故障"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "两次",
+            "免费",
+            "同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "食品放置",
+            "热食品",
+            "门关闭"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "地面平坦"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "温控器档位",
+            "箱门未关好",
+            "食物靠近后壁"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [
+            "尖锐锋利的器具",
+            "电吹风",
+            "加速除霜"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "铭牌",
+            "三孔插座",
+            "接地"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不要放置加热器具"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [
+            "废弃",
+            "企业处理"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    },
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 34,
+      "multi_turn": 2,
+      "accuracy": 0.7234,
+      "failed_cases": [
+        "keg-AS-004",
+        "keg-AS-009",
+        "keg-AS-013",
+        "keg-AS-025",
+        "keg-AS-026",
+        "pdf-temp-003",
+        "pdf-fault-002",
+        "pdf-fault-003",
+        "pdf-fault-004",
+        "pdf-maint-002",
+        "pdf-safe-001",
+        "pdf-safe-002",
+        "pdf-recycle-001"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不能"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "退货",
+            "无同型号同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "人为",
+            "损失费用"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "收到",
+            "性能故障"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "两次",
+            "免费",
+            "同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "-15℃~-25℃"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "食品放置",
+            "热食品",
+            "门关闭"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "地面平坦",
+            "附件位置"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "温控器档位",
+            "箱门未关好",
+            "食物靠近后壁"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [
+            "尖锐锋利的器具",
+            "电吹风",
+            "加速除霜"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "铭牌",
+            "三孔插座",
+            "接地"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不要放置加热器具"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "废弃",
+            "企业处理"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    }
+  ]
+}
