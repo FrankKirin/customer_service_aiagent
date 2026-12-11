@@ -88,6 +88,12 @@ logs/
 .chroma_db.bak_20261208_pre_ocr_default/
 
 # 知识库运行时生成的构建/质量报告与 caption 缓存
-reports/
+# 例外：手动确认的评测基线快照入库（只归档确认过的基线，不归档每次调试报告）。
+# 注意：不能用 reports/ 目录级排除（git 不会下钻到被排除目录，否定规则失效），
+# 必须逐级排除内容、再逐级放开基目录。
+reports/*
+!reports/evaluation/
+reports/evaluation/*
+!reports/evaluation/baselines/
 caption_cache.json
 .aider*
