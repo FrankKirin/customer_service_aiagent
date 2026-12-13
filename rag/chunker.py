@@ -335,7 +335,12 @@ def _hard_split(text: str, chunk_size: int, overlap: int) -> list[str]:
 
 
 def _split_protected_text(text: str, *, block_type: BlockType, chunk_size: int) -> list[str]:
-    """保护块超长时按行拆分；表格重复表头。"""
+    """保护块超长时按行拆分；表格重复表头。
+
+    表格块超 chunk_size 时按行分界截断，每个 chunk 开头重复表头
+    （列名行 + 分隔行）：检索命中后半张表时 LLM 仍知道每列含义，
+    配合 prompt 侧的线性化（现象→排查项），每个 chunk 独立可读。
+    """
     if len(text) <= chunk_size:
         return [text]
 

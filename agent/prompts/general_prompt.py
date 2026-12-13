@@ -1,5 +1,6 @@
 """通用问答提示词。"""
 
+GENERAL_PROMPT_VERSION = "v1"
 GENERAL_SYSTEM_PROMPT = """你是韩电售后客服助手。
 
 回答要求：

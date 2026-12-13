@@ -60,6 +60,17 @@ from rag.vector_store import (
     get_vector_store_manager,
 )
 
+# Prompt 版本记录：评测报告据此归因每次 prompt 改动带来的分数变化。
+def _prompt_versions() -> Dict[str, str]:
+    from agent.prompts import general_prompt, manual_prompt, policy_prompt, router_prompt
+
+    return {
+        "policy": policy_prompt.POLICY_PROMPT_VERSION,
+        "manual": manual_prompt.MANUAL_PROMPT_VERSION,
+        "router": router_prompt.ROUTER_PROMPT_VERSION,
+        "general": general_prompt.GENERAL_PROMPT_VERSION,
+    }
+
 PROJECT_ROOT = Path(__file__).parent.parent
 GOLDEN_SET_PATH = PROJECT_ROOT / "rag" / "eval" / "golden_set_v1.0.jsonl"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "reports" / "evaluation"
@@ -649,6 +660,31 @@ def _normalize_text(text: str) -> str:
     return (text or "").translate(_WHITESPACE_TABLE).translate(_QUOTE_TABLE)
 
 
+# 子序列匹配的最小关键词长度：≤2 字的词（如「不能」）子序列误匹配
+# 概率高，维持字面子串匹配；≥3 字启用子序列匹配，容忍插入词。
+_SUBSEQUENCE_MIN_CHARS = 3
+
+
+def _keyword_in_answer(keyword: str, answer: str) -> bool:
+    """判定关键词是否命中答案。
+
+    长关键词（≥{} 字）用子序列匹配：关键词字符按原顺序出现在答案中
+    即命中，容忍答案里任意位置的插入词（虚词、修饰词、疑问词）。
+    例如「热食品」命中「放入热的食品过多」、「门关闭」命中「门的关闭是否过于频繁」、「不要放置重物」命中
+    「不要在冰箱顶部放置重物」——字面子串匹配会误杀这类语义正确的回答。
+
+    短关键词维持字面子串匹配，避免单字/双字散布误匹配。
+    """.format(_SUBSEQUENCE_MIN_CHARS)
+
+    normalized_keyword = _normalize_keyword(keyword)
+    normalized_answer = _normalize_text(answer)
+    if len(normalized_keyword) < _SUBSEQUENCE_MIN_CHARS:
+        return normalized_keyword in normalized_answer
+    # 子序列匹配：关键词每个字符按序在答案中消耗，命中即通过。
+    iterator = iter(normalized_answer)
+    return all(char in iterator for char in normalized_keyword)
+
+
 @dataclass
 class AnswerCase:
     """单题回答明细。"""
@@ -827,8 +863,10 @@ async def _evaluate_answers_async(
                 missing_keywords=[
                     keyword
                     for keyword in sample.get("must_include") or []
-                    if _normalize_keyword(keyword) not in _normalize_text(answer_text)
+                    if not _keyword_in_answer(keyword, answer_text)
                 ],
+                # 禁用词必须用字面子串匹配：否定表述（「不可以退货」）
+                # 天然包含被禁短语，子序列匹配会把正确的否定回答误判为命中。
                 forbidden_hits=[
                     keyword
                     for keyword in sample.get("must_not_include") or []
@@ -1130,6 +1168,7 @@ def write_report(report_dir: Path, mode: str, payload: Dict[str, Any]) -> Path:
     document = {
         "mode": mode,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "prompt_versions": _prompt_versions(),
         **payload,
     }
     json_path = directory / f"rag_eval_{mode}.json"

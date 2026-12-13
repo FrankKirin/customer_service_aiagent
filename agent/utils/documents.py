@@ -194,6 +194,67 @@ def build_citations(
     return citations
 
 
+def _linearize_fault_table(content: str) -> str:
+    """把说明书故障判定表（现象|查看 双列对排版）拆成行式描述。
+
+    原表格是 4 列密集排版（现象|查看|现象|查看），LLM 难以把用户问题
+    映射到表格行；拆成「现象「X」：排查项1；排查项2」后可直接匹配。
+    只处理表头含「现象/查看」的表格，其他表格原样保留。
+    """
+    lines = content.splitlines()
+    table_rows = [line for line in lines if line.strip().startswith("|")]
+    if len(table_rows) < 3:
+        return content
+
+    # 确认是故障判定表：表头行含「现象」和「查看」
+    header_cells = [
+        c.strip() for c in table_rows[0].strip().strip("|").split("|")
+    ]
+    if "现象" not in header_cells or "查看" not in header_cells:
+        return content
+
+    entries: List[tuple[str, str]] = []  # (现象, 排查项)
+    current_left: Optional[str] = None
+    current_right: Optional[str] = None
+
+    for line in table_rows:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # 跳过分隔行（全是 -/: 的行）
+        if all(set(c) <= {"-", ":", " ", ""} for c in cells):
+            continue
+        # 跳过表头行本身
+        if "现象" in cells:
+            continue
+        # 左半对：cells[0]=现象, cells[1]=查看
+        if len(cells) >= 2 and cells[0]:
+            current_left = cells[0]
+        if len(cells) >= 2 and cells[1] and current_left:
+            entries.append((current_left, cells[1]))
+        # 右半对：cells[2]=现象, cells[3]=查看
+        if len(cells) >= 4 and cells[2]:
+            current_right = cells[2]
+        if len(cells) >= 4 and cells[3] and current_right:
+            entries.append((current_right, cells[3]))
+
+    if not entries:
+        return content
+
+    # 合并同一现象的排查项，保持首次出现顺序
+    merged: Dict[str, List[str]] = {}
+    order: List[str] = []
+    for phen, check in entries:
+        if phen not in merged:
+            merged[phen] = []
+            order.append(phen)
+        merged[phen].append(check)
+
+    out = ["故障判定表（现象→排查项）："]
+    for phen in order:
+        checks = "；".join(merged[phen])
+        out.append(f"- 现象「{phen}」：{checks}")
+    return "\n".join(out)
+
+
 def documents_to_prompt_context(
     documents: List[Document], max_chars_per_document: int = 1200
 ) -> str:
@@ -212,6 +273,9 @@ def documents_to_prompt_context(
         if metadata.get("page") is not None:
             lines.append(f"页码: {metadata['page']}")
         content = document.page_content.strip()
+        # 故障判定表线性化：密集双列表格拆成「现象→排查项」行式描述，
+        # 便于 LLM 把用户问题直接映射到对应现象。
+        content = _linearize_fault_table(content)
         lines.append(f"内容: {content[:max_chars_per_document]}")
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
