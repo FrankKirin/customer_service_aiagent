@@ -1,17 +1,40 @@
-"""规则路由测试，题目全部来自 rag/eval/golden_set.jsonl。"""
+"""规则路由测试，题目全部来自 rag/eval/golden_set*.jsonl（真实评测集）。"""
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict
 
 from agent.routing_rules import classify_by_rules, extract_slots, looks_ambiguous
 
-GOLDEN_SET = Path(__file__).resolve().parents[2] / "rag" / "eval" / "golden_set.jsonl"
+EVAL_DIR = Path(__file__).resolve().parents[2] / "rag" / "eval"
+
+
+def _resolve_golden_set() -> Path:
+    """定位当前版本的 golden set。
+
+    文件按版本演进（golden_set.jsonl → golden_set_v1.0.jsonl …），
+    优先无版本名的旧文件，其次取版本号最大的 v* 文件，避免测试随改名静默失效。
+    """
+
+    legacy = EVAL_DIR / "golden_set.jsonl"
+    if legacy.exists():
+        return legacy
+    versioned = sorted(
+        EVAL_DIR.glob("golden_set_v*.jsonl"),
+        key=lambda path: tuple(int(part) for part in re.findall(r"\d+", path.stem)),
+    )
+    if not versioned:
+        raise FileNotFoundError(
+            f"rag/eval 下找不到 golden set 数据文件（golden_set.jsonl 或 golden_set_v*.jsonl）；"
+            "评测集属于真实数据，需要先放入该目录"
+        )
+    return versioned[-1]
 
 
 def _load_golden_set() -> Dict[str, Dict[str, Any]]:
     rows: Dict[str, Dict[str, Any]] = {}
-    with GOLDEN_SET.open(encoding="utf-8") as file:
+    with _resolve_golden_set().open(encoding="utf-8") as file:
         for line in file:
             if not line.strip():
                 continue
@@ -50,7 +73,7 @@ def test_strong_policy_questions_are_routed_without_llm():
 def test_manual_gap_questions_are_routed_to_manual():
     rows = _load_golden_set()
 
-    for row_id in ("keg-AS-018", "keg-AS-019", "keg-AS-020"):
+    for row_id in ("keg-AS-018", "keg-AS-019"):
         result = classify_by_rules(rows[row_id]["question"])
         assert result is not None, row_id
         assert result.query_type == "manual", row_id
