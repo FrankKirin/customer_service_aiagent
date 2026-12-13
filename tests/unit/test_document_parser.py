@@ -54,8 +54,9 @@ def test_manual_pdf_records_all_pages_and_page_quality():
     if not MANUAL_AVAILABLE:
         pytest.skip("真实说明书文档不存在")
 
-    # 显式关闭 OCR，验证原生文本抽取与质量判定（manual 默认开启 OCR）。
-    parsed = DocumentParser(ocr_fallback=False).parse_manual_document(MANUAL_FILE)
+    # 显式关闭 OCR 与 Layer 3 视觉理解，验证原生文本抽取与质量判定
+    # （manual 默认开启 OCR 和整页视觉理解）。
+    parsed = DocumentParser(ocr_fallback=False, vision_fallback=False).parse_manual_document(MANUAL_FILE)
 
     assert len(parsed.page_qualities) == 65
     assert all(block.page is not None for block in parsed.blocks)

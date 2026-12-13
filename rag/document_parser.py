@@ -88,6 +88,24 @@ CAPTION_PROMPT = """这是产品说明书中的示意图。请描述：
 3. 各部件的位置关系（上下、内外、左右）
 输出简洁的中文描述，用于检索索引，不要客套话。"""
 
+# Layer 3 整页视觉理解 prompt：纯文字提取型。
+# 用于安全注意事项/搬运/清洁等页面：插画是装饰性的，文字才是核心内容。
+VISION_TEXT_PROMPT = """这是产品说明书的一页。请逐字提取页面上所有文字内容
+（包括标题、正文、图注、标注），保留原始格式。
+不要描述或解释页面上的插画图片，只提取文字。
+输出简洁的中文，用于检索索引，不要客套话。"""
+
+# Layer 3 整页视觉理解 prompt：图文理解型。
+# 用于结构示意图/零部件操作图页面：文字只有部件标签，空间布局和操作步骤
+# 承载在矢量图形里，必须描述出来。
+VISION_DIAGRAM_PROMPT = """这是产品说明书的一页。请完成：
+1. 逐字提取页面上所有文字内容（包括标题、正文、图注、标注），保留原始格式
+2. 详细描述页面上的示意图内容：
+   - 部件名称及其空间位置关系（上下、左右、内外）
+   - 操作步骤图：描述操作顺序和动作方向
+   - 状态对比图（如 X/✓）：描述各状态的区别
+输出简洁的中文，用于检索索引，不要客套话。"""
+
 
 @dataclass(frozen=True)
 class ParsedBlock:
@@ -346,19 +364,24 @@ class DocumentParser:
     OCR 默认策略按文档类型区分（``ocr_fallback=None`` 时）：说明书（manual）
     是扫描版 PDF，默认开启 OCR 以恢复图片页正文；政策（policy）是结构化
     Markdown，默认关闭。显式传入 ``ocr_fallback=True/False`` 可覆盖默认策略。
-    OCR 文本入库前会做繁体→简体归一化。图片 caption 默认关闭。
+    OCR 文本入库前会做繁体→简体归一化。图片 caption 对 manual 默认开启、policy 默认关闭。
+    Layer 3 整页视觉理解在 Layer 1+2 文字不足且页面有丰富矢量内容时触发（vision_fallback=None
+    时对 manual 默认开启，与 OCR 策略一致；显式传 False 可关闭，用于隔离测试原生文本抽取）。
     """
 
     def __init__(
         self,
         *,
         ocr_fallback: bool | None = None,
-        caption_images: bool = False,
+        caption_images: bool | None = None,
+        vision_fallback: bool | None = None,
         vision_model: str | None = None,
         report_dir: str | Path = DEFAULT_REPORT_DIR,
     ) -> None:
         self.ocr_fallback = ocr_fallback
-        self.caption_images = caption_images
+        self.vision_fallback = vision_fallback
+        self._caption_images_explicit = caption_images  # None=未指定, True/False=显式
+        self.caption_images = caption_images if caption_images is not None else False
         self.vision_model = vision_model
         self.report_dir = Path(report_dir)
         self.caption_cache_path = self.report_dir / "caption_cache.json"
@@ -373,7 +396,7 @@ class DocumentParser:
             self.vision_model = getattr(settings, "VISION_MODEL", None)
         if caption_images and not self.vision_model:
             raise ValueError(
-                "启用 --caption-images 需要配置 VISION_MODEL，"
+                "启用 caption-images 需要配置 VISION_MODEL，"
                 "或显式传入支持图片输入的视觉模型"
             )
 
@@ -411,6 +434,14 @@ class DocumentParser:
             "file_path": str(path),
             "source": path.stem,
         }
+
+        # PDF 页面按文档类型决定 caption / Layer 3 默认策略：manual 默认开启，policy 默认关闭。
+        # 只有未显式指定时才按 source_type 设置默认值。
+        if suffix in SUPPORTED_PDF_SUFFIXES:
+            if self._caption_images_explicit is None:
+                self.caption_images = source_type == "manual"
+            if self.vision_fallback is None:
+                self.vision_fallback = source_type == "manual"
 
         if suffix in SUPPORTED_TEXT_SUFFIXES:
             if suffix == ".md":
@@ -514,11 +545,33 @@ class DocumentParser:
                 else:
                     quality = native_quality
 
+                # Layer 3：整页视觉理解——文字不足/质量差，或结构示意图页空间布局丢失时触发。
+                vision_text = ""
+                if self._needs_vision(quality, page, page_text):
+                    is_diagram_page = "结构示意图" in page_text
+                    prompt = (
+                        VISION_DIAGRAM_PROMPT
+                        if is_diagram_page
+                        else VISION_TEXT_PROMPT
+                    )
+                    vision_text = self._vision_page(
+                        page, page_number, path, prompt=prompt
+                    )
+                    if vision_text:
+                        page_text = vision_text
+                        quality = assess_page_quality(
+                            page_text,
+                            page_number,
+                            source="vision",
+                            has_images=has_images,
+                        )
+
                 caption_blocks = self._build_caption_blocks(document, page, page_number, path)
                 quality = with_indexing_decision(
                     quality,
                     has_table=bool(tables),
                     has_caption=bool(caption_blocks),
+                    has_vision=bool(vision_text),
                 )
                 page_qualities.append(quality)
 
@@ -533,7 +586,7 @@ class DocumentParser:
                     continue
 
                 page_blocks = self._extract_page_blocks(page, page_text, tables, page_number)
-                if not page_blocks and not caption_blocks:
+                if not page_blocks and not caption_blocks and not vision_text:
                     logger.warning("PDF 页面没有可索引内容", file=str(path), page=page_number)
                     continue
                 blocks.extend(page_blocks)
@@ -642,6 +695,118 @@ class DocumentParser:
             "image_only",
         }
         return bool(set(quality.issues) & recoverable_issues)
+
+    def _needs_vision(self, quality: PageQuality, page: Any, page_text: str) -> bool:
+        """Layer 3 触发条件：文字不足/质量差，或结构示意图页空间布局丢失。
+
+        三种触发场景：
+        1. text_length < 30：原生文本 + OCR 都提取不出足够文字（矢量文字页）；
+        2. issues 含 low_ocr_confidence / suspect_ocr：OCR 提取了文字但置信度过低，
+           文字本身不可靠，需要视觉模型重新提取；
+        3. 文本含「结构示意图」+ 矢量图形 > 200：文字只有部件标签，空间布局
+           承载在矢量图形里，需要视觉模型理解。
+        """
+        if self.vision_fallback is not None and not self.vision_fallback:
+            return False
+        text_is_poor = (quality.text_length or 0) < 30 or bool(
+            set(quality.issues) & {"low_ocr_confidence", "suspect_ocr"}
+        )
+        is_structure_diagram = "结构示意图" in (page_text or "")
+        if not text_is_poor and not is_structure_diagram:
+            return False
+        try:
+            drawing_count = len(page.get_drawings())
+        except (RuntimeError, ValueError):
+            return False
+        # 结构示意图页阈值更低（200），因为示意图页的矢量数不一定高（如第7页244）；
+        # 文字质量差的页阈值保持 400，排除封面/空白页这类没有视觉内容的页。
+        threshold = 200 if is_structure_diagram else 400
+        return drawing_count > threshold
+
+    def _vision_page(
+        self, page: Any, page_number: int, path: Path, *, prompt: str
+    ) -> str:
+        """Layer 3：渲染整页为图片，调用视觉模型整页理解。
+
+        prompt 由调用方按页面内容类型选择（纯文字提取型 / 图文理解型）。
+        用于原生文本和 OCR 都无法提取足够内容的页面。
+        视觉模型不可用时返回空字符串，由调用方降级处理。
+        """
+        settings = get_settings()
+        if not self.vision_model:
+            self.vision_model = getattr(settings, "VISION_MODEL", None)
+        if not self.vision_model:
+            return ""
+
+        try:
+            pixmap = page.get_pixmap(dpi=150, alpha=False)
+        except (RuntimeError, ValueError) as e:
+            logger.warning("整页渲染失败，跳过视觉理解", file=str(path), page=page_number, error=str(e))
+            return ""
+
+        image_bytes = pixmap.tobytes("png")
+        image_hash = hashlib.md5(image_bytes).hexdigest()
+        # 缓存键包含 prompt 类型：结构示意图页用图文理解型 prompt，
+        # 其余用纯文字提取型 prompt，两者的输出内容不同，不能共用缓存。
+        cache_key = f"{image_hash}:{prompt}"
+
+        # 整页理解结果缓存：同一页 + 同一 prompt 重跑时不重复调用视觉模型。
+        cache_path = self.report_dir / "vision_page_cache.json"
+        if cache_path.exists():
+            try:
+                cache = json.loads(cache_path.read_text(encoding="utf-8"))
+                if cache_key in cache:
+                    return cache[cache_key]
+            except (json.JSONDecodeError, OSError) as e:
+                logger.warning("vision_page_cache 读取失败", error=str(e))
+
+        if self._vision_client is None:
+            settings = get_settings()
+            self._vision_client = OpenAI(
+                api_key=settings.LLM_API_KEY,
+                base_url=settings.LLM_BASE_URL,
+                timeout=settings.LLM_TIME_OUT,
+            )
+
+        encoded = base64.b64encode(image_bytes).decode("ascii")
+        try:
+            response = self._vision_client.chat.completions.create(
+                model=self.vision_model,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt},
+                            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}},
+                        ],
+                    }
+                ],
+                temperature=0.1,
+            )
+        except (openai.APIError, ValueError) as e:
+            logger.warning("视觉模型整页理解失败", file=str(path), page=page_number, error=str(e))
+            return ""
+
+        if not response.choices:
+            return ""
+        text = response.choices[0].message.content or ""
+        text = text.strip()
+        if not text:
+            return ""
+
+        # 写缓存
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            if cache_path.exists():
+                cache = json.loads(cache_path.read_text(encoding="utf-8"))
+            else:
+                cache = {}
+            cache[cache_key] = text
+            cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError as e:
+            logger.warning("vision_page_cache 写入失败", error=str(e))
+
+        return text
 
 
     def _ocr_page(self, page: Any, page_number: int, path: Path) -> tuple[str, OcrStats | None]:
@@ -760,6 +925,12 @@ class DocumentParser:
 
         if self._vision_client is None:
             settings = get_settings()
+            # vision_model 可能在 __init__ 时因 caption_images=None 未初始化，
+            # 这里在 caption 实际启用时从配置补读。
+            if not self.vision_model:
+                self.vision_model = getattr(settings, "VISION_MODEL", None)
+            if not self.vision_model:
+                raise ValueError("未配置 VISION_MODEL，无法生成图片 caption")
             self._vision_client = OpenAI(
                 api_key=settings.LLM_API_KEY,
                 base_url=settings.LLM_BASE_URL,
@@ -786,6 +957,7 @@ class DocumentParser:
                 temperature=0.1,
             )
         except (openai.APIError, ValueError) as e:
+            logger.warning("caption 调用失败", error=f"{type(e).__name__}: {e}")
             raise ValueError("视觉模型生成图片 caption 失败") from e
 
         if not response.choices:

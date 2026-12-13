@@ -67,7 +67,8 @@ class DocumentProcessor:
         self,
         *,
         ocr_fallback: bool | None = None,
-        caption_images: bool = False,
+        caption_images: bool | None = None,
+        vision_fallback: bool | None = None,
         vision_model: str | None = None,
         chunk_size: int = CHUNK_SIZE,
         overlap: int = CHUNK_OVERLAP,
@@ -82,6 +83,7 @@ class DocumentProcessor:
         self.parser = parser or DocumentParser(
             ocr_fallback=ocr_fallback,
             caption_images=caption_images,
+            vision_fallback=vision_fallback,
             vision_model=vision_model,
             report_dir=report_dir,
         )
@@ -392,7 +394,18 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         default=None,
         help="OCR 回退：默认 manual 开启、policy 关闭；--ocr-fallback 强制开启，--no-ocr-fallback 强制关闭",
     )
-    parser.add_argument("--caption-images", action="store_true", help="为 PDF 图片生成检索 caption")
+    parser.add_argument(
+        "--caption-images",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="图片 caption：默认 manual 开启、policy 关闭；--caption-images 强制开启，--no-caption-images 强制关闭",
+    )
+    parser.add_argument(
+        "--vision-fallback",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Layer 3 整页视觉理解：默认 manual 开启、policy 关闭；--vision-fallback 强制开启，--no-vision-fallback 强制关闭",
+    )
     parser.add_argument("--vision-model", default=None, help="图片 caption 使用的视觉模型")
     return parser.parse_args(argv)
 
@@ -402,6 +415,7 @@ async def _ingest(args: argparse.Namespace) -> int:
     processor = DocumentProcessor(
         ocr_fallback=args.ocr_fallback,
         caption_images=args.caption_images,
+        vision_fallback=args.vision_fallback,
         vision_model=args.vision_model,
         chunk_size=args.chunk_size,
         overlap=args.overlap,

@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal, Sequence
 
-QualitySource = Literal["native", "ocr", "image_caption"]
+QualitySource = Literal["native", "ocr", "vision", "image_caption"]
 
 # 页码可能单独占一行，也可能出现在标题后面。统一按“整行”删除，避免把正文数字误删。
 PAGE_NUMBER_PATTERNS = (
@@ -226,8 +226,17 @@ def decide_page_indexing(
     *,
     has_table: bool = False,
     has_caption: bool = False,
+    has_vision: bool = False,
 ) -> tuple[bool, str | None]:
-    """决定这一页是否进入索引，并返回可写入报告的跳过原因。"""
+    """决定这一页是否进入索引，并返回可写入报告的跳过原因。
+
+    判定顺序（图片/视觉内容优先）：
+    1. blank / page_num_only / garbled → 跳过（无内容或内容损坏）
+    2. has_vision / has_caption → 入库（视觉模型提取成功或有嵌入图片 caption）
+    3. too_short / image_only → 有表格或 caption 则入库
+    4. low_ocr_confidence / suspect_ocr → 跳过（文字质量不可靠且无视觉内容补充）
+    5. 其余 → 入库
+    """
     issues = set(quality.issues)
 
     if "blank" in issues:
@@ -236,15 +245,20 @@ def decide_page_indexing(
         return False, "仅页码或标题+页码残片，无有效正文"
     if "garbled" in issues:
         return False, "文本乱码，未通过质量检测"
+
+    # 视觉内容优先：有整页视觉理解结果或嵌入图片 caption，一定入库。
+    if has_vision or has_caption:
+        return True, None
+
+    if "too_short" in issues or "image_only" in issues:
+        if has_table:
+            return True, None
+        return False, "有效文本过短且没有表格/图片 caption"
+
     if "low_ocr_confidence" in issues:
         return False, "OCR 置信度过低，需人工复核"
     if "suspect_ocr" in issues:
         return False, "OCR 置信度偏低，默认不入库"
-
-    if "too_short" in issues or "image_only" in issues:
-        if has_table or has_caption:
-            return True, None
-        return False, "有效文本过短且没有表格/图片 caption"
 
     return True, None
 
@@ -254,10 +268,11 @@ def with_indexing_decision(
     *,
     has_table: bool = False,
     has_caption: bool = False,
+    has_vision: bool = False,
 ) -> PageQuality:
     """返回带有最终入库决策的 PageQuality。"""
     indexed, skip_reason = decide_page_indexing(
-        quality, has_table=has_table, has_caption=has_caption
+        quality, has_table=has_table, has_caption=has_caption, has_vision=has_vision
     )
     return PageQuality(
         page=quality.page,
