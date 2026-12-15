@@ -79,6 +79,16 @@ def test_manual_gap_questions_are_routed_to_manual():
         assert result.query_type == "manual", row_id
 
 
+def test_spec_parameter_questions_are_routed_to_manual():
+    """产品规格参数类问题（能效等级等）必须规则命中 manual，不依赖 LLM 兜底。"""
+
+    rows = _load_golden_set()
+
+    result = classify_by_rules(rows["pdf-unans-001"]["question"])
+    assert result is not None
+    assert result.query_type == "manual"
+
+
 def test_ambiguous_questions_are_not_forced_into_subgraph():
     rows = _load_golden_set()
 

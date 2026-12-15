@@ -18,6 +18,7 @@ import anyio.to_thread
 import chromadb
 import chromadb.errors
 import openai
+import re
 from chromadb.config import Settings
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
@@ -86,6 +87,71 @@ def _mark_reranked(documents: Sequence[Document]) -> List[Document]:
         metadata.pop("relevance_score", None)
         metadata["reranked"] = True
     return list(documents)
+
+
+# ---------------------------------------------------------------- 混合检索（dense + sparse）
+# dense（embedding 语义）池保持原序；sparse（关键词命中）通道只把 dense 未包含的
+# 精确条款块（「铭牌」「三孔插座」这类词在 chunk 里字面命中即入选）补进候选池，
+# 最终排序交给 rerank。并集注入而非名次融合：防止稀疏噪声块挤占 dense 已命中的块。
+
+
+# 虚词字符：含这些字的 bigram 不作为稀疏关键词（「的温」「室的」这类命中全库噪声块）。
+_STOPWORD_CHARS = set("的了是在和与有个这那多少会可以什么吗呢吧被把给让向从到对为以及于上下中")
+
+
+def _keyword_terms(query: str) -> set[str]:
+    """query 关键词集合：ASCII 词（>=2 字符）+ 中文字符 bigram（不含虚词）。
+
+    中文分词没有引入第三方依赖；bigram 对「铭牌」「三孔插座」这类精确词
+    足够——「三孔插座」的 bigram（三孔/孔插/插座）只在含该词的 chunk 命中。
+    含虚词的 bigram（「的温」「室的」）会命中大量无关 chunk，过滤掉。
+    """
+
+    terms: set[str] = set()
+    for token in re.findall(r"[A-Za-z0-9]+", query):
+        if len(token) >= 2:
+            terms.add(token.lower())
+    chinese_only = re.sub(r"[A-Za-z0-9]+", " ", query)
+    for index in range(len(chinese_only) - 1):
+        bigram = chinese_only[index : index + 2]
+        if bigram.strip() and not (set(bigram) & _STOPWORD_CHARS):
+            terms.add(bigram)
+    return terms
+
+
+def _sparse_rank(documents: Sequence[Document], query: str, top_n: int) -> List[Document]:
+    """稀疏通道：按 query 关键词命中数给全库文档排序（纯内存计算）。"""
+
+    terms = _keyword_terms(query)
+    if not terms:
+        return []
+    scored: List[tuple[int, Document]] = []
+    for document in documents:
+        text = document.page_content or ""
+        hits = sum(1 for term in terms if term in text)
+        if hits > 0:
+            scored.append((hits, document))
+    # 命中数降序；同分保持传入顺序（稳定排序）
+    scored.sort(key=lambda item: -item[0])
+    return [document for _, document in scored[:top_n]]
+
+
+def _rrf_fuse(
+    dense_docs: Sequence[Document], sparse_docs: Sequence[Document], fetch_k: int
+) -> List[Document]:
+    """双通道并集注入：dense 池保持原序，sparse 通道只补入 dense 未包含的块。
+
+    不做名次重排——dense 名次是 embedding 语义的直接证据，稀疏通道的职责
+    只是把「铭牌/三孔插座」这类精确条款补进候选池（它们 dense 名次常在池外），
+    最终排序交给 rerank。防止稀疏噪声块挤占 dense 已命中的块。
+    """
+
+    seen = {id(document) for document in dense_docs}
+    merged = list(dense_docs)
+    for document in sparse_docs:
+        if id(document) not in seen:
+            merged.append(document)
+    return merged[: max(fetch_k, len(merged))]
 
 
 def _chunked(documents: List[Document], batch_size: int = ADD_BATCH_SIZE) -> List[List[Document]]:
@@ -281,7 +347,38 @@ class VectorStoreManager:
         except openai.APIError as e:
             logger.error("硅基流动embedding接口调用失败", collection=collection_name, error=str(e))
             raise
-        return _to_documents(results)
+        dense_documents = _to_documents(results)
+
+        # 混合检索：dense 语义名次 + sparse 关键词命中名次，RRF 融合。
+        # dense 已取满 fetch_k（池子有竞争空间）且开关开启时才融合；否则 dense 即最终结果。
+        settings = get_settings()
+        if not (settings.HYBRID_RETRIEVAL_ENABLED and len(dense_documents) >= fetch_k):
+            return dense_documents
+
+        try:
+            all_result = collection.get(
+                include=["documents", "metadatas"], where=filter_conditions
+            )
+        except (chromadb.errors.ChromaError, ValueError) as e:
+            logger.warning("混合检索稀疏通道失败，回退 dense 结果", error=str(e))
+            return dense_documents
+
+        all_documents = [
+            Document(page_content=content or "", metadata=dict(metadata or {}))
+            for content, metadata in zip(
+                all_result.get("documents") or [], all_result.get("metadatas") or []
+            )
+        ]
+        sparse_documents = _sparse_rank(all_documents, query, min(fetch_k, 5))
+        fused = _rrf_fuse(dense_documents, sparse_documents, fetch_k)
+        logger.info(
+            "混合检索融合完成",
+            collection=collection_name,
+            dense=len(dense_documents),
+            sparse=len(sparse_documents),
+            fused=len(fused),
+        )
+        return fused
 
     def _apply_rerank(
         self,
@@ -344,7 +441,46 @@ class VectorStoreManager:
         except openai.APIError as e:
             logger.error("硅基流动embedding接口调用失败(异步)", collection=collection_name, error=str(e))
             raise
-        return _to_documents(results)
+        dense_documents = _to_documents(results)
+
+        # 混合检索（与同步路径同口径）：sparse 的 collection.get 是阻塞调用，放线程池。
+        settings = get_settings()
+        if not (settings.HYBRID_RETRIEVAL_ENABLED and len(dense_documents) >= fetch_k):
+            return dense_documents
+
+        def _fetch_all() -> List[Document]:
+            try:
+                all_result = collection.get(
+                    include=["documents", "metadatas"], where=filter_conditions
+                )
+            except (chromadb.errors.ChromaError, ValueError) as e:
+                logger.warning("混合检索稀疏通道失败(异步)，回退 dense 结果", error=str(e))
+                return []
+            return [
+                Document(page_content=content or "", metadata=dict(metadata or {}))
+                for content, metadata in zip(
+                    all_result.get("documents") or [], all_result.get("metadatas") or []
+                )
+            ]
+
+        try:
+            all_documents = await anyio.to_thread.run_sync(_fetch_all)
+        except (chromadb.errors.ChromaError, ValueError) as e:
+            logger.warning("混合检索稀疏通道异常(异步)，回退 dense 结果", error=str(e))
+            return dense_documents
+        if not all_documents:
+            return dense_documents
+
+        sparse_documents = _sparse_rank(all_documents, query, min(fetch_k, 5))
+        fused = _rrf_fuse(dense_documents, sparse_documents, fetch_k)
+        logger.info(
+            "混合检索融合完成(异步)",
+            collection=collection_name,
+            dense=len(dense_documents),
+            sparse=len(sparse_documents),
+            fused=len(fused),
+        )
+        return fused
 
     async def _aapply_rerank(
         self,

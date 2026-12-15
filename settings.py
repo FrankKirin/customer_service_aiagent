@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     RERANK_MODEL: str = "BAAI/bge-reranker-v2-m3"
     RERANK_CANDIDATES: int = 30               # 粗排候选池大小（>= top_k 时才触发 rerank）
 
+    # 混合检索（dense + sparse 双通道 RRF 融合）：精确参数条款（铭牌/三孔插座）
+    # 在 dense 语义检索里被字面重叠多的泛条目挤到池外，sparse 关键词命中通道补位。
+    HYBRID_RETRIEVAL_ENABLED: bool = True     # 总开关，false 时退回纯 dense
+
     # 图片 caption 可选视觉模型；未配置时 --caption-images 会明确报错
     VISION_MODEL: str | None = None
 

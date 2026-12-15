@@ -160,7 +160,11 @@ def _manager_with(monkeypatch, reranker: object, *, enabled: bool, candidates: i
     monkeypatch.setattr(
         vs_module,
         "get_settings",
-        lambda: SimpleNamespace(RERANK_ENABLED=enabled, RERANK_CANDIDATES=candidates),
+        lambda: SimpleNamespace(
+            RERANK_ENABLED=enabled,
+            RERANK_CANDIDATES=candidates,
+            HYBRID_RETRIEVAL_ENABLED=False,  # 旧测试聚焦 rerank，混合检索由专门测试覆盖
+        ),
     )
     return manager
 
@@ -273,3 +277,98 @@ def test_settings_expose_rerank_config(monkeypatch):
     assert settings.RERANK_ENABLED is True
     assert settings.RERANK_MODEL == "BAAI/bge-reranker-v2-m3"
     assert settings.RERANK_CANDIDATES == 30
+    assert settings.HYBRID_RETRIEVAL_ENABLED is True
+
+
+# ------------------------------------------------------------------ 混合检索
+def test_keyword_terms_extracts_chinese_bigrams_and_ascii():
+    from rag.vector_store import _keyword_terms
+
+    terms = _keyword_terms("冰箱铭牌三孔插座10A要求")
+
+    assert "铭牌" in terms
+    assert "三孔" in terms and "插座" in terms
+    assert "10a" in terms
+
+
+def test_keyword_terms_filters_stopword_bigrams():
+    """虚词 bigram（「的温」「室的」）不进关键词集，防止命中全库噪声块。"""
+
+    from rag.vector_store import _keyword_terms
+
+    terms = _keyword_terms("冷藏室的温度调节范围是多少")
+
+    assert "冷藏" in terms and "温度" in terms and "调节" in terms
+    assert "的温" not in terms and "室的" not in terms and "是多" not in terms
+
+
+def test_sparse_rank_scores_by_keyword_hits():
+    from rag.vector_store import _sparse_rank
+
+    docs = [_doc("除霜注意事项"), _doc("铭牌标定电源三孔插座"), _doc("无关内容")]
+    ranked = _sparse_rank(docs, "铭牌三孔插座", top_n=2)
+
+    assert ranked[0].page_content.startswith("铭牌")
+    assert len(ranked) == 1  # 零命中文档不进稀疏通道（「除霜注意事项」与 query 无共享 bigram）
+
+
+def test_rrf_fuse_union_keeps_dense_order_and_appends_sparse():
+    """并集注入：dense 池保持原序，sparse 只补入 dense 未包含的块。"""
+
+    from rag.vector_store import _rrf_fuse
+
+    shared = _doc("共享文档")
+    dense_only = _doc("仅dense")
+    sparse_only = _doc("仅sparse")
+    fused = _rrf_fuse([shared, dense_only], [shared, sparse_only], fetch_k=3)
+
+    assert [document.page_content for document in fused] == [
+        "共享文档",
+        "仅dense",
+        "仅sparse",
+    ]  # dense 原序在前，sparse 独有块追加在后
+
+
+class _FakeHybridCollection:
+    """dense 返回前 30 条（含关键词文档排最后），稀疏通道把关键词文档捞进前列。"""
+
+    def __init__(self) -> None:
+        self.dense_calls: list[dict] = []
+
+    def similarity_search_with_score(self, query, k, filter=None):
+        self.dense_calls.append({"query": query, "k": k})
+        # dense：关键词文档排第 30（池内边缘），其余为泛条目
+        docs = [_doc(f"泛条目{i}") for i in range(k - 1)]
+        docs.append(_doc("铭牌标定电源 三孔插座10A 精确条款"))
+        return [(doc, 0.5) for doc in docs]
+
+    def get(self, include=None, where=None):
+        all_docs = [_doc(f"泛条目{i}") for i in range(40)]
+        all_docs.append(_doc("铭牌标定电源 三孔插座10A 精确条款"))
+        return {"documents": [d.page_content for d in all_docs], "metadatas": [dict(m) for _, m in [(d, d.metadata) for d in all_docs]]}
+
+
+def test_raw_search_hybrid_fuses_sparse_channel(monkeypatch):
+    """混合检索开启：dense 池内边缘的关键词文档被 sparse 通道提升。"""
+
+    from rag import vector_store as vs_module
+    from rag.vector_store import VectorStoreManager
+
+    manager = object.__new__(VectorStoreManager)
+    manager.reranker = None
+    monkeypatch.setattr(
+        vs_module,
+        "get_settings",
+        lambda: SimpleNamespace(
+            RERANK_ENABLED=False,
+            RERANK_CANDIDATES=30,
+            HYBRID_RETRIEVAL_ENABLED=True,
+        ),
+    )
+    collection = _FakeHybridCollection()
+
+    ranked = manager._raw_search(collection, "manual_docs", "铭牌三孔插座要求", None, fetch_k=30)
+
+    # 并集注入：关键词文档在 dense 池外（排第 30），被 sparse 通道补进候选池
+    assert any("铭牌" in document.page_content for document in ranked)
+    assert collection.dense_calls[0]["k"] == 30
