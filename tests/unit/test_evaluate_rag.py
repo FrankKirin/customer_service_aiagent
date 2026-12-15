@@ -51,6 +51,41 @@ def test_location_matches_policy_section_and_manual_page():
     assert not location_matches({"page": "18"}, "第19页")
 
 
+def test_location_matches_acceptable_sections():
+    """等价页码列表：命中任一即算通过（多页含相同答案时）。"""
+
+    assert location_matches({"page": 18}, "第19页", ["第18页", "第22页"])
+    assert location_matches({"page": 24}, "第19页", ["第18页", "第22页", "第24页", "第25页"])
+    assert not location_matches({"page": 30}, "第19页", ["第18页", "第22页"])
+
+
+def test_answer_case_min_hits_threshold():
+    """min_must_include_hits：5 项里中 3 项即通过（排查类题放宽口径）。"""
+
+    case = AnswerCase(
+        case_id="test",
+        expected_behavior="answer",
+        actual_behavior="answer",
+        missing_keywords=["门封条", "通风不良"],  # 5 项里漏 2 项，中 3 项
+        forbidden_hits=[],
+        total_must_include=5,
+        min_hits=3,
+    )
+    assert case.passed is True
+
+    # 全量模式（min_hits=total）：漏 2 项仍挂
+    strict = AnswerCase(
+        case_id="test",
+        expected_behavior="answer",
+        actual_behavior="answer",
+        missing_keywords=["门封条", "通风不良"],
+        forbidden_hits=[],
+        total_must_include=5,
+        min_hits=5,
+    )
+    assert strict.passed is False
+
+
 def test_collection_for_sample_prefers_source_doc_over_bad_routing_flag():
     sample = {
         "requires_manual": False,

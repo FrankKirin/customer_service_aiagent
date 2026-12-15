@@ -167,8 +167,12 @@ def _source_page_number(source_section: Optional[str]) -> Optional[int]:
 def location_matches(
     metadata: Optional[Mapping[str, Any]],
     source_section: Optional[str],
+    acceptable_sections: Optional[Sequence[str]] = None,
 ) -> bool:
-    """判断召回块是否来自预期章节或说明书页码。"""
+    """判断召回块是否来自预期章节或说明书页码。
+
+    acceptable_sections：等价页码列表（PDF 多页含相同答案时命中任一即算通过）。
+    """
 
     if metadata is None or not source_section:
         return False
@@ -177,9 +181,20 @@ def location_matches(
     if expected_page is not None:
         document_page = metadata.get("page")
         try:
-            return int(str(document_page).strip()) == expected_page
+            page_match = int(str(document_page).strip()) == expected_page
         except (TypeError, ValueError):
-            return False
+            page_match = False
+        if page_match:
+            return True
+        # 精确页码未命中时，检查等价页码列表
+        if acceptable_sections:
+            for section in acceptable_sections:
+                try:
+                    alt_page = _source_page_number(section)
+                    if alt_page is not None and int(str(document_page).strip()) == alt_page:
+                        return True
+                except (TypeError, ValueError):
+                    continue
 
     document_section = metadata.get("section")
     return section_matches(
@@ -552,7 +567,11 @@ def evaluate_retrieval(
         sections = [document.metadata.get("section") for document in documents]
         keywords = list(sample.get("retrieval_keywords") or [])
         location_hits = [
-            location_matches(document.metadata, source_section) for document in documents
+            location_matches(
+                document.metadata, source_section,
+                sample.get("acceptable_source_sections"),
+            )
+            for document in documents
         ]
         keyword_hits = [
             keywords_match(document.page_content, keywords) for document in documents
@@ -580,7 +599,10 @@ def evaluate_retrieval(
             location_indexes = [
                 index
                 for index, document in enumerate(ranked_documents)
-                if location_matches(document.metadata, source_section)
+                if location_matches(
+                    document.metadata, source_section,
+                    sample.get("acceptable_source_sections"),
+                )
             ]
             candidate_indexes = [
                 index
@@ -689,18 +711,20 @@ def _keyword_in_answer(keyword: str, answer: str) -> bool:
 class AnswerCase:
     """单题回答明细。"""
 
-    # 实际行为符合预期；没有遗漏必须包含的关键词；没有命中禁止出现的关键词
     case_id: str
     expected_behavior: str
     actual_behavior: str
     missing_keywords: List[str]
     forbidden_hits: List[str]
+    total_must_include: int = 0  # must_include 总数（用于算命中数）
+    min_hits: int = 0  # must_include 最少命中数（0=全量，>0=阈值模式）
 
     @property
     def passed(self) -> bool:
+        hit_count = self.total_must_include - len(self.missing_keywords)
         return (
             self.expected_behavior == self.actual_behavior
-            and not self.missing_keywords
+            and hit_count >= self.min_hits
             and not self.forbidden_hits
         )
 
@@ -855,6 +879,7 @@ async def _evaluate_answers_async(
 
         response = await process_query(sample["question"], session_id)
         answer_text = response.response
+        must_include = sample.get("must_include") or []
         cases.append(
             AnswerCase(
                 case_id=sample["id"],
@@ -862,7 +887,7 @@ async def _evaluate_answers_async(
                 actual_behavior=behavior_of(response),
                 missing_keywords=[
                     keyword
-                    for keyword in sample.get("must_include") or []
+                    for keyword in must_include
                     if not _keyword_in_answer(keyword, answer_text)
                 ],
                 # 禁用词必须用字面子串匹配：否定表述（「不可以退货」）
@@ -872,6 +897,8 @@ async def _evaluate_answers_async(
                     for keyword in sample.get("must_not_include") or []
                     if _normalize_keyword(keyword) in _normalize_text(answer_text)
                 ],
+                total_must_include=len(must_include),
+                min_hits=sample.get("min_must_include_hits", len(must_include)),
             )
         )
 
