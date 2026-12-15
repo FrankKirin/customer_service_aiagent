@@ -1,0 +1,1246 @@
+{
+  "mode": "answers_repeated",
+  "generated_at": "2026-12-15T08:16:37+00:00",
+  "prompt_versions": {
+    "policy": "v6",
+    "manual": "v2",
+    "router": "v2",
+    "general": "v1"
+  },
+  "repeats": 3,
+  "evaluated": 47,
+  "skipped_multi_turn": 0,
+  "multi_turn": 2,
+  "round_accuracies": [
+    0.9149,
+    0.8936,
+    0.8936
+  ],
+  "mean_accuracy": 0.9007,
+  "min_accuracy": 0.8936,
+  "max_accuracy": 0.9149,
+  "unstable_cases": {
+    "keg-AS-003": 0.6667,
+    "keg-AS-021": 0.3333,
+    "keg-AS-022": 0.6667,
+    "keg-AS-024": 0.3333,
+    "keg-AS-026": 0.6667,
+    "pdf-temp-005": 0.3333,
+    "pdf-safe-002": 0.6667,
+    "pdf-unans-001": 0.6667
+  },
+  "rounds": [
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 43,
+      "multi_turn": 2,
+      "accuracy": 0.9149,
+      "failed_cases": [
+        "keg-AS-021",
+        "keg-AS-024",
+        "pdf-temp-005",
+        "pdf-fault-004"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不包括"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": [
+            "可以退货"
+          ]
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "15秒"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "箱门未关好",
+            "门封条",
+            "通风不良"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    },
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 42,
+      "multi_turn": 2,
+      "accuracy": 0.8936,
+      "failed_cases": [
+        "keg-AS-003",
+        "keg-AS-022",
+        "pdf-fault-004",
+        "pdf-safe-002",
+        "pdf-unans-001"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "可以"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "仍不能正常使用",
+            "有效购机凭证",
+            "三包有效期"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "箱门未关好",
+            "门封条",
+            "通风不良"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不要放置重物",
+            "不要放置加热器具"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": false,
+          "expected_behavior": "clarify",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    },
+    {
+      "evaluated": 47,
+      "skipped_multi_turn": 0,
+      "passed": 42,
+      "multi_turn": 2,
+      "accuracy": 0.8936,
+      "failed_cases": [
+        "keg-AS-021",
+        "keg-AS-024",
+        "keg-AS-026",
+        "pdf-temp-005",
+        "pdf-fault-004"
+      ],
+      "cases": [
+        {
+          "case_id": "keg-AS-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-006",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-007",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-008",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-009",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-010",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-011",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-012",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-013",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-014",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-015",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-016",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-017",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-018",
+          "passed": true,
+          "expected_behavior": "refuse_with_referral",
+          "actual_behavior": "refuse_with_referral",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-019",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-021",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "不包括"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-022",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-023",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-024",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": [
+            "可以退货"
+          ]
+        },
+        {
+          "case_id": "keg-AS-025",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "keg-AS-026",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "两次",
+            "免费",
+            "同规格"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-temp-005",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "clarify",
+          "missing_keywords": [
+            "15秒"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-nf-005",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-fault-004",
+          "passed": false,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [
+            "箱门未关好",
+            "门封条",
+            "通风不良"
+          ],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-003",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-maint-004",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-safe-002",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-recycle-001",
+          "passed": true,
+          "expected_behavior": "answer",
+          "actual_behavior": "answer",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        },
+        {
+          "case_id": "pdf-unans-001",
+          "passed": true,
+          "expected_behavior": "clarify",
+          "actual_behavior": "clarify",
+          "missing_keywords": [],
+          "forbidden_hits": []
+        }
+      ]
+    }
+  ]
+}
