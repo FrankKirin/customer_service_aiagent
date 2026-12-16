@@ -670,16 +670,29 @@ def behavior_of(response: Any) -> str:
 # 字面匹配会误杀语义正确的回答；关键词与答案统一去掉引号和空白后再做子串判定。
 _QUOTE_TABLE = str.maketrans("", "", "\"'“”‘’")
 _WHITESPACE_TABLE = str.maketrans("", "", " \t\r\n\u3000")
+# 全角/半角波浪号统一：原文「-15℃~-25℃」与答案「-15℃～-25℃」只差波浪号种类，
+# 不归一化会把字面正确的回答误判为漏检关键词。
+_WAVE_TABLE = str.maketrans("", "", "～~")
 
 
 def _normalize_keyword(keyword: str) -> str:
-    """关键词归一化：去首尾空白、引号、内部空白。"""
-    return (keyword or "").strip().translate(_QUOTE_TABLE).replace(" ", "")
+    """关键词归一化：去首尾空白、引号、内部空白、波浪号种类差异。"""
+    return (
+        (keyword or "").strip()
+        .translate(_QUOTE_TABLE)
+        .translate(_WAVE_TABLE)
+        .replace(" ", "")
+    )
 
 
 def _normalize_text(text: str) -> str:
-    """答案文本归一化：去引号与全部空白。"""
-    return (text or "").translate(_WHITESPACE_TABLE).translate(_QUOTE_TABLE)
+    """答案文本归一化：去波浪号种类、引号与全部空白。"""
+    return (
+        (text or "")
+        .translate(_WAVE_TABLE)
+        .translate(_WHITESPACE_TABLE)
+        .translate(_QUOTE_TABLE)
+    )
 
 
 # 子序列匹配的最小关键词长度：≤2 字的词（如「不能」）子序列误匹配
