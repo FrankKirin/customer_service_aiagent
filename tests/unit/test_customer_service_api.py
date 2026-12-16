@@ -249,7 +249,9 @@ def test_lifespan_wires_dependencies(monkeypatch):
     stub_saver = _StubSaver()
     redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
 
-    async def fake_create_redis_client(url: str, password: str | None = None):
+    async def fake_create_redis_client(
+        url: str, password: str | None = None, ca_cert: str | None = None
+    ):
         return redis
 
     async def fake_init_checkpointer(settings):

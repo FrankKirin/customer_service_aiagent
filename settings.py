@@ -40,9 +40,10 @@ class Settings(BaseSettings):
 
     # 会话持久化：Redis 8+ 或 Redis Stack（checkpoint 依赖 RedisJSON + RediSearch）
     REDIS_URL: str = "redis://localhost:6379/0"
-    REDIS_PASSWORD: str | None = None
     SESSION_TTL_SECONDS: int = 86400      # 会话与 checkpoint 的存活时间（秒）
     SESSION_MAX_MESSAGES: int = 50        # 单会话保留的流水条数上限（2 条 = 1 轮）
+    REDIS_CA_CERT: str | None = None
+    REDIS_PASSWORD: str | None = None
 
     # 转人工 Webhook（出站）；未配置 URL 时功能禁用
     WEBHOOK_ESCALATION_URL: str | None = None

@@ -42,7 +42,13 @@ def _session_payload(**overrides) -> dict:
 
 
 def _chat_payload(**overrides) -> dict:
-    payload = {
+    """真实契约形状：ChatResponse 信封，AgentResponse 嵌套在 result 里。
+
+    旧版假数据是扁平 AgentResponse，与后端实际返回的 ChatResponse 不符，
+    导致单测通过但前端真实调用报「后端返回内容不符合契约」。
+    """
+
+    result = {
         "response": "请参考说明书第 12 页",
         "query_type": "manual",
         "source_citations": [
@@ -65,8 +71,13 @@ def _chat_payload(**overrides) -> dict:
         "clarification_question": "",
         "processing_time_ms": 1234.5,
     }
-    payload.update(overrides)
-    return payload
+    result.update(overrides)
+    return {
+        "session_id": SESSION_ID,
+        "turn_index": 1,
+        "result": result,
+        "pending_clarification": None,
+    }
 
 
 def _messages_payload() -> dict:

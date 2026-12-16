@@ -152,6 +152,7 @@ dependencies = [
     "prometheus-client>=0.26.0",
     "opencc-python-reimplemented>=0.1.7",
     "streamlit>=1.40,<2",
+    "watchdog>=7.1.1",
 ]
 
 [project.scripts]

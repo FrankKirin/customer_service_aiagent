@@ -45,6 +45,15 @@ async def init_checkpointer(settings: Settings) -> BaseCheckpointSaver:
     try:
         saver = AsyncRedisSaver(
             redis_url=settings.REDIS_URL,
+            connection_args=(
+                {
+                    key:value for value, key in (
+                        (settings.REDIS_PASSWORD, "password"),
+                        (settings.REDIS_CA_CERT, "ssl_ca_certs"),
+                    )
+                    if value
+                }
+            ),
             ttl={"default_ttl": ttl_minutes, "refresh_on_read": True},
         )
         await saver.asetup()

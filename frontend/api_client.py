@@ -70,6 +70,20 @@ class _MessagesEnvelope(BaseModel):
     messages: list[SessionMessage]
 
 
+class _ChatResponseEnvelope(BaseModel):
+    """POST /chat 的响应包装；result 才是领域契约 AgentResponse。
+
+    后端 ChatResponse = {session_id, turn_index, result: AgentResponse,
+    pending_clarification}；直接按 AgentResponse 校验整个响应体会因
+    顶层缺 response/query_type 而报契约错。
+    """
+
+    session_id: str
+    turn_index: int
+    result: AgentResponse
+    pending_clarification: Optional[str] = None
+
+
 class ApiClient:
     """/api/v1 契约的同步 HTTP 封装。
 
@@ -236,7 +250,10 @@ class ApiClient:
         payload: dict[str, Any] = {"query": query, "session_id": session_id}
         if user_id:
             payload["user_id"] = user_id
-        return self._request("POST", "/api/v1/chat", model=AgentResponse, json=payload)
+        envelope = self._request(
+            "POST", "/api/v1/chat", model=_ChatResponseEnvelope, json=payload
+        )
+        return envelope.result
 
 
 def _detail(response: httpx.Response, fallback: str) -> str:

@@ -11,18 +11,19 @@ from core.exceptions import SessionStoreError
 from core.logger import logger
 
 
-async def create_redis_client(url: str, password: str | None = None) -> Redis:
+async def create_redis_client(url: str, password: str | None = None, ca_cert: str|None=None) -> Redis:
     """创建 Redis 客户端并做连通性校验。
 
     失败时抛出可操作的 SessionStoreError（含配置提示），让问题在启动阶段暴露。
     """
-
+    ssl_kwargs = {"ssl_ca_certs": ca_cert} if ca_cert else {}
     try:
         client = Redis.from_url(
             url,
             password=password,
             decode_responses=True,  # 会话元数据/流水以 JSON 文本存取
             health_check_interval=30,
+            **ssl_kwargs,
         )
     except (RedisError, ValueError, OSError) as e:
         raise SessionStoreError(

@@ -7,6 +7,10 @@ env/
 ENV/
 *.venv
 
+# 忽略一些不知道哪来的文件
+.agents/
+.claude/
+
 # ⚠️ 注意关于 uv.lock 的重要规则：
 # 对于 AI Agent / 应用 / Web 服务项目，【绝对不要】忽略 uv.lock！
 # uv.lock 必须提交到 Git，以确保团队协作与容器部署的环境 100% 字节级一致。

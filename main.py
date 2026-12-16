@@ -61,7 +61,11 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     # 日志形态在这里定型：开发 console、生产 json
     configure_logging(settings.LOG_LEVEL, settings.LOG_FORMAT)
-    redis_client = await create_redis_client(settings.REDIS_URL, settings.REDIS_PASSWORD)
+    redis_client = await create_redis_client(
+        settings.REDIS_URL, 
+        settings.REDIS_PASSWORD,
+        settings.REDIS_CA_CERT,
+    )
     webhook_manager = WebhookManager(
         url=settings.WEBHOOK_ESCALATION_URL,
         secret=settings.WEBHOOK_SECRET,
