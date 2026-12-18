@@ -29,6 +29,7 @@ from ..utils.documents import (
 )
 from ..utils.json_parser import parse_json_model
 from ..utils.response_text import append_support_phone
+from ..utils.stream_text import extract_answer_delta, get_answer_writer
 from ..utils.safety import extract_safety_warnings
 
 MANUAL_TOP_K = 8
@@ -200,12 +201,23 @@ async def manual_generate_node(state: ManualAgentState) -> dict:
         slot_list=json.dumps(list(SLOT_KEYS), ensure_ascii=False),
     )
 
+    # 流式展示：astream 累积 buffer，writer 推 issue_summary 前缀增量；
+    # steps/安全提示等组合文本由 done 帧整段渲染。
+    # 非流式上下文（writer=None，评测/单测的 ainvoke 路径）自动跳过。
+    writer = get_answer_writer()
+    buffer = ""
     try:
-        response = await json_llm.ainvoke(prompt)
-        content = response.content
-        if not isinstance(content, str):
-            raise ValueError("说明书分析模型返回内容不是文本")
-        answer = parse_json_model(content, ManualAnswer)
+        async for chunk in json_llm.astream(prompt):
+            content = chunk.content if isinstance(chunk.content, str) else ""
+            buffer += content
+            if writer is None:
+                continue
+            delta = extract_answer_delta(buffer, field="issue_summary")
+            if delta:
+                writer({"type": "answer_delta", "text": delta})
+        if not buffer.strip():
+            raise ValueError("说明书分析模型返回内容为空")
+        answer = parse_json_model(buffer, ManualAnswer)
     except (openai.APIError, ValueError, ValidationError, TypeError) as e:
         logger.error("说明书结构化回答失败", query=state.user_query, error=str(e))
         return {

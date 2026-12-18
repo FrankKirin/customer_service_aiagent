@@ -84,6 +84,13 @@ def render_backend_error(error: FrontendError) -> None:
             st.write(f"Request-ID：{request_id}")
 
 
+def render_streaming_bubble():
+    """流式回答的占位气泡；answer_delta 帧到达后由调用方逐段写入同一条气泡。"""
+
+    with st.chat_message("assistant"):
+        return st.empty()
+
+
 def render_badges(result: AgentResponse) -> None:
     """回答下方的路由类型、耗时与转人工徽章。"""
 

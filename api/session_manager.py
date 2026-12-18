@@ -12,8 +12,12 @@ from typing import Awaitable, Callable, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
-from agent.main_graph import process_query
-from agent.state import AgentResponse
+from agent.main_graph import get_main_graph, process_query
+from agent.session import build_thread_config
+from agent.state import AgentResponse, OrchestratorState
+
+# 流式增量队列的结束哨兵；节点不会产出这个对象
+_STREAM_END = object()
 from api.webhook_manager import WebhookManager
 from core import monitoring
 from core.exceptions import SessionClosedError, SessionNotFoundError, SessionStoreError
@@ -164,6 +168,106 @@ class SessionManager:
                 monitoring.record_clarification(result.query_type)
 
             return turn
+
+    async def handle_stream_turn(
+        self,
+        session_id: str,
+        query: str,
+        user_id: Optional[str] = None,
+    ):
+        """流式编排一轮对话；与 handle_turn 逐行对称，只是「跑图」换成消费 astream。
+
+        yield 帧 dict（event: meta / answer_delta / done）：
+        - meta：会话元信息（前端建气泡用）；
+        - answer_delta：节点内 writer 推的回答增量（text 为「当前累计文本」）；
+        - done：完整 AgentResponse（与 /chat 的 result 同契约），流水已写入。
+        会话锁、closed 检查、流水、澄清镜像、转人工、监控全部复用 handle_turn 语义。
+        """
+
+        started_at = time.perf_counter()
+        async with self._session_lock(session_id):
+            state = await self._store.ensure_session(session_id, user_id)
+            if state.status == "closed":
+                monitoring.record_rejection("closed")
+                raise SessionClosedError(session_id)
+
+            turn_index = state.turn_count + 1
+            yield {"event": "meta", "session_id": session_id, "turn_index": turn_index}
+
+            # 增量通道：节点经 config 里的队列推 delta，与图执行并发消费。
+            # langgraph custom 事件不透传嵌套子图，故用队列而非 writer 事件。
+            queue: asyncio.Queue = asyncio.Queue()
+            stream_config = build_thread_config(session_id)
+            stream_config.setdefault("configurable", {})["delta_queue"] = queue
+            outcome: dict[str, Any] = {}
+
+            async def _run_graph() -> None:
+                try:
+                    # stream_mode="values"（字符串）直接吐 state 值，不带 (mode, payload) 元组
+                    async for payload in get_main_graph().astream(
+                        {"user_query": query.strip()},
+                        stream_config,
+                        stream_mode="values",
+                    ):
+                        # 每个节点结束都会推一次，取最后一次作为终态
+                        outcome["state"] = payload
+                except Exception as e:  # 图异常也要收尾，让外层发 error 帧或兜底
+                    outcome["error"] = e
+                finally:
+                    await queue.put(_STREAM_END)
+
+            graph_task = asyncio.create_task(_run_graph())
+            try:
+                while True:
+                    item = await queue.get()
+                    if item is _STREAM_END:
+                        break
+                    text = item.get("text") if isinstance(item, dict) else None
+                    if text:
+                        yield {"event": "answer_delta", "text": text}
+            finally:
+                if not graph_task.done():
+                    graph_task.cancel()
+
+            if "error" in outcome:
+                raise outcome["error"]
+            final_payload = outcome.get("state")
+            if final_payload is None:
+                raise SessionStoreError("流式对话未产生终态，请稍后重试")
+            final_state = OrchestratorState.model_validate(final_payload)
+
+            result = AgentResponse(
+                response=final_state.final_answer,
+                query_type=final_state.query_type,
+                source_citations=final_state.source_citations,
+                should_escalate=final_state.should_escalate,
+                needs_clarification=final_state.needs_clarification,
+                clarification_question=final_state.clarification_question,
+                processing_time_ms=round((time.perf_counter() - started_at) * 1000, 2),
+            )
+
+            pending = result.clarification_question.strip() if result.needs_clarification else None
+            try:
+                await self._store.append_turn(
+                    session_id=session_id,
+                    user_content=query,
+                    assistant_content=result.response,
+                    query_type=result.query_type,
+                )
+                await self._store.set_pending_clarification(session_id, pending)
+            except SessionStoreError as e:
+                # 与 handle_turn 一致：回答已生成，落库失败只告警，不影响用户
+                logger.error("会话流水写入失败", session_id=session_id, error=str(e))
+
+            if result.should_escalate:
+                await self._notify_escalation(session_id, query, result, state.user_id)
+
+            outcome = "clarified" if pending else ("escalated" if result.should_escalate else "answered")
+            monitoring.record_query(result.query_type, outcome, time.perf_counter() - started_at)
+            if pending:
+                monitoring.record_clarification(result.query_type)
+
+            yield {"event": "done", "result": result}
 
     # ---------------- 内部工具 ----------------
 

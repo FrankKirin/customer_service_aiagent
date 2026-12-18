@@ -19,6 +19,10 @@ class FakeJSONLLM:
     async def ainvoke(self, prompt: str) -> AIMessage:
         return AIMessage(content=json.dumps(self.payload, ensure_ascii=False))
 
+    async def astream(self, prompt: str):
+        # 流式路径与 ainvoke 同内容，单块吐出；节点累积 buffer 后解析同一 JSON
+        yield AIMessage(content=json.dumps(self.payload, ensure_ascii=False))
+
 
 class FakePolicyRetriever:
     async def ainvoke(self, payload: dict[str, Any]) -> list[Document]:
@@ -76,6 +80,12 @@ class SequenceJSONLLM:
         payload = self.payloads[self.index]
         self.index += 1
         return AIMessage(content=json.dumps(payload, ensure_ascii=False))
+
+    async def astream(self, prompt: str):
+        # 与 ainvoke 共用游标：单块吐出当前 payload
+        payload = self.payloads[self.index]
+        self.index += 1
+        yield AIMessage(content=json.dumps(payload, ensure_ascii=False))
 
 
 def test_clarification_then_policy_answer_reuses_same_thread(monkeypatch):

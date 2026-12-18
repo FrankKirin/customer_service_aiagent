@@ -15,6 +15,7 @@ import streamlit as st
 from frontend.api_client import (
     DEFAULT_BASE_URL,
     ApiClient,
+    BackendError,
     BackendUnavailableError,
     FrontendError,
     InvalidRequestError,
@@ -28,7 +29,9 @@ from frontend.components import (
     render_delete_confirmation,
     render_history,
     render_sidebar_meta,
+    render_streaming_bubble,
 )
+from agent.state import AgentResponse
 from memory.session_store import SessionState
 
 START_HINT = (
@@ -101,39 +104,72 @@ def handle_lifecycle(client: ApiClient, session: SessionState) -> SessionState:
 
 
 def send_turn(client: ApiClient, session: SessionState, query: str) -> None:
-    """发起一轮对话；成功后 st.rerun() 让历史以服务端为准重新渲染。"""
+    """发起一轮流式对话；delta 逐段渲染，done 后 st.rerun() 让历史以服务端为准重新渲染。"""
 
-    with st.spinner("正在检索知识库并生成回答…"):
-        try:
-            result = client.chat(session.session_id, query)
-        except BackendUnavailableError as e:
-            # 后端暂时不可用：保留用户输入，提供重试按钮
+    status = st.status("正在检索知识库并生成回答…")
+    container = None
+    last_turn = None
+    error: Optional[FrontendError] = None
+    turn_index = session.turn_count + 1
+    try:
+        for frame in client.chat_stream(session.session_id, query):
+            event = frame.get("event")
+            if event == "answer_delta":
+                if container is None:
+                    container = render_streaming_bubble()
+                    status.stop()
+                container.markdown(frame.get("text", ""))
+            elif event == "meta":
+                turn_index = frame.get("turn_index", turn_index)
+            elif event == "done":
+                result = frame["result"]
+                if not isinstance(result, AgentResponse):
+                    result = AgentResponse.model_validate(result)
+                last_turn = FrontendTurn(turn_index=turn_index, result=result)
+            elif event == "error":
+                error = BackendError(
+                    f"{frame.get('detail', '后端流式错误')}：{frame.get('error', '')}"
+                )
+                break
+    except BackendUnavailableError as e:
+        # 后端暂时不可用：保留用户输入，提供重试按钮
+        st.session_state.retry_query = query
+        st.session_state.last_request_id = e.request_id
+        error = e
+    except SessionNotFoundError as e:
+        st.session_state.retry_query = None
+        st.error(f"会话已过期：{e}。请点击「新建会话」继续。")
+        return
+    except SessionClosedError as e:
+        st.session_state.retry_query = None
+        st.error(f"会话已关闭：{e}。历史仍可查看。")
+        return
+    except InvalidRequestError as e:
+        st.session_state.retry_query = None
+        st.error(f"请求无效：{e}")
+        return
+    except FrontendError as e:
+        st.session_state.retry_query = None
+        error = e
+
+    if last_turn is not None:
+        st.session_state.retry_query = None
+        st.session_state.last_turn = last_turn
+        st.rerun()
+        return
+
+    if error is not None:
+        if isinstance(error, BackendUnavailableError):
             st.session_state.retry_query = query
-            st.session_state.last_request_id = e.request_id
-            render_backend_error(e)
-            return
-        except SessionNotFoundError as e:
+            st.session_state.last_request_id = error.request_id
+        else:
             st.session_state.retry_query = None
-            st.error(f"会话已过期：{e}。请点击「新建会话」继续。")
-            return
-        except SessionClosedError as e:
-            st.session_state.retry_query = None
-            st.error(f"会话已关闭：{e}。历史仍可查看。")
-            return
-        except InvalidRequestError as e:
-            st.session_state.retry_query = None
-            st.error(f"请求无效：{e}")
-            return
-        except FrontendError as e:
-            st.session_state.retry_query = None
-            render_backend_error(e)
-            return
+        render_backend_error(error)
+        return
 
-    st.session_state.retry_query = None
-    st.session_state.last_turn = FrontendTurn(
-        turn_index=session.turn_count + 1, result=result
-    )
-    st.rerun()
+    # done 与 error 都没拿到：流中断了；已显示的部分保留，提示用户重试
+    st.session_state.retry_query = query
+    st.error("流式连接中断，回答可能不完整。可点击「重试上一条消息」重新发起。")
 
 
 def render_retry(client: ApiClient, session: SessionState) -> None:

@@ -23,6 +23,10 @@ class FakeJSONLLM:
     async def ainvoke(self, prompt: str) -> AIMessage:
         return AIMessage(content=json.dumps(self.payload, ensure_ascii=False))
 
+    async def astream(self, prompt: str):
+        # 流式路径与 ainvoke 同内容，单块吐出；节点累积 buffer 后解析同一 JSON
+        yield AIMessage(content=json.dumps(self.payload, ensure_ascii=False))
+
 
 def _policy_document() -> Document:
     return Document(

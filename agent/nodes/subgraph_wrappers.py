@@ -11,6 +11,7 @@ from typing import Any, Dict, Mapping
 from pydantic import ValidationError
 
 from core.logger import logger
+from langgraph.config import get_config
 
 from ..state import Citation, OrchestratorState
 from ..utils.context import build_contextual_query
@@ -110,7 +111,9 @@ def _build_wrapper_node(graph: Any, node_name: str):
     """
     async def wrapper_node(state: OrchestratorState) -> dict:
         # 子图的ainvoke方法异步，包装器必须是异步才能使用await
-        result = await graph.ainvoke(build_subgraph_input(state))
+        # 透传父图 config：父图 astream 流式时，子图才能通过
+        # get_answer_writer() 拿到同一个 writer 推送增量事件。
+        result = await graph.ainvoke(build_subgraph_input(state), config=get_config())
         update = translate_subgraph_output(result, state)  # 子图结果更新到父图状态
         logger.info(
             "子图执行完成",

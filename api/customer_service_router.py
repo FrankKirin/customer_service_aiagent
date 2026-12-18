@@ -9,13 +9,19 @@
 本模块只做 HTTP 契约（校验/序列化/依赖获取），异常由 main.py 的全局处理器统一翻译。
 """
 
+import json
 from typing import List, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+
+import openai
 
 from agent.state import AgentResponse
 from api.session_manager import SessionManager
+from core.exceptions import SessionClosedError, SessionStoreError
+from core.logger import logger
 from memory.session_store import SessionMessage, SessionState
 
 router = APIRouter(prefix="/api/v1", tags=["客服会话"])
@@ -126,4 +132,48 @@ async def chat(request: Request, payload: ChatRequest) -> ChatResponse:
         turn_index=turn.turn_index,
         result=turn.result,
         pending_clarification=turn.pending_clarification,
+    )
+
+
+@router.post("/chat/stream")
+async def chat_stream(request: Request, payload: ChatRequest) -> StreamingResponse:
+    """流式对话（SSE）：帧序列 meta -> answer_delta* -> done。
+
+    done 帧的 result 与 /chat 的 result 同契约（AgentResponse），
+    澄清/转人工语义一致；传输异常在流内以 error 帧收尾（HTTP 状态已发出无法改码）。
+    """
+
+    manager = _get_manager(request)
+    # 显式校验会话存在：避免打错的 session_id 被静默创建成一个新会话
+    await manager.get_session(payload.session_id)
+
+    async def event_stream():
+        try:
+            async for frame in manager.handle_stream_turn(
+                payload.session_id, payload.query, payload.user_id
+            ):
+                event = frame.pop("event")
+                result = frame.get("result")
+                if result is not None and not isinstance(result, dict):
+                    frame["result"] = result.model_dump()
+                yield f"event: {event}\ndata: {json.dumps(frame, ensure_ascii=False)}\n\n"
+        except SessionClosedError as e:
+            yield _error_frame("会话已关闭", str(e))
+        except SessionStoreError as e:
+            yield _error_frame("会话存储暂时不可用，请稍后重试", str(e))
+        except openai.APIError as e:
+            yield _error_frame("模型服务暂时不可用，请稍后重试", str(e))
+        except Exception as e:  # 兜底：流内任何漏网异常都留痕并以 error 帧收尾
+            logger.error("流式对话失败", error=str(e))
+            yield _error_frame("服务内部错误，请稍后重试", str(e))
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+def _error_frame(detail: str, error: str) -> str:
+    """SSE error 帧：detail 给用户看，error 进日志便于排查。"""
+
+    return (
+        "event: error\n"
+        f'data: {json.dumps({"detail": detail, "error": error}, ensure_ascii=False)}\n\n'
     )

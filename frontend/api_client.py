@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from typing import Any, Optional, Type, TypeVar
 
+import json
+
 import httpx
 from pydantic import BaseModel, ValidationError
 
@@ -254,6 +256,60 @@ class ApiClient:
             "POST", "/api/v1/chat", model=_ChatResponseEnvelope, json=payload
         )
         return envelope.result
+
+    def chat_stream(
+        self,
+        session_id: str,
+        query: str,
+        user_id: Optional[str] = None,
+    ):
+        """POST /api/v1/chat/stream（SSE）；逐帧 yield dict（event: meta/answer_delta/done/error）。
+
+        Streamlit 是同步执行模型，这里用同步 httpx 的流式响应 + iter_lines
+        解析 SSE；断连/超时按现有异常约定翻译（BackendUnavailableError 可重试）。
+        """
+
+        payload: dict[str, Any] = {"query": query, "session_id": session_id}
+        if user_id:
+            payload["user_id"] = user_id
+        try:
+            with self._client.stream(
+                "POST", "/api/v1/chat/stream", json=payload
+            ) as response:
+                if response.status_code == 404:
+                    raise SessionNotFoundError("会话不存在或已过期")
+                if response.status_code == 409:
+                    raise SessionClosedError("会话已关闭")
+                if response.status_code >= 400:
+                    raise BackendError(
+                        _detail(response, f"后端返回 {response.status_code}")
+                    )
+                event_name: Optional[str] = None
+                data: dict[str, Any] = {}
+                for line in response.iter_lines():
+                    if not line:
+                        # 空行 = 一帧结束：交付事件名 + 已累积的 data
+                        if event_name is not None:
+                            yield {"event": event_name, **data}
+                            event_name = None
+                            data = {}
+                        continue
+                    if line.startswith("event: "):
+                        event_name = line[len("event: "):].strip()
+                    elif line.startswith("data: "):
+                        try:
+                            data = json.loads(line[len("data: "):])
+                        except ValueError as e:
+                            raise BackendContractError(
+                                f"SSE data 行不是 JSON: {line[:120]}"
+                            ) from e
+                if event_name is not None:
+                    yield {"event": event_name, **data}
+        except (httpx.ConnectError, httpx.TimeoutException) as e:
+            raise BackendUnavailableError(f"无法连接后端 {self._client.base_url}: {e}") from e
+        except httpx.HTTPError as e:
+            raise BackendError(f"流式 HTTP 请求失败: {e}") from e
+
 
 
 def _detail(response: httpx.Response, fallback: str) -> str:

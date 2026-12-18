@@ -27,6 +27,7 @@ from ..utils.documents import (
 )
 from ..utils.json_parser import parse_json_model
 from ..utils.response_text import append_support_phone
+from ..utils.stream_text import extract_answer_delta, get_answer_writer
 
 POLICY_TOP_K = 5
 NO_POLICY_DOCUMENTS_ANSWER = (
@@ -127,12 +128,22 @@ async def policy_analyze_node(state: PolicyAgentState) -> dict:
         slot_list=json.dumps(list(SLOT_KEYS), ensure_ascii=False),
     )
 
+    # 流式展示：astream 累积 buffer，writer 推 answer 前缀增量；
+    # 非流式上下文（writer=None，评测/单测的 ainvoke 路径）自动跳过。
+    writer = get_answer_writer()
+    buffer = ""
     try:
-        response = await json_llm.ainvoke(prompt)
-        content = response.content
-        if not isinstance(content, str):
-            raise ValueError("政策分析模型返回内容不是文本")
-        answer = parse_json_model(content, PolicyAnswer)
+        async for chunk in json_llm.astream(prompt):
+            content = chunk.content if isinstance(chunk.content, str) else ""
+            buffer += content
+            if writer is None:
+                continue
+            delta = extract_answer_delta(buffer)
+            if delta:
+                writer({"type": "answer_delta", "text": delta})
+        if not buffer.strip():
+            raise ValueError("政策分析模型返回内容为空")
+        answer = parse_json_model(buffer, PolicyAnswer)
     except (openai.APIError, ValueError, ValidationError, TypeError) as e:
         logger.error("政策结构化回答失败", query=state.user_query, error=str(e))
         return {
